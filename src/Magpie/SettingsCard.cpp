@@ -44,7 +44,6 @@ static constexpr const wchar_t* DescriptionPresenter = L"PART_DescriptionPresent
 static constexpr const wchar_t* HeaderIconPresenterHolder = L"PART_HeaderIconPresenterHolder";
 
 static constexpr const wchar_t* RightWrappedTrigger = L"RightWrappedTrigger";
-static constexpr const wchar_t* RightWrappedNoIconTrigger = L"RightWrappedNoIconTrigger";
 
 DependencyProperty SettingsCard::_headerProperty{ nullptr };
 DependencyProperty SettingsCard::_descriptionProperty{ nullptr };
@@ -254,14 +253,9 @@ void SettingsCard::_OnActionIconChanged() const {
 }
 
 void SettingsCard::_OnIsWrapEnabledChanged() const {
-	auto trigger1 = GetTemplateChild(RightWrappedTrigger);
-	auto trigger2 = GetTemplateChild(RightWrappedNoIconTrigger);
-
-	if (trigger1 && trigger2) {
-		// CanTrigger 无法使用 TemplateBinding?
-		const bool isWrapEnabled = IsWrapEnabled();
-		trigger1.try_as<ControlSizeTrigger>().CanTrigger(isWrapEnabled);
-		trigger2.try_as<ControlSizeTrigger>().CanTrigger(isWrapEnabled);
+	// CanTrigger 无法使用 TemplateBinding?
+	if (DependencyObject trigger = GetTemplateChild(RightWrappedTrigger)) {
+		trigger.try_as<ControlSizeTrigger>().CanTrigger(IsWrapEnabled());
 	}
 }
 

@@ -1,11 +1,14 @@
 // 移植自 https://github.com/CommunityToolkit/WindowsCommunityToolkit/tree/77b009ddf591b78dfc5bad0088c99ce35406170b/Microsoft.Toolkit.Uwp.UI.Controls.Primitives/WrapPanel
+// 这个类已经很成熟了，遇到 bug 我们自己修复，无需跟进新的上游，如 CommunityToolkit/Windows 或 WinUI 3。
 
 #include "pch.h"
 #include "WrapPanel.h"
 #if __has_include("WrapPanel.g.cpp")
 #include "WrapPanel.g.cpp"
 #endif
+#include "XamlHelper.h"
 
+using namespace ::Magpie;
 using namespace winrt;
 using namespace Windows::UI::Xaml::Controls;
 
@@ -68,48 +71,43 @@ void WrapPanel::StretchChild(Magpie::StretchChild value) {
 
 Size WrapPanel::MeasureOverride(const Size& availableSize) {
 	const Thickness padding = Padding();
-	const Size childAvailableSize{
+	const Size childAvailableSize = {
 		availableSize.Width - (float)padding.Left - (float)padding.Right,
 		availableSize.Height - (float)padding.Top - (float)padding.Bottom
 	};
-	for (const UIElement& item : Children()) {
+
+	SmallVector<winrt::UIElement> children = XamlHelper::GetItems(Children());
+
+	for (const UIElement& item : children) {
 		item.Measure(childAvailableSize);
 	}
 
-	return _UpdateRows(availableSize);
+	return _UpdateRows(availableSize, children);
 }
 
 Size WrapPanel::ArrangeOverride(Size finalSize) {
-	enum Orientation orientation = Orientation();
-	Size desiredSize = DesiredSize();
-
-	if ((orientation == Orientation::Horizontal && finalSize.Width < desiredSize.Width) ||
-		(orientation == Orientation::Vertical && finalSize.Height < desiredSize.Height)) {
-		// 没收到 DesiredSize，重新计算布局
-		_UpdateRows(finalSize);
-	}
-
 	if (_rows.empty()) {
 		return finalSize;
 	}
 
-	UIElementCollection children = Children();
+	SmallVector<winrt::UIElement> children = XamlHelper::GetItems(Children());
 
 	// 更新布局
 	uint32_t childIndex = 0;
 	for (const Row& row : _rows) {
 		for (const UvRect& rect : row.childrenRects) {
-			UIElement child = children.GetAt(childIndex++);
-			while (child.Visibility() == Visibility::Collapsed) {
+			UIElement* child = &children[childIndex++];
+			while (child->Visibility() == Visibility::Collapsed) {
 				// _rows 不包含不可见的子项
-				child = children.GetAt(childIndex++);
+				++childIndex;
+				++child;
 			}
 
 			UvRect arrangeRect{
 				rect.position,
 				UvMeasure(rect.size.u, row.size.v),
 			};
-			child.Arrange(arrangeRect.ToRect(orientation));
+			child->Arrange(arrangeRect.ToRect(_orientation));
 		}
 	}
 
@@ -121,34 +119,31 @@ void WrapPanel::_UpdateLayout() const {
 	InvalidateArrange();
 }
 
-Size WrapPanel::_UpdateRows(Size availableSize) {
+Size WrapPanel::_UpdateRows(Size availableSize, std::span<winrt::UIElement> children) {
 	_rows.clear();
 
-	const enum Orientation orientation = Orientation();
-	const Thickness padding = Padding();
-	UIElementCollection children = Children();
-
-	UvMeasure paddingStart(orientation, (float)padding.Left, (float)padding.Top);
-	UvMeasure paddingEnd(orientation, (float)padding.Right, (float)padding.Bottom);
-
-	if (children.Size() > 0) {
-		const UvMeasure parentMeasure(orientation, availableSize.Width, availableSize.Height);
-		const UvMeasure spacingMeasure(orientation, (float)HorizontalSpacing(), (float)VerticalSpacing());
-		UvMeasure position(orientation, (float)padding.Left, (float)padding.Top);
+	const uint32_t count = (uint32_t)children.size();
+	const UvMeasure paddingStart(_orientation, (float)_padding.Left, (float)_padding.Top);
+	const UvMeasure paddingEnd(_orientation, (float)_padding.Right, (float)_padding.Bottom);
+	
+	if (count > 0) {
+		const UvMeasure parentMeasure(_orientation, availableSize.Width, availableSize.Height);
+		const UvMeasure spacingMeasure(_orientation, (float)HorizontalSpacing(), (float)VerticalSpacing());
+		UvMeasure position(_orientation, (float)_padding.Left, (float)_padding.Top);
 
 		Row currentRow;
-		UvMeasure finalMeasure(orientation, 0.0f, 0.0f);
+		UvMeasure finalMeasure(_orientation, 0.0f, 0.0f);
 
-		const uint32_t count = children.Size();
+		
 		for (uint32_t i = 0; i < count; ++i) {
-			UIElement const& item = children.GetAt(i);
+			const UIElement& item = children[i];
 
 			if (item.Visibility() == Visibility::Collapsed) {
 				// 不可见的子项不添加间距
 				continue;
 			}
 
-			UvMeasure desiredMeasure(orientation, item.DesiredSize());
+			UvMeasure desiredMeasure(_orientation, item.DesiredSize());
 			if (desiredMeasure.u + position.u + paddingEnd.u > parentMeasure.u) {
 				finalMeasure.u = std::max(finalMeasure.u, position.u - spacingMeasure.u);
 
@@ -160,7 +155,7 @@ Size WrapPanel::_UpdateRows(Size availableSize) {
 				currentRow = {};
 			}
 
-			if (i == count - 1 && StretchChild() == StretchChild::Last && !std::isinf(parentMeasure.u)) {
+			if (i == count - 1 && _stretchChild == StretchChild::Last && !std::isinf(parentMeasure.u)) {
 				// 让最后一个子项填满剩余空间，剩余空间必须有限才有意义
 				desiredMeasure.u = parentMeasure.u - position.u;
 			}
@@ -183,11 +178,11 @@ Size WrapPanel::_UpdateRows(Size availableSize) {
 			finalMeasure.v = lastRowRect.position.v + lastRowRect.size.v;
 
 			finalMeasure.Add(paddingEnd);
-			return finalMeasure.ToSize(orientation);
+			return finalMeasure.ToSize(_orientation);
 		}
 	}
 	
-	return UvMeasure(paddingStart.u + paddingEnd.u, paddingStart.v + paddingEnd.v).ToSize(orientation);
+	return UvMeasure(paddingStart.u + paddingEnd.u, paddingStart.v + paddingEnd.v).ToSize(_orientation);
 }
 
 }

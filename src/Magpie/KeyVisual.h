@@ -21,11 +21,10 @@ private:
 	void _IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&);
 
 	void _Update();
-	Windows::UI::Xaml::Style _GetStyleSize(std::wstring_view styleName) const;
-	double _GetIconSize() const;
 
 	void _SetErrorState();
 	void _SetEnabledState();
+	void _SetVisualState(bool isIcon);
 
 	int _key = 0;
 	winrt::Magpie::VisualType _visualType = winrt::Magpie::VisualType::Small;

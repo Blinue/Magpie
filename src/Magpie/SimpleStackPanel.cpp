@@ -3,6 +3,9 @@
 #if __has_include("SimpleStackPanel.g.cpp")
 #include "SimpleStackPanel.g.cpp"
 #endif
+#include "XamlHelper.h"
+
+using namespace ::Magpie;
 
 namespace winrt::Magpie::implementation {
 
@@ -55,7 +58,9 @@ Size SimpleStackPanel::MeasureOverride(const Size& availableSize) const {
 	bool isFirstItem = true;
 	Size finalSize = { paddings.Width, paddings.Height };
 
-	for (const UIElement& item : Children()) {
+	SmallVector<winrt::UIElement> children = XamlHelper::GetItems(Children());
+
+	for (const UIElement& item : children) {
 		// 调用 Measure 可以初始化绑定，因此即使子项不可见也要调用
 		item.Measure(childAvailableSize);
 
@@ -96,12 +101,11 @@ Size SimpleStackPanel::MeasureOverride(const Size& availableSize) const {
 
 Size SimpleStackPanel::ArrangeOverride(Size finalSize) const {
 	const bool isVertical = Orientation() == Orientation::Vertical;
-	const Thickness padding = Padding();
-	const float spacing = (float)Spacing();
+	const float spacing = (float)_spacing;
+	Point position = { (float)_padding.Left, (float)_padding.Top };
+	SmallVector<winrt::UIElement> children = XamlHelper::GetItems(Children());
 
-	Point position = { (float)padding.Left, (float)padding.Top };
-
-	for (const UIElement& item : Children()) {
+	for (const UIElement& item : children) {
 		if (item.Visibility() == Visibility::Collapsed) {
 			// 不可见的子项不添加间距
 			continue;
@@ -120,13 +124,13 @@ Size SimpleStackPanel::ArrangeOverride(Size finalSize) const {
 			case HorizontalAlignment::Left:
 				break;
 			case HorizontalAlignment::Center:
-				itemRect.X = position.X + (finalSize.Width - position.X - (float)padding.Right - itemRect.Width) / 2;
+				itemRect.X = position.X + (finalSize.Width - position.X - (float)_padding.Right - itemRect.Width) / 2;
 				break;
 			case HorizontalAlignment::Right:
-				itemRect.X = finalSize.Width - (float)padding.Right - itemRect.Width;
+				itemRect.X = finalSize.Width - (float)_padding.Right - itemRect.Width;
 				break;
 			case HorizontalAlignment::Stretch:
-				itemRect.Width = finalSize.Width - position.X - (float)padding.Right;
+				itemRect.Width = finalSize.Width - position.X - (float)_padding.Right;
 				break;
 			}
 			item.Arrange(itemRect);
@@ -144,13 +148,13 @@ Size SimpleStackPanel::ArrangeOverride(Size finalSize) const {
 			case VerticalAlignment::Top:
 				break;
 			case VerticalAlignment::Center:
-				itemRect.Y = position.Y + (finalSize.Height - position.Y - (float)padding.Bottom - itemRect.Height) / 2;
+				itemRect.Y = position.Y + (finalSize.Height - position.Y - (float)_padding.Bottom - itemRect.Height) / 2;
 				break;
 			case VerticalAlignment::Bottom:
-				itemRect.Y = finalSize.Height - (float)padding.Bottom - itemRect.Height;
+				itemRect.Y = finalSize.Height - (float)_padding.Bottom - itemRect.Height;
 				break;
 			case VerticalAlignment::Stretch:
-				itemRect.Height = finalSize.Height - position.Y - (float)padding.Bottom;
+				itemRect.Height = finalSize.Height - position.Y - (float)_padding.Bottom;
 				break;
 			}
 			item.Arrange(itemRect);

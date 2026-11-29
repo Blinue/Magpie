@@ -96,7 +96,7 @@ struct WrapPanel : WrapPanelT<WrapPanel>, wil::notify_property_changed_base<Wrap
 private:
 	void _UpdateLayout() const;
 
-	Size _UpdateRows(Size availableSize);
+	Size _UpdateRows(Size availableSize, std::span<winrt::UIElement> children);
 
 	double _horizontalSpacing = 0.0;
 	double _verticalSpacing = 0.0;

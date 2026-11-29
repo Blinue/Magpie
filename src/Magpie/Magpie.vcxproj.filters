@@ -320,9 +320,6 @@
     <Page Include="SettingsExpander.Resource.xaml">
       <Filter>Controls</Filter>
     </Page>
-    <Page Include="SettingsGroup.Resource.xaml">
-      <Filter>Controls</Filter>
-    </Page>
     <Page Include="ScalingModesPage.xaml">
       <Filter>Pages</Filter>
     </Page>
@@ -342,6 +339,9 @@
       <Filter>Styles</Filter>
     </Page>
     <Page Include="DeleteConfirmationFlyoutContent.xaml">
+      <Filter>Controls</Filter>
+    </Page>
+    <Page Include="SettingsGroup.xaml">
       <Filter>Controls</Filter>
     </Page>
   </ItemGroup>

@@ -237,7 +237,7 @@
       <DependentUpon>App.xaml</DependentUpon>
     </ClInclude>
     <ClInclude Include="SettingsGroup.h">
-      <DependentUpon>SettingsGroup.idl</DependentUpon>
+      <DependentUpon>SettingsGroup.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="SettingsPage.h">
@@ -433,7 +433,7 @@
     </ClCompile>
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
     <ClCompile Include="SettingsGroup.cpp">
-      <DependentUpon>SettingsGroup.idl</DependentUpon>
+      <DependentUpon>SettingsGroup.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="SettingsPage.cpp">
@@ -593,6 +593,7 @@
       <SubType>Code</SubType>
     </None>
     <None Include="SettingsGroup.idl">
+      <DependentUpon>SettingsGroup.xaml</DependentUpon>
       <SubType>Designer</SubType>
     </None>
     <None Include="AboutPage.idl">
@@ -662,8 +663,7 @@
       <DependentUpon>SettingsExpander.idl</DependentUpon>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="SettingsGroup.Resource.xaml">
-      <DependentUpon>SettingsGroup.idl</DependentUpon>
+    <Page Include="SettingsGroup.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Include="SettingsPage.xaml">
