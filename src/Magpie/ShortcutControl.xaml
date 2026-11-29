@@ -5,6 +5,7 @@
          xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
          xmlns:local="using:Magpie"
          xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+         IsTabStop="False"
          mc:Ignorable="d">
 	<Control.Template>
 		<ControlTemplate TargetType="local:ShortcutControl">
