@@ -49,6 +49,9 @@ SettingsCard::SettingsCard() {
 SettingsCard::~SettingsCard() {}
 
 void SettingsCard::OnApplyTemplate() {
+	_sizeChangedRevoker.revoke();
+	_isEnabledChangedRevoker.revoke();
+
 	base_type::OnApplyTemplate();
 
 	// https://github.com/microsoft/microsoft-ui-xaml/issues/7792
@@ -57,9 +60,6 @@ void SettingsCard::OnApplyTemplate() {
 	for (const auto& [key, value] : GetTemplateChild(RootGrid).try_as<Grid>().Resources()) {
 		resources.Insert(key, value);
 	}
-
-	_sizeChangedRevoker.revoke();
-	_isEnabledChangedRevoker.revoke();
 
 	_OnActionIconChanged();
 	_OnHeaderChanged();

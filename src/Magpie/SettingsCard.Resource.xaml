@@ -75,7 +75,6 @@
 	<Thickness x:Key="SettingsCardHeaderIconMargin">2,0,20,0</Thickness>
 	<Thickness x:Key="SettingsCardActionIconMargin">14,0,0,0</Thickness>
 	<x:Double x:Key="SettingsCardActionIconMaxSize">13</x:Double>
-	<x:Double x:Key="SettingsCardVerticalHeaderContentSpacing">8</x:Double>
 	<x:Double x:Key="SettingsCardBitmapIconDisabledOpacity">0.4</x:Double>
 
 	<Style BasedOn="{StaticResource DefaultSettingsCardStyle}"
@@ -93,7 +92,7 @@
 			<Setter Property="MinWidth" Value="{ThemeResource SettingsCardMinWidth}" />
 			<Setter Property="IsTabStop" Value="False" />
 			<Setter Property="HorizontalAlignment" Value="Stretch" />
-			<Setter Property="HorizontalContentAlignment" Value="Right" />
+			<Setter Property="HorizontalContentAlignment" Value="Left" />
 			<Setter Property="VerticalAlignment" Value="Center" />
 			<Setter Property="BackgroundSizing" Value="InnerBorderEdge" />
 			<Setter Property="Padding" Value="{ThemeResource SettingsCardPadding}" />
@@ -169,7 +168,7 @@
 							<local:SettingsCardPanel Grid.Column="1"
 							                         ContentAlignment="{TemplateBinding ContentAlignment}"
 							                         IsWrapEnabled="{TemplateBinding IsWrapEnabled}">
-								<local:SimpleStackPanel VerticalAlignment="Center">
+								<local:SimpleStackPanel>
 									<ContentPresenter x:Name="PART_HeaderPresenter"
 									                  HorizontalAlignment="Left"
 									                  Content="{TemplateBinding Header}"
@@ -207,8 +206,7 @@
 								</local:SimpleStackPanel>
 
 								<ContentPresenter x:Name="PART_ContentPresenter"
-								                  VerticalAlignment="Center"
-								                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+								                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
 								                  Content="{TemplateBinding Content}" />
 							</local:SettingsCardPanel>
 

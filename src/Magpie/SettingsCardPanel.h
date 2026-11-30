@@ -18,10 +18,12 @@ public:
 private:
 	static void _RegisterDependencyProperties();
 
-	static void _OnIsWrapEnabledChanged(
-		DependencyObject const& sender,
-		DependencyPropertyChangedEventArgs const& args
+	static void _OnLayoutPropertyChanged(
+		const DependencyObject& sender,
+		const DependencyPropertyChangedEventArgs& args
 	);
+
+	bool _isWrapped = false;
 };
 
 }
