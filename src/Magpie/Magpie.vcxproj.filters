@@ -285,6 +285,9 @@
     <None Include="BoolToObjectConverter.idl">
       <Filter>Converters</Filter>
     </None>
+    <None Include="SettingsCardPanel.idl">
+      <Filter>Controls</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Page Include="HomePage.xaml">
@@ -294,9 +297,6 @@
       <Filter>Pages</Filter>
     </Page>
     <Page Include="PageFrame.xaml">
-      <Filter>Controls</Filter>
-    </Page>
-    <Page Include="KeyVisual.Resource.xaml">
       <Filter>Controls</Filter>
     </Page>
     <Page Include="ShortcutControl.xaml">
@@ -342,6 +342,9 @@
       <Filter>Controls</Filter>
     </Page>
     <Page Include="SettingsGroup.xaml">
+      <Filter>Controls</Filter>
+    </Page>
+    <Page Include="KeyVisual.xaml">
       <Filter>Controls</Filter>
     </Page>
   </ItemGroup>

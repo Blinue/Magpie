@@ -69,7 +69,7 @@ void WrapPanel::StretchChild(Magpie::StretchChild value) {
 	_UpdateLayout();
 }
 
-Size WrapPanel::MeasureOverride(const Size& availableSize) {
+Size WrapPanel::MeasureOverride(Size availableSize) {
 	const Thickness padding = Padding();
 	const Size childAvailableSize = {
 		availableSize.Width - (float)padding.Left - (float)padding.Right,

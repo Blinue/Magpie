@@ -42,7 +42,7 @@ void SimpleStackPanel::Spacing(double value) {
 	_UpdateLayout();
 }
 
-Size SimpleStackPanel::MeasureOverride(const Size& availableSize) const {
+Size SimpleStackPanel::MeasureOverride(Size availableSize) const {
 	const bool isVertical = _orientation == Orientation::Vertical;
 	const float spacing = (float)_spacing;
 	const Size paddings = {

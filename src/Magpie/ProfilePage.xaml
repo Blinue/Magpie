@@ -153,8 +153,7 @@
 		                        ChildrenTransitions="{StaticResource SettingsCardsAnimations}"
 		                        Spacing="{StaticResource SettingsGroupSpacing}">
 			<local:SettingsGroup x:Uid="Profile_General">
-				<local:SettingsCard x:Uid="Profile_General_ScalingMode"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Profile_General_ScalingMode">
 					<local:SettingsCard.HeaderIcon>
 						<PathIcon Data="{StaticResource SpecialEffectSizeIconData}" />
 					</local:SettingsCard.HeaderIcon>
@@ -162,8 +161,7 @@
 					          ItemsSource="{x:Bind ViewModel.ScalingModes, Mode=OneTime}"
 					          SelectedIndex="{x:Bind ViewModel.ScalingMode, Mode=TwoWay}" />
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Profile_General_CaptureMethod"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Profile_General_CaptureMethod">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE9A6;" />
 					</local:SettingsCard.HeaderIcon>
@@ -177,8 +175,7 @@
 				              Severity="Warning" />
 				<local:SettingsCard x:Name="AutoScaleSettingsCard"
 				                    x:Uid="Profile_General_AutoScale"
-				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile, Mode=OneTime}"
-				                    IsWrapEnabled="True">
+				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile, Mode=OneTime}">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE945;" />
 					</local:SettingsCard.HeaderIcon>
@@ -198,8 +195,7 @@
 				</local:SettingsCard>
 				<local:SettingsCard x:Name="MultimonitorSettingsCard"
 				                    x:Uid="Profile_General_Multimonitor"
-				                    x:Load="{x:Bind ViewModel.HasMultipleMonitors, Mode=OneTime}"
-				                    IsWrapEnabled="True">
+				                    x:Load="{x:Bind ViewModel.HasMultipleMonitors, Mode=OneTime}">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xf5a9;" />
 					</local:SettingsCard.HeaderIcon>
@@ -212,8 +208,7 @@
 				</local:SettingsCard>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Profile_WindowedScaling">
-				<local:SettingsCard x:Uid="Profile_WindowedScaling_InitialScaleFactor"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Profile_WindowedScaling_InitialScaleFactor">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE740;" />
 					</local:SettingsCard.HeaderIcon>
@@ -268,8 +263,7 @@
 						           Text="{x:Bind ViewModel.InitialToolbarStateDescription, Mode=OneWay}" />
 					</local:SettingsExpander.Content>
 					<local:SettingsExpander.Items>
-						<local:SettingsCard x:Uid="Profile_Toolbar_InitialState_Fullscreen"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_Toolbar_InitialState_Fullscreen">
 							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.FullscreenInitialToolbarState, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Profile_Toolbar_InitialState_Off" />
@@ -277,8 +271,7 @@
 								<ComboBoxItem x:Uid="Profile_Toolbar_InitialState_AutoHide" />
 							</ComboBox>
 						</local:SettingsCard>
-						<local:SettingsCard x:Uid="Profile_Toolbar_InitialState_Windowed"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_Toolbar_InitialState_Windowed">
 							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.WindowedInitialToolbarState, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Profile_Toolbar_InitialState_Off" />
@@ -301,8 +294,7 @@
 					<Button x:Uid="Profile_Toolbar_ScreenshotSaveDirectory_Change"
 					        Click="{x:Bind ViewModel.ChangeScreenshotSaveDirectory}" />
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Profile_Toolbar_ScreenshotFilenameTemplate"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Profile_Toolbar_ScreenshotFilenameTemplate">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE8AC;" />
 					</local:SettingsCard.HeaderIcon>
@@ -418,8 +410,7 @@
 			<local:SettingsGroup x:Uid="Profile_Performance">
 				<local:SettingsCard x:Name="GraphicsCardSettingsCard"
 				                    x:Uid="Profile_Performance_GraphicsCard"
-				                    x:Load="{x:Bind ViewModel.IsShowGraphicsCardSettingsCard, Mode=OneWay}"
-				                    IsWrapEnabled="True">
+				                    x:Load="{x:Bind ViewModel.IsShowGraphicsCardSettingsCard, Mode=OneWay}">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xf211;" />
 					</local:SettingsCard.HeaderIcon>
@@ -441,8 +432,7 @@
 						              IsOn="{x:Bind ViewModel.IsFrameRateLimiterEnabled, Mode=TwoWay}" />
 					</local:SettingsExpander.Content>
 					<local:SettingsExpander.Items>
-						<local:SettingsCard x:Uid="Profile_Performance_FrameRateLimiter_MaxFrameRate"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_Performance_FrameRateLimiter_MaxFrameRate">
 							<local:SimpleStackPanel Orientation="Horizontal"
 							                        Spacing="8">
 								<muxc:NumberBox VerticalAlignment="Center"
@@ -480,8 +470,7 @@
 						              IsOn="{x:Bind ViewModel.IsCroppingEnabled, Mode=TwoWay}" />
 					</local:SettingsExpander.Content>
 					<local:SettingsExpander.Items>
-						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Left"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Left">
 							<local:SimpleStackPanel Orientation="Horizontal"
 							                        Spacing="8">
 								<muxc:NumberBox LargeChange="10"
@@ -495,8 +484,7 @@
 								           VerticalAlignment="Center" />
 							</local:SimpleStackPanel>
 						</local:SettingsCard>
-						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Right"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Right">
 							<local:SimpleStackPanel Orientation="Horizontal"
 							                        Spacing="8">
 								<muxc:NumberBox LargeChange="10"
@@ -510,8 +498,7 @@
 								           VerticalAlignment="Center" />
 							</local:SimpleStackPanel>
 						</local:SettingsCard>
-						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Top"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Top">
 							<local:SimpleStackPanel Orientation="Horizontal"
 							                        Spacing="8">
 								<muxc:NumberBox LargeChange="10"
@@ -525,8 +512,7 @@
 								           VerticalAlignment="Center" />
 							</local:SimpleStackPanel>
 						</local:SettingsCard>
-						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Bottom"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_SourceWindow_CustomCropping_Bottom">
 							<local:SimpleStackPanel Orientation="Horizontal"
 							                        Spacing="8">
 								<muxc:NumberBox LargeChange="10"
@@ -544,8 +530,7 @@
 				</local:SettingsExpander>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Profile_Cursor">
-				<local:SettingsExpander x:Uid="Profile_Cursor_DrawCursor_ScaleFactor"
-				                        IsWrapEnabled="True">
+				<local:SettingsExpander x:Uid="Profile_Cursor_DrawCursor_ScaleFactor">
 					<local:SettingsExpander.HeaderIcon>
 						<FontIcon Glyph="&#xE7C9;" />
 					</local:SettingsExpander.HeaderIcon>
@@ -593,8 +578,7 @@
 						</Grid>
 					</local:SettingsExpander.Content>
 					<local:SettingsExpander.Items>
-						<local:SettingsCard x:Uid="Profile_Cursor_DrawCursor_Interpolation"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_Cursor_DrawCursor_Interpolation">
 							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.CursorInterpolationMode, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Profile_Cursor_DrawCursor_Interpolation_NearestNeighbor" />
@@ -613,8 +597,7 @@
 						              IsOn="{x:Bind ViewModel.IsAutoHideCursorEnabled, Mode=TwoWay}" />
 					</local:SettingsExpander.Content>
 					<local:SettingsExpander.Items>
-						<local:SettingsCard x:Uid="Profile_Cursor_AutoHide_Delay"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Profile_Cursor_AutoHide_Delay">
 							<Grid MinWidth="{StaticResource SettingsCardContentMinWidth}">
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="*" />
@@ -649,8 +632,7 @@
 			<local:SettingsGroup x:Uid="Profile_Advanced">
 				<local:SettingsCard x:Name="LaunchParametersSettingsCard"
 				                    x:Uid="Profile_Advanced_LaunchParameters"
-				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile, Mode=OneTime}"
-				                    IsWrapEnabled="True">
+				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile, Mode=OneTime}">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE756;" />
 					</local:SettingsCard.HeaderIcon>

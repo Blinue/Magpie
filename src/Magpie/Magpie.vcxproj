@@ -170,6 +170,10 @@
       <DependentUpon>SettingsCard.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="SettingsCardPanel.h">
+      <DependentUpon>SettingsCardPanel.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
     <ClInclude Include="SettingsExpander.h">
       <DependentUpon>SettingsExpander.idl</DependentUpon>
       <SubType>Code</SubType>
@@ -208,7 +212,7 @@
     </ClInclude>
     <ClInclude Include="ShortcutHelper.h" />
     <ClInclude Include="KeyVisual.h">
-      <DependentUpon>KeyVisual.idl</DependentUpon>
+      <DependentUpon>KeyVisual.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="PageFrame.h">
@@ -365,6 +369,10 @@
       <DependentUpon>SettingsCard.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
+    <ClCompile Include="SettingsCardPanel.cpp">
+      <DependentUpon>SettingsCardPanel.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
     <ClCompile Include="SettingsExpander.cpp">
       <DependentUpon>SettingsExpander.idl</DependentUpon>
       <SubType>Code</SubType>
@@ -401,7 +409,7 @@
     </ClCompile>
     <ClCompile Include="ShortcutHelper.cpp" />
     <ClCompile Include="KeyVisual.cpp">
-      <DependentUpon>KeyVisual.idl</DependentUpon>
+      <DependentUpon>KeyVisual.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="PageFrame.cpp">
@@ -484,6 +492,9 @@
     <ClCompile Include="XamlHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="SettingsCardPanel.idl">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DeleteConfirmationFlyoutContent.idl">
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -567,6 +578,7 @@
       <SubType>Code</SubType>
     </None>
     <None Include="KeyVisual.idl">
+      <DependentUpon>KeyVisual.xaml</DependentUpon>
       <SubType>Designer</SubType>
     </None>
     <None Include="BoolNegationConverter.idl">
@@ -642,8 +654,7 @@
     <Page Include="HomePage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="KeyVisual.Resource.xaml">
-      <DependentUpon>KeyVisual.idl</DependentUpon>
+    <Page Include="KeyVisual.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Include="RootPage.xaml">

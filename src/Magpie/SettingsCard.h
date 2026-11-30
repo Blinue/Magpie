@@ -33,9 +33,6 @@ private:
 	void _OnHeaderIconChanged() const;
 	void _OnIsClickEnabledChanged();
 	void _OnActionIconChanged() const;
-	void _OnIsWrapEnabledChanged() const;
-
-	void _CheckVerticalSpacingState(VisualState const& s);
 
 	void _CheckHeaderIconState();
 
@@ -44,7 +41,6 @@ private:
 	void _DisableButtonInteraction();
 
 	IsEnabledChanged_revoker _isEnabledChangedRevoker;
-	VisualStateGroup::CurrentStateChanged_revoker _contentAlignmentStatesChangedRevoker;
 	SizeChanged_revoker _sizeChangedRevoker;
 
 	UIElement::PointerEntered_revoker _pointerEnteredRevoker;

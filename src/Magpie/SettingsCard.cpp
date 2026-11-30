@@ -26,24 +26,11 @@ static constexpr const wchar_t* DisabledState = L"Disabled";
 static constexpr const wchar_t* BitmapHeaderIconEnabledState = L"BitmapHeaderIconEnabled";
 static constexpr const wchar_t* BitmapHeaderIconDisabledState = L"BitmapHeaderIconDisabled";
 
-static constexpr const wchar_t* ContentAlignmentStates = L"ContentAlignmentStates";
-// static constexpr const wchar_t* RightState = L"Right";
-static constexpr const wchar_t* RightWrappedState = L"RightWrapped";
-static constexpr const wchar_t* RightWrappedNoIconState = L"RightWrappedNoIcon";
-// static constexpr const wchar_t* LeftState = L"Left";
-static constexpr const wchar_t* VerticalState = L"Vertical";
-
-// static constexpr const wchar_t* ContentSpacingStates = L"ContentSpacingStates";
-static constexpr const wchar_t* NoContentSpacingState = L"NoContentSpacing";
-static constexpr const wchar_t* ContentSpacingState = L"ContentSpacing";
-
 static constexpr const wchar_t* RootGrid = L"PART_RootGrid";
 static constexpr const wchar_t* ActionIconPresenterHolder = L"PART_ActionIconPresenterHolder";
 static constexpr const wchar_t* HeaderPresenter = L"PART_HeaderPresenter";
 static constexpr const wchar_t* DescriptionPresenter = L"PART_DescriptionPresenter";
 static constexpr const wchar_t* HeaderIconPresenterHolder = L"PART_HeaderIconPresenterHolder";
-
-static constexpr const wchar_t* RightWrappedTrigger = L"RightWrappedTrigger";
 
 DependencyProperty SettingsCard::_headerProperty{ nullptr };
 DependencyProperty SettingsCard::_descriptionProperty{ nullptr };
@@ -59,14 +46,7 @@ SettingsCard::SettingsCard() {
 	DefaultStyleKey(box_value(GetRuntimeClassName()));
 }
 
-SettingsCard::~SettingsCard() {
-	// 不知为何必须手动释放 StateTriggers，否则会内存泄露
-	if (auto stateGroup = GetTemplateChild(ContentAlignmentStates)) {
-		for (VisualState state : stateGroup.try_as<VisualStateGroup>().States()) {
-			state.StateTriggers().Clear();
-		}
-	}
-}
+SettingsCard::~SettingsCard() {}
 
 void SettingsCard::OnApplyTemplate() {
 	base_type::OnApplyTemplate();
@@ -78,9 +58,6 @@ void SettingsCard::OnApplyTemplate() {
 		resources.Insert(key, value);
 	}
 
-	_OnIsWrapEnabledChanged();
-
-	_contentAlignmentStatesChangedRevoker.revoke();
 	_sizeChangedRevoker.revoke();
 	_isEnabledChangedRevoker.revoke();
 
@@ -89,16 +66,6 @@ void SettingsCard::OnApplyTemplate() {
 	_OnHeaderIconChanged();
 	_OnDescriptionChanged();
 	_OnIsClickEnabledChanged();
-
-	VisualStateGroup contentAlignmentStatesGroup = GetTemplateChild(ContentAlignmentStates).try_as<VisualStateGroup>();
-	_contentAlignmentStatesChangedRevoker = contentAlignmentStatesGroup.CurrentStateChanged(auto_revoke, [this](IInspectable const&, VisualStateChangedEventArgs const& args) {
-		_CheckVerticalSpacingState(args.NewState());
-	});
-
-	// 修复启动时的动画错误
-	_sizeChangedRevoker = SizeChanged(auto_revoke, [this, contentAlignmentStatesGroup(std::move(contentAlignmentStatesGroup))](IInspectable const&, SizeChangedEventArgs const&) {
-		_CheckVerticalSpacingState(contentAlignmentStatesGroup.CurrentState());
-	});
 
 	VisualStateManager::GoToState(*this, IsEnabled() ? NormalState : DisabledState, true);
 	_isEnabledChangedRevoker = IsEnabledChanged(auto_revoke, [this](IInspectable const&, DependencyPropertyChangedEventArgs const&) {
@@ -206,9 +173,7 @@ void SettingsCard::_RegisterDependencyProperties() {
 		L"IsWrapEnabled",
 		xaml_typename<bool>(),
 		xaml_typename<class_type>(),
-		PropertyMetadata(box_value(false), [](DependencyObject const& sender, DependencyPropertyChangedEventArgs const&) {
-			get_self<SettingsCard>(sender.try_as<class_type>())->_OnIsWrapEnabledChanged();
-		})
+		PropertyMetadata(box_value(true))
 	);
 }
 
@@ -249,27 +214,6 @@ void SettingsCard::_OnActionIconChanged() const {
 		} else {
 			actionIconPresenter.Visibility(Visibility::Collapsed);
 		}
-	}
-}
-
-void SettingsCard::_OnIsWrapEnabledChanged() const {
-	// CanTrigger 无法使用 TemplateBinding?
-	if (DependencyObject trigger = GetTemplateChild(RightWrappedTrigger)) {
-		trigger.try_as<ControlSizeTrigger>().CanTrigger(IsWrapEnabled());
-	}
-}
-
-void SettingsCard::_CheckVerticalSpacingState(VisualState const& s) {
-	// On state change, checking if the Content should be wrapped (e.g. when the card is made smaller or the ContentAlignment is set to Vertical). If the Content and the Header or Description are not null, we add spacing between the Content and the Header/Description.
-
-	const hstring stateName = s ? s.Name() : hstring();
-	if (!stateName.empty() && (stateName == RightWrappedState || stateName == RightWrappedNoIconState ||
-		stateName == VerticalState) && Content() &&
-		!(XamlHelper::IsNullOrEmptyString(Header()) && XamlHelper::IsNullOrEmptyString(Description())))
-	{
-		VisualStateManager::GoToState(*this, ContentSpacingState, true);
-	} else {
-		VisualStateManager::GoToState(*this, NoContentSpacingState, true);
 	}
 }
 

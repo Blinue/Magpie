@@ -12,8 +12,7 @@
 		                        ChildrenTransitions="{StaticResource SettingsCardsAnimations}"
 		                        Spacing="{StaticResource SettingsGroupSpacing}">
 			<local:SettingsGroup x:Uid="Settings_General">
-				<local:SettingsCard x:Uid="Settings_General_Language"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Settings_General_Language">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE8C1;" />
 					</local:SettingsCard.HeaderIcon>
@@ -31,8 +30,7 @@
 						        Click="{x:Bind ViewModel.Restart}" />
 					</muxc:InfoBar.ActionButton>
 				</muxc:InfoBar>
-				<local:SettingsCard x:Uid="Settings_General_Theme"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Settings_General_Theme">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xEF1F;" />
 					</local:SettingsCard.HeaderIcon>

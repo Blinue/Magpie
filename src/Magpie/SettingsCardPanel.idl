@@ -1,0 +1,19 @@
+namespace Magpie {
+	enum ContentAlignment {
+		Right,
+		// The Content is left-aligned while the Header, HeaderIcon and Description are collapsed.
+		// This is commonly used for Content types such as CheckBoxes, RadioButtons and custom layouts.
+		Left,
+		Vertical
+	};
+	
+    runtimeclass SettingsCardPanel : Windows.UI.Xaml.Controls.Panel, Windows.UI.Xaml.Data.INotifyPropertyChanged {
+        SettingsCardPanel();
+
+		static Windows.UI.Xaml.DependencyProperty ContentAlignmentProperty { get; };
+		static Windows.UI.Xaml.DependencyProperty IsWrapEnabledProperty { get; };
+
+		ContentAlignment ContentAlignment;
+		Boolean IsWrapEnabled;
+    }
+}
