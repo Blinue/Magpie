@@ -188,7 +188,7 @@ fire_and_forget ScalingModesViewModel::_AddScalingModes(bool isInitialExpanded) 
 		assert(!isInitialExpanded);
 
 		// 延迟加载
-		for (int j = 0; j < LAZY_LOADING_THRESHOLD; ++j) {
+		for (uint32_t j = 0; j < LAZY_LOADING_THRESHOLD; ++j) {
 			_scalingModes.Append(make<ScalingModeItem>(curSize++, false));
 		}
 
