@@ -178,7 +178,9 @@ fire_and_forget ScalingModesViewModel::_AddScalingModes(bool isInitialExpanded) 
 	uint32_t total = scalingModesService.GetScalingModeCount();
 	uint32_t curSize = _scalingModes.Size();
 
-	if (total - curSize <= 5) {
+	constexpr uint32_t LAZY_LOADING_THRESHOLD = 8;
+
+	if (total - curSize <= LAZY_LOADING_THRESHOLD) {
 		for (; curSize < total; ++curSize) {
 			_scalingModes.Append(make<ScalingModeItem>(curSize, isInitialExpanded));
 		}
@@ -186,7 +188,7 @@ fire_and_forget ScalingModesViewModel::_AddScalingModes(bool isInitialExpanded) 
 		assert(!isInitialExpanded);
 
 		// 延迟加载
-		for (int j = 0; j < 5; ++j) {
+		for (uint32_t j = 0; j < LAZY_LOADING_THRESHOLD; ++j) {
 			_scalingModes.Append(make<ScalingModeItem>(curSize++, false));
 		}
 

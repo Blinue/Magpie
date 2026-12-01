@@ -89,7 +89,7 @@ struct WrapPanel : WrapPanelT<WrapPanel>, wil::notify_property_changed_base<Wrap
 	StretchChild StretchChild() const { return _stretchChild; }
 	void StretchChild(winrt::Magpie::StretchChild value);
 
-	Size MeasureOverride(const Size& availableSize);
+	Size MeasureOverride(Size availableSize);
 
 	Size ArrangeOverride(Size finalSize);
 

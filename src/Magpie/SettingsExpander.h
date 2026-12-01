@@ -28,7 +28,10 @@ public:
 private:
 	static void _RegisterDependencyProperties();
 
-	static void _OnIsExpandedChanged(DependencyObject const& sender, DependencyPropertyChangedEventArgs const& args);
+	static void _OnIsExpandedChanged(
+		DependencyObject const& sender,
+		DependencyPropertyChangedEventArgs const& args
+	);
 
 	void _OnItemsConnectedPropertyChanged();
 

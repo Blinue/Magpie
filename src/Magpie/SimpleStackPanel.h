@@ -13,7 +13,7 @@ struct SimpleStackPanel : SimpleStackPanelT<SimpleStackPanel>, wil::notify_prope
 	double Spacing() const { return _spacing; }
 	void Spacing(double value);
 
-	Size MeasureOverride(const Size& availableSize) const;
+	Size MeasureOverride(Size availableSize) const;
 
 	Size ArrangeOverride(Size finalSize) const;
 

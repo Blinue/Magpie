@@ -143,11 +143,14 @@ void SettingsExpander::_RegisterDependencyProperties() {
 		L"IsWrapEnabled",
 		xaml_typename<bool>(),
 		xaml_typename<class_type>(),
-		nullptr
+		PropertyMetadata(box_value(true))
 	);
 }
 
-void SettingsExpander::_OnIsExpandedChanged(DependencyObject const& sender, DependencyPropertyChangedEventArgs const& args) {
+void SettingsExpander::_OnIsExpandedChanged(
+	DependencyObject const& sender,
+	DependencyPropertyChangedEventArgs const& args
+) {
 	SettingsExpander* that = get_self<SettingsExpander>(sender.try_as<class_type>());
 
 	if (args.NewValue().try_as<bool>().value()) {

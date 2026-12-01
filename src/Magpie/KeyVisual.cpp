@@ -12,8 +12,16 @@ using namespace Windows::UI::Xaml::Markup;
 
 namespace winrt::Magpie::implementation {
 
-KeyVisual::KeyVisual() {
-	DefaultStyleKey(box_value(GetRuntimeClassName()));
+void KeyVisual::OnApplyTemplate() {
+	base_type::OnApplyTemplate();
+
+	_isEnabledChangedRevoker.revoke();
+
+	_Update();
+	_SetEnabledState();
+	_SetErrorState();
+
+	_isEnabledChangedRevoker = IsEnabledChanged(auto_revoke, { this, &KeyVisual::_IsEnabledChanged });
 }
 
 void KeyVisual::Key(int value) {
@@ -49,26 +57,17 @@ void KeyVisual::IsError(bool value) {
 	_SetErrorState();
 }
 
-void KeyVisual::OnApplyTemplate() {
-	base_type::OnApplyTemplate();
-
-	_isEnabledChangedRevoker.revoke();
-
-	_keyPresenter = GetTemplateChild(L"KeyPresenter").try_as<ContentPresenter>();
-
-	_Update();
-	_SetEnabledState();
-	_SetErrorState();
-
-	_isEnabledChangedRevoker = IsEnabledChanged(auto_revoke, { this, &KeyVisual::_IsEnabledChanged });
-}
-
 void KeyVisual::_IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&) {
 	_SetEnabledState();
 }
 
 void KeyVisual::_Update() {
-	if (!_keyPresenter) {
+	ContentPresenter keyPresenter{ nullptr };
+	if (DependencyObject object = GetTemplateChild(L"KeyPresenter")) {
+		keyPresenter = object.try_as<ContentPresenter>();
+	}
+
+	if (!keyPresenter) {
 		return;
 	}
 
@@ -76,19 +75,19 @@ void KeyVisual::_Update() {
 	switch (key) {
 	case VK_UP:
 		_SetVisualState(true);
-		_keyPresenter.Content(box_value(L"\uE96D"));
+		keyPresenter.Content(box_value(L"\uE96D"));
 		break;
 	case VK_DOWN:
 		_SetVisualState(true);
-		_keyPresenter.Content(box_value(L"\uE96E"));
+		keyPresenter.Content(box_value(L"\uE96E"));
 		break;
 	case VK_LEFT:
 		_SetVisualState(true);
-		_keyPresenter.Content(box_value(L"\uE96F"));
+		keyPresenter.Content(box_value(L"\uE96F"));
 		break;
 	case VK_RIGHT:
 		_SetVisualState(true);
-		_keyPresenter.Content(box_value(L"\uE970"));
+		keyPresenter.Content(box_value(L"\uE970"));
 		break;
 	case VK_LWIN:
 	{
@@ -103,24 +102,24 @@ void KeyVisual::_Update() {
 		double iconDimensions = FontSize();
 		winIconContainer.Height(iconDimensions);
 		winIconContainer.Width(iconDimensions);
-		_keyPresenter.Content(winIconContainer);
+		keyPresenter.Content(winIconContainer);
 		break;
 	}
 	case VK_LCONTROL:
 		_SetVisualState(false);
-		_keyPresenter.Content(box_value(L"Ctrl"));
+		keyPresenter.Content(box_value(L"Ctrl"));
 		break;
 	case VK_LMENU:
 		_SetVisualState(false);
-		_keyPresenter.Content(box_value(L"Alt"));
+		keyPresenter.Content(box_value(L"Alt"));
 		break;
 	case VK_LSHIFT:
-		_SetVisualState(true);
-		_keyPresenter.Content(box_value(L"\uE752"));
+		_SetVisualState(false);
+		keyPresenter.Content(box_value(L"Shift"));
 		break;
 	default:
 		_SetVisualState(false);
-		_keyPresenter.Content(box_value(Win32Helper::GetKeyName(key)));
+		keyPresenter.Content(box_value(Win32Helper::GetKeyName(key)));
 		break;
 	}
 }

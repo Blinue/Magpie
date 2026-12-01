@@ -7,7 +7,6 @@
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
 				<muxc:XamlControlsResources ControlsResourcesVersion="Version2" />
-				<ResourceDictionary Source="ms-appx:///Magpie/KeyVisual.Resource.xaml" />
 				<ResourceDictionary Source="ms-appx:///Magpie/SettingsCard.Resource.xaml" />
 				<ResourceDictionary Source="ms-appx:///Magpie/SettingsExpander.Resource.xaml" />
 			</ResourceDictionary.MergedDictionaries>
