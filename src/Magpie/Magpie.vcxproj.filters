@@ -186,9 +186,6 @@
     <Filter Include="Strings">
       <UniqueIdentifier>{66be9bb7-57ad-4efd-82b1-ac88ca76677f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Triggers">
-      <UniqueIdentifier>{526230b1-2568-4b66-b57e-4a5dc9a24e10}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Helpers">
       <UniqueIdentifier>{36c62660-b63e-423f-a335-8566a408f26b}</UniqueIdentifier>
     </Filter>
@@ -248,15 +245,6 @@
     </None>
     <None Include="SettingsCard.idl">
       <Filter>Controls</Filter>
-    </None>
-    <None Include="IsEqualStateTrigger.idl">
-      <Filter>Triggers</Filter>
-    </None>
-    <None Include="IsNullStateTrigger.idl">
-      <Filter>Triggers</Filter>
-    </None>
-    <None Include="ControlSizeTrigger.idl">
-      <Filter>Triggers</Filter>
     </None>
     <None Include="SettingsExpander.idl">
       <Filter>Controls</Filter>

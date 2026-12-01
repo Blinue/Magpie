@@ -132,10 +132,6 @@
     </ClInclude>
     <ClInclude Include="ControlHelper.h" />
     <ClInclude Include="ContentDialogHelper.h" />
-    <ClInclude Include="ControlSizeTrigger.h">
-      <DependentUpon>ControlSizeTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
     <ClInclude Include="DeleteConfirmationFlyoutContent.h">
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -149,14 +145,6 @@
     <ClInclude Include="FileDialogHelper.h" />
     <ClInclude Include="HomeViewModel.h">
       <DependentUpon>HomeViewModel.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
-    <ClInclude Include="IsEqualStateTrigger.h">
-      <DependentUpon>IsEqualStateTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
-    <ClInclude Include="IsNullStateTrigger.h">
-      <DependentUpon>IsNullStateTrigger.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="KeyVisualState.h">
@@ -330,10 +318,6 @@
     </ClCompile>
     <ClCompile Include="ContentDialogHelper.cpp" />
     <ClCompile Include="ControlHelper.cpp" />
-    <ClCompile Include="ControlSizeTrigger.cpp">
-      <DependentUpon>ControlSizeTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
     <ClCompile Include="DeleteConfirmationFlyoutContent.cpp">
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -346,14 +330,6 @@
     <ClCompile Include="FileDialogHelper.cpp" />
     <ClCompile Include="HomeViewModel.cpp">
       <DependentUpon>HomeViewModel.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
-    <ClCompile Include="IsEqualStateTrigger.cpp">
-      <DependentUpon>IsEqualStateTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
-    <ClCompile Include="IsNullStateTrigger.cpp">
-      <DependentUpon>IsNullStateTrigger.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="KeyVisualState.cpp">
@@ -516,15 +492,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="SettingsExpander.idl">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="IsEqualStateTrigger.idl">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="IsNullStateTrigger.idl">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="ControlSizeTrigger.idl">
       <SubType>Designer</SubType>
     </None>
     <None Include="SettingsCard.idl">
