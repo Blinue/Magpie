@@ -174,21 +174,26 @@
 			          SelectionMode="None"
 			          TabNavigation="Local"
 			          Visibility="{x:Bind ViewModel.HasScalingMode, Mode=OneWay}">
-				<ListView.ItemContainerTransitions>
-					<TransitionCollection>
-						<ContentThemeTransition />
-						<RepositionThemeTransition IsStaggeringEnabled="False" />
-					</TransitionCollection>
-				</ListView.ItemContainerTransitions>
 				<ListView.Resources>
 					<Style TargetType="ListViewItem">
-						<Setter Property="Margin" Value="0,0,0,2" />
 						<Setter Property="Padding" Value="0" />
 						<Setter Property="MinHeight" Value="0" />
 						<Setter Property="HorizontalContentAlignment" Value="Stretch" />
 						<Setter Property="IsTabStop" Value="False" />
 					</Style>
 				</ListView.Resources>
+				<ListView.ItemsPanel>
+					<ItemsPanelTemplate>
+						<local:SimpleStackPanel Orientation="Vertical"
+						                        Spacing="{StaticResource SettingsCardSpacing}" />
+					</ItemsPanelTemplate>
+				</ListView.ItemsPanel>
+				<ListView.ItemContainerTransitions>
+					<TransitionCollection>
+						<ContentThemeTransition />
+						<RepositionThemeTransition IsStaggeringEnabled="False" />
+					</TransitionCollection>
+				</ListView.ItemContainerTransitions>
 				<ListView.ItemTemplate>
 					<DataTemplate x:DataType="local:ScalingModeItem">
 						<local:SettingsExpander Description="{x:Bind Description, Mode=OneWay}"
@@ -336,13 +341,11 @@
 									<ListView.ItemsPanel>
 										<ItemsPanelTemplate>
 											<!--  SimpleStackPanel 不支持拖放  -->
-											<StackPanel ChildrenTransitions="{StaticResource SettingsCardsAnimations}"
-											            Orientation="Vertical" />
+											<StackPanel Orientation="Vertical" />
 										</ItemsPanelTemplate>
 									</ListView.ItemsPanel>
 									<ListView.Resources>
 										<Style TargetType="ListViewItem">
-											<Setter Property="Margin" Value="0" />
 											<Setter Property="Padding" Value="0" />
 											<Setter Property="MinHeight" Value="0" />
 											<Setter Property="HorizontalContentAlignment" Value="Stretch" />
