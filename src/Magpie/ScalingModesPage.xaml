@@ -193,7 +193,8 @@
 					<DataTemplate x:DataType="local:ScalingModeItem">
 						<local:SettingsExpander Description="{x:Bind Description, Mode=OneWay}"
 						                        Header="{x:Bind Name, Mode=OneWay}"
-						                        IsExpanded="{x:Bind IsInitialExpanded, Mode=OneTime}">
+						                        IsExpanded="{x:Bind IsInitialExpanded, Mode=OneTime}"
+						                        IsWrapEnabled="False">
 							<local:SimpleStackPanel Orientation="Horizontal"
 							                        Spacing="4">
 								<local:SimpleStackPanel.Resources>

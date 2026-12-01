@@ -41,7 +41,8 @@
 						<ComboBoxItem x:Uid="Settings_General_Theme_Dark" />
 					</ComboBox>
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Settings_General_PortableMode">
+				<local:SettingsCard x:Uid="Settings_General_PortableMode"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE88E;" />
 					</local:SettingsCard.HeaderIcon>
@@ -52,7 +53,8 @@
 					<ToggleSwitch x:Uid="ToggleSwitch"
 					              IsOn="{x:Bind ViewModel.IsPortableMode, Mode=TwoWay}" />
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Settings_General_ShowNotifyIcon">
+				<local:SettingsCard x:Uid="Settings_General_ShowNotifyIcon"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE9F5;" />
 					</local:SettingsCard.HeaderIcon>
@@ -61,7 +63,8 @@
 				</local:SettingsCard>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Settings_Launch">
-				<local:SettingsCard x:Uid="Settings_Launch_RunAtStartup">
+				<local:SettingsCard x:Uid="Settings_Launch_RunAtStartup"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7B5;" />
 					</local:SettingsCard.HeaderIcon>
@@ -69,7 +72,8 @@
 					              IsOn="{x:Bind ViewModel.IsRunAtStartup, Mode=TwoWay}" />
 				</local:SettingsCard>
 				<local:SettingsCard x:Uid="Settings_Launch_AlwaysRunAsAdmin"
-				                    IsEnabled="{x:Bind ViewModel.IsProcessElevated, Mode=OneTime}">
+				                    IsEnabled="{x:Bind ViewModel.IsProcessElevated, Mode=OneTime}"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7EF;" />
 					</local:SettingsCard.HeaderIcon>

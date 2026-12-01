@@ -51,8 +51,8 @@ Size SimpleStackPanel::MeasureOverride(Size availableSize) const {
 	};
 
 	const Size childAvailableSize = {
-		availableSize.Width - paddings.Width,
-		availableSize.Height - paddings.Height
+		std::max(availableSize.Width - paddings.Width, 0.0f),
+		std::max(availableSize.Height - paddings.Height, 0.0f)
 	};
 
 	bool isFirstItem = true;

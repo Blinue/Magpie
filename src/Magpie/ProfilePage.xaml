@@ -186,7 +186,8 @@
 						<ComboBoxItem x:Uid="Profile_General_AutoScale_Windowed" />
 					</ComboBox>
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Profile_General_3DGameMode">
+				<local:SettingsCard x:Uid="Profile_General_3DGameMode"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7FC;" />
 					</local:SettingsCard.HeaderIcon>
@@ -423,7 +424,8 @@
 				              IsOpen="{x:Bind ViewModel.IsNoGraphicsCard, Mode=OneWay}"
 				              Severity="Warning" />
 				<local:SettingsExpander x:Uid="Profile_Performance_FrameRateLimiter"
-				                        IsExpanded="{x:Bind ViewModel.IsFrameRateLimiterEnabled, Mode=OneWay}">
+				                        IsExpanded="{x:Bind ViewModel.IsFrameRateLimiterEnabled, Mode=OneWay}"
+				                        IsWrapEnabled="False">
 					<local:SettingsExpander.HeaderIcon>
 						<FontIcon Glyph="&#xE72E;" />
 					</local:SettingsExpander.HeaderIcon>
@@ -453,7 +455,8 @@
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Profile_SourceWindow">
 				<local:SettingsCard x:Uid="Profile_SourceWindow_CaptureTitleBar"
-				                    IsEnabled="{x:Bind ViewModel.CanCaptureTitleBar, Mode=OneWay}">
+				                    IsEnabled="{x:Bind ViewModel.CanCaptureTitleBar, Mode=OneWay}"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE737;" />
 					</local:SettingsCard.HeaderIcon>
@@ -461,7 +464,8 @@
 					              IsOn="{x:Bind ViewModel.IsCaptureTitleBar, Mode=TwoWay}" />
 				</local:SettingsCard>
 				<local:SettingsExpander x:Uid="Profile_SourceWindow_CustomCropping"
-				                        IsExpanded="{x:Bind ViewModel.IsCroppingEnabled, Mode=OneWay}">
+				                        IsExpanded="{x:Bind ViewModel.IsCroppingEnabled, Mode=OneWay}"
+				                        IsWrapEnabled="False">
 					<local:SettingsExpander.HeaderIcon>
 						<FontIcon Glyph="&#xE7A8;" />
 					</local:SettingsExpander.HeaderIcon>
@@ -588,7 +592,8 @@
 					</local:SettingsExpander.Items>
 				</local:SettingsExpander>
 				<local:SettingsExpander x:Uid="Profile_Cursor_AutoHide"
-				                        IsExpanded="{x:Bind ViewModel.IsAutoHideCursorEnabled, Mode=OneWay}">
+				                        IsExpanded="{x:Bind ViewModel.IsAutoHideCursorEnabled, Mode=OneWay}"
+				                        IsWrapEnabled="False">
 					<local:SettingsExpander.HeaderIcon>
 						<FontIcon Glyph="&#xEC32;" />
 					</local:SettingsExpander.HeaderIcon>
@@ -621,7 +626,8 @@
 						</local:SettingsCard>
 					</local:SettingsExpander.Items>
 				</local:SettingsExpander>
-				<local:SettingsCard x:Uid="Profile_Cursor_DrawCursor_AdjustCursorSpeed">
+				<local:SettingsCard x:Uid="Profile_Cursor_DrawCursor_AdjustCursorSpeed"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<PathIcon Data="{StaticResource MoveIconData}" />
 					</local:SettingsCard.HeaderIcon>
@@ -661,7 +667,8 @@
 						<ComboBoxItem x:Uid="Profile_Advanced_OutputAlignment_BottomRight" />
 					</ComboBox>
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Profile_Advanced_DisableDirectFlip">
+				<local:SettingsCard x:Uid="Profile_Advanced_DisableDirectFlip"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xF259;" />
 					</local:SettingsCard.HeaderIcon>

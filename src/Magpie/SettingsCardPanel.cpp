@@ -48,13 +48,15 @@ Size SettingsCardPanel::MeasureOverride(Size availableSize) {
 		return { availableSize.Width, headerSize.Height };
 	}
 
-	const float headerAvailWidth = availableSize.Width - Horizontal_Spacing - contentSize.Width;
+	const float headerAvailWidth = 
+		std::max(availableSize.Width - Horizontal_Spacing - contentSize.Width, 0.0f);
 	const bool mustWrap = contentAlignment == ContentAlignment::Vertical;
 	const bool mayWrap = mustWrap || (headerAvailWidth <= Wrap_Threshold && IsWrapEnabled());
 
 	if (mayWrap) {
 		// 测量时提供足够的空间，如果剩余的空间不够容纳 header 则换行
-		header.Measure({ availableSize.Width,availableSize.Height - contentSize.Height });
+		header.Measure({ availableSize.Width,
+			std::max(availableSize.Height - contentSize.Height, 0.0f) });
 	} else {
 		// 始终水平排列
 		header.Measure({ headerAvailWidth,availableSize.Height });
