@@ -9,6 +9,7 @@
 #include "Logger.h"
 #include "StrHelper.h"
 #include "Win32Helper.h"
+#include <bcp47mrm.h>
 
 namespace Magpie {
 
@@ -18,7 +19,11 @@ static bool IsNullOrEmptyString(const char* str) noexcept {
 	return !str || str[0] == '\0';
 }
 
+std::string ExtensionService::_languageTag;
+
 void ExtensionService::Initialize() noexcept {
+	_languageTag = StrHelper::UTF16ToUTF8(LocalizationService::Get().GetLanguage());
+
 	SmallVectorImpl<ExtensionSetting>& extSettings = AppSettings::Get().ExtensionSettings();
 	uint32_t extCount = (uint32_t)extSettings.size();
 
@@ -192,6 +197,69 @@ void ExtensionService::_SetExtensionEnabledImpl(_ExtContextData& contextData, bo
 	}
 }
 
+static void GetLocalizedString(
+	const rapidjson::GenericObject<true, rapidjson::Value>& obj,
+	const char* name,
+	std::string& value
+) noexcept {
+	auto it = obj.FindMember(name);
+	if (it == obj.MemberEnd()) {
+		return;
+	}
+
+	if (it->value.IsString()) {
+		value.assign(it->value.GetString(), it->value.GetStringLength());
+		return;
+	} if (!it->value.IsObject()) {
+		return;
+	}
+
+	// 双空结尾
+	std::wstring languages;
+	{
+		std::wstring_view curLanguage(LocalizationService::Get().GetLanguage());
+		if (curLanguage == L"en-us") {
+			// sv 后缀很重要，隐式构造的 string_view 是空字符串
+			languages = StrHelper::Concat(curLanguage, L"\0"sv);
+		} else {
+			languages = StrHelper::Concat(curLanguage, L"\0en-us\0"sv);
+		}
+	}
+	
+	// 初始设为负值，因此如果没有匹配会使用第一个
+	double bestScore = -1.0;
+	std::string_view bestCandidate;
+	for (const auto& member : it->value.GetObj()) {
+		if (!member.value.IsString() || member.value.GetStringLength() == 0) {
+			continue;
+		}
+
+		std::wstring langTag = StrHelper::UTF8ToUTF16(
+			std::string_view(member.name.GetString(), member.name.GetStringLength()));
+
+		double score = 0.0;
+		HRESULT hr = GetDistanceOfClosestLanguageInList(langTag.c_str(), languages.data(), 0, &score);
+		if (FAILED(hr)) {
+			if (hr != HRESULT_FROM_WIN32(ERROR_NO_MATCH)) {
+				Logger::Get().ComError("GetDistanceOfClosestLanguageInList 失败", hr);
+			}
+		}
+
+		if (score > bestScore) {
+			bestScore = score;
+			bestCandidate = { member.value.GetString(), member.value.GetStringLength() };
+
+			if (IsApprox(score, 1.0)) {
+				break;
+			}
+		}
+	}
+
+	if (!bestCandidate.empty()) {
+		value = bestCandidate;
+	}
+}
+
 void ExtensionService::_LoadExtension(
 	std::string_view extId,
 	const rapidjson::GenericObject<true, rapidjson::Value>& indexRootObj,
@@ -204,13 +272,13 @@ void ExtensionService::_LoadExtension(
 	_ExtContextData& contextData = *_extDatas.emplace(extId, _ExtensionData{}).first;
 	contextData.second.idx = idx;
 
-	JsonHelper::ReadString(indexRootObj, "name", contextData.second.name);
+	GetLocalizedString(indexRootObj, "name", contextData.second.name);
 	// 未提供名字时显示 ID
 	if (contextData.second.name.empty()) {
 		contextData.second.name = StrHelper::Concat("{", extId, "}");
 	}
 
-	JsonHelper::ReadString(indexRootObj, "description", contextData.second.description);
+	GetLocalizedString(indexRootObj, "description", contextData.second.description);
 
 	wil::zstring_view versionStr;
 	JsonHelper::ReadString(indexRootObj, "version", versionStr);
@@ -220,7 +288,7 @@ void ExtensionService::_LoadExtension(
 		}
 	}
 
-	JsonHelper::ReadString(indexRootObj, "author", contextData.second.author);
+	GetLocalizedString(indexRootObj, "author", contextData.second.author);
 
 	wil::zstring_view homePage;
 	JsonHelper::ReadString(indexRootObj, "home_page", homePage);
@@ -332,8 +400,7 @@ HRESULT ExtensionService::_HotApiGetLanguage(MagpieExtContext context, const cha
 		return E_INVALIDARG;
 	}
 
-	static std::string result = StrHelper::UTF16ToUTF8(LocalizationService::Get().GetLanguage());
-	*language = result.c_str();
+	*language = _languageTag.c_str();
 	return S_OK;
 }
 

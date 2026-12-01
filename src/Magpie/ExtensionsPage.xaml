@@ -7,12 +7,15 @@
       xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
       mc:Ignorable="d">
 	<local:PageFrame x:Uid="Extensions_PageFrame">
-		<Grid Padding="0,4,0,0">
+		<Grid Padding="0,4,0,0"
+		      ChildrenTransitions="{StaticResource SettingsCardsAnimations}">
 			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
 				<RowDefinition Height="Auto" />
 				<RowDefinition Height="*" />
 			</Grid.RowDefinitions>
 			<local:SimpleStackPanel Grid.Row="0"
+			                        Margin="0,0,0,10"
 			                        Orientation="Horizontal"
 			                        Spacing="8">
 				<Button Click="{x:Bind ViewModel.ImportExtension}"
@@ -45,12 +48,36 @@
 				           HorizontalAlignment="Center"
 				           TextWrapping="WrapWholeWords" />
 			</local:SimpleStackPanel>
-			<ListView Grid.Row="1"
-			          Margin="0,12,0,0"
+			<muxc:InfoBar x:Uid="Extensions_ManagementTip"
+			              Grid.Row="1"
+			              Margin="0,2,0,0"
+			              IsClosable="False"
+			              IsOpen="{x:Bind ViewModel.CanNotManage, Mode=OneWay}"
+			              Severity="Informational">
+				<muxc:InfoBar.Resources>
+					<ResourceDictionary Source="ms-appx:///Magpie/BlueInfoBarStyle.xaml" />
+				</muxc:InfoBar.Resources>
+			</muxc:InfoBar>
+			<ListView Grid.Row="2"
+			          Margin="0,2,0,0"
 			          ItemsSource="{x:Bind ViewModel.Extensions, Mode=OneTime}"
 			          SelectionMode="None"
 			          TabNavigation="Local"
 			          Visibility="{x:Bind ViewModel.HasExtension, Mode=OneWay}">
+				<ListView.Resources>
+					<Style TargetType="ListViewItem">
+						<Setter Property="Padding" Value="0" />
+						<Setter Property="MinHeight" Value="0" />
+						<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+						<Setter Property="IsTabStop" Value="False" />
+					</Style>
+				</ListView.Resources>
+				<ListView.ItemsPanel>
+					<ItemsPanelTemplate>
+						<local:SimpleStackPanel Orientation="Vertical"
+						                        Spacing="{StaticResource SettingsCardSpacing}" />
+					</ItemsPanelTemplate>
+				</ListView.ItemsPanel>
 				<ListView.ItemContainerTransitions>
 					<TransitionCollection>
 						<ContentThemeTransition />
@@ -58,20 +85,12 @@
 						<AddDeleteThemeTransition />
 					</TransitionCollection>
 				</ListView.ItemContainerTransitions>
-				<ListView.Resources>
-					<Style TargetType="ListViewItem">
-						<Setter Property="Margin" Value="0,0,0,2" />
-						<Setter Property="Padding" Value="0" />
-						<Setter Property="MinHeight" Value="0" />
-						<Setter Property="HorizontalContentAlignment" Value="Stretch" />
-						<Setter Property="IsTabStop" Value="False" />
-					</Style>
-				</ListView.Resources>
 				<ListView.ItemTemplate>
 					<DataTemplate x:DataType="local:ExtensionItem">
 						<local:SettingsExpander Description="{x:Bind Description, Mode=OneTime}"
 						                        Header="{x:Bind Name, Mode=OneTime}">
 							<ToggleSwitch x:Uid="ToggleSwitch"
+							              IsEnabled="{x:Bind CanManage, Mode=OneWay}"
 							              IsOn="{x:Bind IsEnabled, Mode=TwoWay}" />
 							<local:SettingsExpander.Items>
 								<local:SettingsCard ContentAlignment="Left">
@@ -82,56 +101,15 @@
 								</local:SettingsCard>
 								<local:SettingsCard x:Uid="Extensions_Item_Management"
 								                    IsWrapEnabled="True">
-									<local:SimpleStackPanel Orientation="Horizontal"
-									                        Spacing="8">
-										<Button>
-											<Button.Flyout>
-												<Flyout>
-													<local:SimpleStackPanel MaxWidth="260"
-													                        Orientation="Vertical"
-													                        Spacing="16">
-														<TextBlock x:Uid="Extensions_Item_LoadOrderTip"
-														           TextWrapping="WrapWholeWords" />
-														<local:SimpleStackPanel HorizontalAlignment="Left"
-														                        Spacing="4">
-															<Button HorizontalAlignment="Stretch"
-															        HorizontalContentAlignment="Left">
-																<local:SimpleStackPanel Orientation="Horizontal"
-																                        Spacing="8">
-																	<FontIcon Glyph="&#xE898;"
-																	          Style="{StaticResource ButtonFontIconStyle}" />
-																	<TextBlock x:Uid="Extensions_Item_MoveToTop" />
-																</local:SimpleStackPanel>
-															</Button>
-															<Button HorizontalAlignment="Stretch"
-															        HorizontalContentAlignment="Left">
-																<local:SimpleStackPanel Orientation="Horizontal"
-																                        Spacing="8">
-																	<FontIcon Glyph="&#xE896;"
-																	          Style="{StaticResource ButtonFontIconStyle}" />
-																	<TextBlock x:Uid="Extensions_Item_MoveToBottom" />
-																</local:SimpleStackPanel>
-															</Button>
-														</local:SimpleStackPanel>
-													</local:SimpleStackPanel>
-												</Flyout>
-											</Button.Flyout>
-											<local:SimpleStackPanel Orientation="Horizontal"
-											                        Spacing="8">
-												<FontIcon Glyph="&#xE90F;"
-												          Style="{StaticResource ButtonFontIconStyle}" />
-												<TextBlock x:Uid="Extensions_Item_ChangeLoadOrder" />
-											</local:SimpleStackPanel>
-										</Button>
-										<Button Click="{x:Bind Remove}">
-											<local:SimpleStackPanel Orientation="Horizontal"
-											                        Spacing="8">
-												<FontIcon Glyph="&#xE74D;"
-												          Style="{StaticResource ButtonFontIconStyle}" />
-												<TextBlock x:Uid="Extensions_Item_Delete" />
-											</local:SimpleStackPanel>
-										</Button>
-									</local:SimpleStackPanel>
+									<Button Click="{x:Bind Remove}"
+									        IsEnabled="{x:Bind CanManage, Mode=OneWay}">
+										<local:SimpleStackPanel Orientation="Horizontal"
+										                        Spacing="8">
+											<FontIcon Glyph="&#xE74D;"
+											          Style="{StaticResource ButtonFontIconStyle}" />
+											<TextBlock x:Uid="Extensions_Item_Delete" />
+										</local:SimpleStackPanel>
+									</Button>
 								</local:SettingsCard>
 							</local:SettingsExpander.Items>
 						</local:SettingsExpander>

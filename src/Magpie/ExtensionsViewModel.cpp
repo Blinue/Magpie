@@ -19,12 +19,20 @@
 #include "Logger.h"
 #include "StrHelper.h"
 #include "Win32Helper.h"
+#include "ScalingService.h"
+#include "XamlHelper.h"
 #include <rapidjson/document.h>
 #include <zip/zip.h>
 
 using namespace ::Magpie;
 
 namespace winrt::Magpie::implementation {
+
+ExtensionItem::ExtensionItem(std::string_view extId, const::Magpie::Extension* data)
+	: _extId(extId), _data(data)
+{
+	assert(!extId.empty() && data);
+}
 
 hstring ExtensionItem::Name() const noexcept {
 	if (_IsRemoved()) {
@@ -40,6 +48,15 @@ hstring ExtensionItem::Description() const noexcept {
 	}
 
 	return winrt::to_hstring(_data->description);
+}
+
+bool ExtensionItem::CanManage() const noexcept {
+	return !ScalingService::Get().IsScaling();
+}
+
+// 供 ExtensionsViewModel 调用，这样就无需每个 ExtensionItem 都监听缩放状态
+void ExtensionItem::OnScalingChanged() noexcept {
+	RaisePropertyChanged(L"CanManage");
 }
 
 bool ExtensionItem::IsEnabled() const noexcept {
@@ -144,6 +161,9 @@ bool ExtensionItem::_IsRemoved() const noexcept {
 }
 
 ExtensionsViewModel::ExtensionsViewModel() {
+	_scalingChangedRevoker = ScalingService::Get().IsScalingChanged(
+		auto_revoke, std::bind_front(&ExtensionsViewModel::_OnScalingChanged, this));
+
 	const SmallVectorImpl<ExtensionSetting>& extSettings = AppSettings::Get().ExtensionSettings();
 	uint32_t extCount = (uint32_t)extSettings.size();
 
@@ -276,6 +296,20 @@ winrt::fire_and_forget ExtensionsViewModel::ImportExtension() noexcept {
 
 bool ExtensionsViewModel::HasExtension() const noexcept {
 	return !AppSettings::Get().ExtensionSettings().empty();
+}
+
+bool ExtensionsViewModel::CanNotManage() const noexcept {
+	return ScalingService::Get().IsScaling();
+}
+
+void ExtensionsViewModel::_OnScalingChanged(bool) noexcept {
+	RaisePropertyChanged(L"CanNotManage");
+
+	// 通知 ExtensionItem 缩放状态变化
+	for (IInspectable extension : XamlHelper::GetItems<IInspectable>(_extensions)) {
+		auto item = extension.try_as<winrt::Magpie::ExtensionItem>();
+		get_self<ExtensionItem>(item)->OnScalingChanged();
+	}
 }
 
 void ExtensionsViewModel::_ExtensionService_Added(uint32_t extIdx) noexcept {

@@ -71,6 +71,8 @@ private:
 	phmap::node_hash_map<std::string, _ExtensionData> _extDatas;
 
 	uint32_t _nextLoadNo = 0;
+
+	static std::string _languageTag;
 };
 
 }
