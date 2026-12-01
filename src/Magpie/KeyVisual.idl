@@ -1,7 +1,6 @@
 namespace Magpie {
 	enum VisualType {
 		Small,
-		SmallOutline,
 		Large
 	};
 
@@ -9,6 +8,10 @@ namespace Magpie {
 	[Windows.UI.Xaml.TemplateVisualState("Disabled", "CommonStates")]
 	[Windows.UI.Xaml.TemplateVisualState("Default", "StateStates")]
 	[Windows.UI.Xaml.TemplateVisualState("Error", "StateStates")]
+	[Windows.UI.Xaml.TemplateVisualState("SmallText", "VisualStates")]
+	[Windows.UI.Xaml.TemplateVisualState("SmallIcon", "VisualStates")]
+	[Windows.UI.Xaml.TemplateVisualState("LargeText", "VisualStates")]
+	[Windows.UI.Xaml.TemplateVisualState("LargeIcon", "VisualStates")]
 	runtimeclass KeyVisual : Windows.UI.Xaml.Controls.Control, Windows.UI.Xaml.Data.INotifyPropertyChanged {
 		KeyVisual();
 

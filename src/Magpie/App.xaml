@@ -7,10 +7,8 @@
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
 				<muxc:XamlControlsResources ControlsResourcesVersion="Version2" />
-				<ResourceDictionary Source="ms-appx:///Magpie/KeyVisual.Resource.xaml" />
 				<ResourceDictionary Source="ms-appx:///Magpie/SettingsCard.Resource.xaml" />
 				<ResourceDictionary Source="ms-appx:///Magpie/SettingsExpander.Resource.xaml" />
-				<ResourceDictionary Source="ms-appx:///Magpie/SettingsGroup.Resource.xaml" />
 			</ResourceDictionary.MergedDictionaries>
 
 			<!--  所有的全局样式定义应放在 App.xaml 里而不是独立的 XAML 文件中。UWP 项目导入 XAML  -->

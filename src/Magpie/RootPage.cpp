@@ -88,9 +88,9 @@ void RootPage::RootPage_Loaded(IInspectable const&, RoutedEventArgs const&) {
 	XamlHelper::UpdateThemeOfTooltips(RootNavigationView(), ActualTheme());
 
 	// 启动时跳过 ToggleSwitch 的动画
-	std::vector<DependencyObject> elems{ *this };
+	SmallVector<DependencyObject> elems{ *this };
 	do {
-		std::vector<DependencyObject> temp;
+		SmallVector<DependencyObject> temp;
 
 		for (const DependencyObject& elem : elems) {
 			const int count = VisualTreeHelper::GetChildrenCount(elem);
@@ -271,6 +271,10 @@ void RootPage::NavigationView_ItemInvoked(MUXC::NavigationView const&, MUXC::Nav
 
 void RootPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
+}
+
+void RootPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 
 void RootPage::NewProfileConfirmButton_Click(IInspectable const&, RoutedEventArgs const&) {
@@ -477,7 +481,7 @@ fire_and_forget RootPage::_LoadIcon(MUXC::NavigationViewItem const& item, const 
 
 void RootPage::_UpdateIcons(bool skipDesktop) {
 	IVector<IInspectable> navMenuItems = RootNavigationView().MenuItems();
-	const std::vector<Profile>& profiles = AppSettings::Get().Profiles();
+	const SmallVectorImpl<Profile>& profiles = AppSettings::Get().Profiles();
 
 	for (uint32_t i = 0; i < profiles.size(); ++i) {
 		if (skipDesktop && !profiles[i].isPackaged) {

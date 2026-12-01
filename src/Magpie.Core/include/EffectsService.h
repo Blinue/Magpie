@@ -16,7 +16,7 @@ public:
 
 	void Uninitialize() noexcept;
 
-	const std::vector<EffectInfo>& GetEffects() noexcept;
+	const SmallVectorImpl<EffectInfo>& GetEffects() noexcept;
 
 	const EffectInfo* GetEffect(std::string_view name) noexcept;
 
@@ -54,7 +54,7 @@ private:
 		bool disableCache
 	) noexcept;
 
-	std::vector<EffectInfo> _effects;
+	SmallVector<EffectInfo, 0> _effects;
 	phmap::flat_hash_map<std::string_view, uint32_t> _effectsMap;
 
 	// 定义在实现文件

@@ -6,8 +6,9 @@
 
 namespace winrt::Magpie::implementation {
 
-struct ShortcutControl : ShortcutControlT<ShortcutControl>, wil::notify_property_changed_base<ShortcutControl> {
-	ShortcutControl();
+struct ShortcutControl : ShortcutControlT<ShortcutControl>,
+						 wil::notify_property_changed_base<ShortcutControl> {
+	void OnApplyTemplate();
 
 	fire_and_forget EditButton_Click(IInspectable const&, RoutedEventArgs const&);
 
@@ -18,6 +19,10 @@ struct ShortcutControl : ShortcutControlT<ShortcutControl>, wil::notify_property
 	void Title(hstring value);
 
 private:
+	void _IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&);
+
+	void _SetEnabledState();
+
 	void _ShortcutDialog_Closing(ContentDialog const&, ContentDialogClosingEventArgs const& args);
 
 	static LRESULT CALLBACK _LowLevelKeyboardProc(
@@ -33,6 +38,7 @@ private:
 	ShortcutAction _action = ShortcutAction::COUNT_OR_NONE;
 	hstring _title;
 
+	IsEnabledChanged_revoker _isEnabledChangedRevoker;
 	::Magpie::Event<winrt::Magpie::ShortcutAction>::EventRevoker _shortcutChangedRevoker;
 
 	::Magpie::Shortcut _shortcut;

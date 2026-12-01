@@ -177,9 +177,6 @@
     <Filter Include="Strings">
       <UniqueIdentifier>{66be9bb7-57ad-4efd-82b1-ac88ca76677f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Triggers">
-      <UniqueIdentifier>{526230b1-2568-4b66-b57e-4a5dc9a24e10}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Helpers">
       <UniqueIdentifier>{36c62660-b63e-423f-a335-8566a408f26b}</UniqueIdentifier>
     </Filter>
@@ -240,15 +237,6 @@
     <None Include="SettingsCard.idl">
       <Filter>Controls</Filter>
     </None>
-    <None Include="IsEqualStateTrigger.idl">
-      <Filter>Triggers</Filter>
-    </None>
-    <None Include="IsNullStateTrigger.idl">
-      <Filter>Triggers</Filter>
-    </None>
-    <None Include="ControlSizeTrigger.idl">
-      <Filter>Triggers</Filter>
-    </None>
     <None Include="SettingsExpander.idl">
       <Filter>Controls</Filter>
     </None>
@@ -279,6 +267,9 @@
     <None Include="res\BT2020_G24.icc">
       <Filter>Resources</Filter>
     </None>
+    <None Include="SettingsCardPanel.idl">
+      <Filter>Controls</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Page Include="HomePage.xaml">
@@ -288,9 +279,6 @@
       <Filter>Pages</Filter>
     </Page>
     <Page Include="PageFrame.xaml">
-      <Filter>Controls</Filter>
-    </Page>
-    <Page Include="KeyVisual.Resource.xaml">
       <Filter>Controls</Filter>
     </Page>
     <Page Include="ShortcutControl.xaml">
@@ -314,9 +302,6 @@
     <Page Include="SettingsExpander.Resource.xaml">
       <Filter>Controls</Filter>
     </Page>
-    <Page Include="SettingsGroup.Resource.xaml">
-      <Filter>Controls</Filter>
-    </Page>
     <Page Include="ScalingModesPage.xaml">
       <Filter>Pages</Filter>
     </Page>
@@ -336,6 +321,12 @@
       <Filter>Styles</Filter>
     </Page>
     <Page Include="DeleteConfirmationFlyoutContent.xaml">
+      <Filter>Controls</Filter>
+    </Page>
+    <Page Include="SettingsGroup.xaml">
+      <Filter>Controls</Filter>
+    </Page>
+    <Page Include="KeyVisual.xaml">
       <Filter>Controls</Filter>
     </Page>
   </ItemGroup>

@@ -34,8 +34,8 @@ void PageFrame::Loaded(IInspectable const&, RoutedEventArgs const&) {
 }
 
 void PageFrame::SizeChanged(IInspectable const&, SizeChangedEventArgs const& e) {
-	// 根据尺寸调整边距
-	const double marginWidth = e.NewSize().Width > 590 ? 40 : 25;
+	// 根据尺寸调整边距。560~590 之间内容宽度始终是 510，因此布局不会突然变化。
+	const double marginWidth = (std::clamp(e.NewSize().Width, 560.0f, 590.0f) - 510.0f) / 2.0f;
 
 	{
 		auto headerGrid = HeaderGrid();

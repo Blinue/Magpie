@@ -45,7 +45,7 @@ private:
 
 	winrt::com_ptr<IDXGISwapChain4> _dxgiSwapChain;
 	wil::unique_event_nothrow _frameLatencyWaitableObject;
-	std::vector<winrt::com_ptr<ID3D12Resource>> _frameBuffers;
+	SmallVector<winrt::com_ptr<ID3D12Resource>> _frameBuffers;
 
 	SizeU _size{};
 	uint32_t _bufferCount = 0;

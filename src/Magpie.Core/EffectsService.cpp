@@ -31,7 +31,7 @@ EffectsService::EffectsService() {}
 
 EffectsService::~EffectsService() {}
 
-static void ListEffects(std::vector<std::wstring>& result, std::wstring_view prefix = {}) {
+static void ListEffects(SmallVectorImpl<std::wstring>& result, std::wstring_view prefix = {}) {
 	result.reserve(80);
 
 	std::filesystem::path effectsDir = AppFolderManager::Get().GetBuiltInShaderEffectsDir();
@@ -68,7 +68,7 @@ static void ListEffects(std::vector<std::wstring>& result, std::wstring_view pre
 winrt::fire_and_forget EffectsService::Initialize() {
 	co_await winrt::resume_background();
 
-	std::vector<std::wstring> effectNames;
+	SmallVector<std::wstring, 0> effectNames;
 	ListEffects(effectNames);
 
 	const uint32_t nEffect = (uint32_t)effectNames.size();
@@ -113,7 +113,7 @@ void EffectsService::Uninitialize() noexcept {
 	_stopSource->isUninitialized = true;
 }
 
-const std::vector<EffectInfo>& EffectsService::GetEffects() noexcept {
+const SmallVectorImpl<EffectInfo>& EffectsService::GetEffects() noexcept {
 	_WaitForInitialize();
 	return _effects;
 }
@@ -353,7 +353,7 @@ static bool ReadFileCache(const std::string& key, ShaderEffectDrawInfo& drawInfo
 		return false;
 	}
 
-	std::vector<uint8_t> buffer;
+	SmallVector<uint8_t, 0> buffer;
 	if (!Win32Helper::ReadFile(cacheFilePath.c_str(), buffer) || buffer.empty()) {
 		return false;
 	}
@@ -378,13 +378,13 @@ static bool ReadFileCache(const std::string& key, ShaderEffectDrawInfo& drawInfo
 }
 
 static bool WriteFileCache(const std::string& key, const ShaderEffectDrawInfo& drawInfo) noexcept {
-	std::vector<uint8_t> buffer;
+	SmallVector<uint8_t, 0> buffer;
 	buffer.reserve(4096);
 
 	// 序列化
 	try {
-		yas::vector_ostream os(buffer);
-		yas::binary_oarchive<yas::vector_ostream<uint8_t>, yas::binary> oa(os);
+		SmallVectorOstream os(buffer);
+		yas::binary_oarchive<SmallVectorOstream, yas::binary> oa(os);
 
 		oa.write(EFFECT_CACHE_VERSION);
 		oa& drawInfo;
@@ -588,7 +588,8 @@ winrt::fire_and_forget EffectsService::_CompileShaderEffectAsync(
 				.Encoding = DXC_CP_UTF8
 			};
 
-			std::vector<const wchar_t*> arguments;
+			SmallVector<const wchar_t*, 0> arguments;
+			arguments.reserve(16);
 
 			arguments.push_back(L"-E");
 			arguments.push_back(L"__M");
@@ -636,7 +637,8 @@ winrt::fire_and_forget EffectsService::_CompileShaderEffectAsync(
 				arguments.push_back(L"-enable-16bit-types");
 			}
 			
-			std::vector<std::wstring> macroStrs;
+			SmallVector<std::wstring, 0> macroStrs;
+			macroStrs.reserve(macros.size());
 			for (const std::pair<std::string, std::string>& macro : macros) {
 				arguments.push_back(L"-D");
 

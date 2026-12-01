@@ -44,7 +44,17 @@ static IVector<IInspectable> ToKeys(const Shortcut& shortcut, bool isError) {
 
 ShortcutControl* ShortcutControl::_that = nullptr;
 
-ShortcutControl::ShortcutControl() {
+void ShortcutControl::OnApplyTemplate() {
+	base_type::OnApplyTemplate();
+
+	_isEnabledChangedRevoker.revoke();
+	_shortcutChangedRevoker.Revoke();
+
+	_UpdateShortcut();
+	_SetEnabledState();
+
+	_isEnabledChangedRevoker = IsEnabledChanged(auto_revoke, { this, &ShortcutControl::_IsEnabledChanged });
+
 	_shortcutChangedRevoker = AppSettings::Get().ShortcutChanged(
 		auto_revoke, std::bind_front(&ShortcutControl::_AppSettings_OnShortcutChanged, this));
 }
@@ -118,6 +128,14 @@ void ShortcutControl::Title(hstring value) {
 	if (_shortcutDialog) {
 		_shortcutDialog.Title(box_value(_title));
 	}
+}
+
+void ShortcutControl::_IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&) {
+	_SetEnabledState();
+}
+
+void ShortcutControl::_SetEnabledState() {
+	VisualStateManager::GoToState(*this, IsEnabled() ? L"Normal" : L"Disabled", true);
 }
 
 void ShortcutControl::_ShortcutDialog_Closing(ContentDialog const&, ContentDialogClosingEventArgs const& args) {
@@ -253,13 +271,16 @@ void ShortcutControl::_AppSettings_OnShortcutChanged(ShortcutAction action) {
 }
 
 void ShortcutControl::_UpdateShortcut() {
-	ShortcutAction action = Action();
-	const Shortcut& shortcut = AppSettings::Get().GetShortcut(action);
+	const Shortcut& shortcut = AppSettings::Get().GetShortcut(_action);
 
 	_shortcut = shortcut;
 	// 此时 ShortcutService 中的回调已执行
-	_isError = ShortcutService::Get().IsError(action);
-	KeysControl().ItemsSource(ToKeys(_shortcut, _isError));
+	_isError = ShortcutService::Get().IsError(_action);
+
+	if (DependencyObject itemsControl = GetTemplateChild(L"KeysControl")) {
+		itemsControl.try_as<ItemsControl>()
+			.ItemsSource(ToKeys(_shortcut, _isError));
+	}
 }
 
 }

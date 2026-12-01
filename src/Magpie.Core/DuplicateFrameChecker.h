@@ -44,7 +44,7 @@ private:
 	winrt::com_ptr<ID3D11UnorderedAccessView> _resultBufferUav;
 	winrt::com_ptr<ID3D11Buffer> _readBackBuffer;
 	winrt::com_ptr<ID3D11SamplerState> _sampler;
-	std::vector<winrt::com_ptr<ID3D11ShaderResourceView>> _frameSrvs;
+	SmallVector<winrt::com_ptr<ID3D11ShaderResourceView>> _frameSrvs;
 
 	uint32_t _oldFrameIdx = UINT_MAX;
 	uint32_t _curTargetValue = 0;

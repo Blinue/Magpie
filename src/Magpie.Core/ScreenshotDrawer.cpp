@@ -306,7 +306,7 @@ void ScreenshotDrawer::OnProducerFrameCompleted(uint64_t fenceValue) noexcept {
 			TakeScreenshotResult result;
 			std::wstring screenshotFileName;
 			if (curData.readbackBufferData) {
-				std::vector<uint8_t> pixelData(curData.bufferSize);
+				SmallVector<uint8_t, 0> pixelData(curData.bufferSize, for_overwrite);
 				std::memcpy(pixelData.data(), curData.readbackBufferData, curData.bufferSize);
 
 				HWND hwndSrc = ScalingWindow::Get().SrcHandle();

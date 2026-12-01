@@ -11,7 +11,9 @@ struct ProfilePage : ProfilePageT<ProfilePage> {
 		return *_viewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&);
+	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+
+	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
 
 	void NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&);
 

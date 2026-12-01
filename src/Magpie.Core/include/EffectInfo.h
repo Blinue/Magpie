@@ -1,4 +1,5 @@
 #pragma once
+#include "SmallVector.h"
 
 namespace Magpie {
 
@@ -30,7 +31,7 @@ DEFINE_ENUM_FLAG_OPERATORS(EffectFlags)
 struct EffectInfo {
 	std::string name;
 	std::string sortName;
-	std::vector<EffectParameterDesc> params;
+	SmallVector<EffectParameterDesc, 0> params;
 	// 0 表示可以自由缩放
 	uint32_t scaleFactor = 0;
 	// 0 表示不限制

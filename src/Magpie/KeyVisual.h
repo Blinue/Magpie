@@ -4,7 +4,7 @@
 namespace winrt::Magpie::implementation {
 
 struct KeyVisual : KeyVisualT<KeyVisual>, wil::notify_property_changed_base<KeyVisual> {
-	KeyVisual();
+	void OnApplyTemplate();
 
 	int Key() const noexcept { return _key; }
 	void Key(int value);
@@ -15,24 +15,21 @@ struct KeyVisual : KeyVisualT<KeyVisual>, wil::notify_property_changed_base<KeyV
 	bool IsError() const noexcept { return _isError; }
 	void IsError(bool value);
 
-	void OnApplyTemplate();
-
 private:
 	void _IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&);
 
 	void _Update();
-	Windows::UI::Xaml::Style _GetStyleSize(std::wstring_view styleName) const;
-	double _GetIconSize() const;
 
 	void _SetErrorState();
 	void _SetEnabledState();
+	void _SetVisualState(bool isIcon);
 
 	int _key = 0;
 	winrt::Magpie::VisualType _visualType = winrt::Magpie::VisualType::Small;
-	bool _isError = false;
-
-	ContentPresenter _keyPresenter{ nullptr };
+	
 	IsEnabledChanged_revoker _isEnabledChangedRevoker;
+
+	bool _isError = false;
 };
 
 }

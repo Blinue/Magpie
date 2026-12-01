@@ -37,8 +37,7 @@
 				</local:SimpleStackPanel>
 			</muxc:InfoBar>
 			<local:SettingsGroup x:Uid="Home_Activation">
-				<local:SettingsCard x:Uid="Home_Activation_FullscreenScaling"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Home_Activation_FullscreenScaling">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE740;" />
 					</local:SettingsCard.HeaderIcon>
@@ -48,8 +47,7 @@
 						</local:ShortcutControl.Action>
 					</local:ShortcutControl>
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Home_Activation_WindowedScaling"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Home_Activation_WindowedScaling">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE737;" />
 					</local:SettingsCard.HeaderIcon>
@@ -60,8 +58,7 @@
 					</local:ShortcutControl>
 				</local:SettingsCard>
 				<local:SettingsExpander x:Uid="Home_Activation_Timer"
-				                        Description="{x:Bind ViewModel.TimerDescription, Mode=OneWay}"
-				                        IsWrapEnabled="True">
+				                        Description="{x:Bind ViewModel.TimerDescription, Mode=OneWay}">
 					<local:SettingsExpander.HeaderIcon>
 						<FontIcon Glyph="&#xE916;" />
 					</local:SettingsExpander.HeaderIcon>
@@ -103,8 +100,7 @@
 						</local:SimpleStackPanel>
 					</local:SettingsExpander.Content>
 					<local:SettingsExpander.Items>
-						<local:SettingsCard x:Uid="Home_Activation_Timer_Delay"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Home_Activation_Timer_Delay">
 							<Grid MinWidth="{StaticResource SettingsCardContentMinWidth}">
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="*" />
@@ -129,8 +125,7 @@
 				</local:SettingsExpander>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Home_Toolbar">
-				<local:SettingsCard x:Uid="Home_Toolbar_StateToggle"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Home_Toolbar_StateToggle">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xF69E;" />
 					</local:SettingsCard.HeaderIcon>
@@ -140,8 +135,7 @@
 						</local:ShortcutControl.Action>
 					</local:ShortcutControl>
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Home_Toolbar_TakeScreenshot"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Home_Toolbar_TakeScreenshot">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE722;" />
 					</local:SettingsCard.HeaderIcon>
@@ -153,7 +147,8 @@
 				</local:SettingsCard>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Home_TouchSupport">
-				<local:SettingsCard x:Uid="Home_TouchSupport_EnableTouchSupport">
+				<local:SettingsCard x:Uid="Home_TouchSupport_EnableTouchSupport"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xEBFC;" />
 					</local:SettingsCard.HeaderIcon>
@@ -181,7 +176,8 @@
 				              Severity="Warning" />
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Home_Advanced">
-				<local:SettingsCard x:Uid="Home_Advanced_AllowScalingMaximized">
+				<local:SettingsCard x:Uid="Home_Advanced_AllowScalingMaximized"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xEECA;"
 						          RenderTransformOrigin="0.5,0.5">
@@ -193,14 +189,16 @@
 					<ToggleSwitch x:Uid="ToggleSwitch"
 					              IsOn="{x:Bind ViewModel.IsAllowScalingMaximized, Mode=TwoWay}" />
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Home_Advanced_KeepScreenOn">
+				<local:SettingsCard x:Uid="Home_Advanced_KeepScreenOn"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7F4;" />
 					</local:SettingsCard.HeaderIcon>
 					<ToggleSwitch x:Uid="ToggleSwitch"
 					              IsOn="{x:Bind ViewModel.IsKeepScreenOn, Mode=TwoWay}" />
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Home_Advanced_SimulateExclusiveFullscreen">
+				<local:SettingsCard x:Uid="Home_Advanced_SimulateExclusiveFullscreen"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xEC46;" />
 					</local:SettingsCard.HeaderIcon>
@@ -211,15 +209,15 @@
 				              IsClosable="False"
 				              IsOpen="{x:Bind ViewModel.IsSimulateExclusiveFullscreen, Mode=OneWay}"
 				              Severity="Warning" />
-				<local:SettingsCard x:Uid="Home_Advanced_InlineParams">
+				<local:SettingsCard x:Uid="Home_Advanced_InlineParams"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE9E9;" />
 					</local:SettingsCard.HeaderIcon>
 					<ToggleSwitch x:Uid="ToggleSwitch"
 					              IsOn="{x:Bind ViewModel.IsInlineParams, Mode=TwoWay}" />
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Home_Advanced_MinFrameRate"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Home_Advanced_MinFrameRate">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xECAD;" />
 					</local:SettingsCard.HeaderIcon>
@@ -232,6 +230,7 @@
 						          MinWidth="0"
 						          Margin="0,0,8,0"
 						          HorizontalAlignment="Stretch"
+						          DropDownClosed="ComboBox_DropDownClosed"
 						          DropDownOpened="ComboBox_DropDownOpened"
 						          ItemsSource="{x:Bind local:HomeViewModel.MinFrameRateOptions, Mode=OneTime}"
 						          SelectedIndex="{x:Bind ViewModel.MinFrameRateIndex, Mode=TwoWay}" />
@@ -243,7 +242,8 @@
 				<local:SettingsExpander x:Name="DeveloperModeExpander"
 				                        x:Uid="Home_Advanced_DeveloperOptions"
 				                        x:Load="{x:Bind ViewModel.IsDeveloperMode, Mode=OneWay}"
-				                        IsExpanded="True">
+				                        IsExpanded="True"
+				                        IsWrapEnabled="False">
 					<local:SettingsExpander.HeaderIcon>
 						<FontIcon Glyph="&#xEC7A;" />
 					</local:SettingsExpander.HeaderIcon>
@@ -252,8 +252,7 @@
 						              IsOn="{x:Bind ViewModel.IsDeveloperMode, Mode=TwoWay}" />
 					</local:SettingsExpander.Content>
 					<local:SettingsExpander.Items>
-						<local:SettingsCard x:Uid="Home_Advanced_DeveloperOptions_LocateLogs"
-						                    IsWrapEnabled="True">
+						<local:SettingsCard x:Uid="Home_Advanced_DeveloperOptions_LocateLogs">
 							<local:SimpleStackPanel Orientation="Horizontal"
 							                        Spacing="4">
 								<Button Click="{x:Bind ViewModel.LocateMagpieLogs}"
@@ -306,7 +305,8 @@
 						</local:SettingsCard>
 						<local:SettingsCard x:Uid="Home_Advanced_DeveloperOptions_DuplicateFrameDetection"
 						                    IsWrapEnabled="True">
-							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+							<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+								    DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.DuplicateFrameDetectionMode, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Always" />
 								<ComboBoxItem x:Uid="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Dynamic" />

@@ -1,4 +1,4 @@
-// 移植自 https://github.com/CommunityToolkit/Windows/tree/efbaf965029806fe29e02a6421af3c8f434e1460/components/SettingsControls/src/SettingsExpander
+// 移植自 https://github.com/CommunityToolkit/Windows/tree/main/components/SettingsControls/src/SettingsExpander
 
 #include "pch.h"
 #include "SettingsExpander.h"
@@ -143,11 +143,14 @@ void SettingsExpander::_RegisterDependencyProperties() {
 		L"IsWrapEnabled",
 		xaml_typename<bool>(),
 		xaml_typename<class_type>(),
-		nullptr
+		PropertyMetadata(box_value(true))
 	);
 }
 
-void SettingsExpander::_OnIsExpandedChanged(DependencyObject const& sender, DependencyPropertyChangedEventArgs const& args) {
+void SettingsExpander::_OnIsExpandedChanged(
+	DependencyObject const& sender,
+	DependencyPropertyChangedEventArgs const& args
+) {
 	SettingsExpander* that = get_self<SettingsExpander>(sender.try_as<class_type>());
 
 	if (args.NewValue().try_as<bool>().value()) {
