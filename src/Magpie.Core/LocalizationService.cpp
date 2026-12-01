@@ -31,13 +31,13 @@ static std::array SUPPORTED_LANGUAGES = {
 
 void LocalizationService::EarlyInitialize() {
 	// 非打包应用默认使用“Windows 显示语言”，这里自行切换至“首选语言”
+
+	// 双空结尾
 	std::wstring userLanguages;
 	for (const winrt::hstring& language : winrt::UserProfile::GlobalizationPreferences::Languages()) {
 		userLanguages += language;
 		userLanguages += L'\0';
 	}
-	// 要求双空结尾
-	userLanguages += L'\0';
 
 	double bestScore = 0.0;
 	// 没有支持的语言则回落到英语

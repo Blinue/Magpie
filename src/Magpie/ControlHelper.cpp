@@ -16,20 +16,25 @@ void ControlHelper::ComboBox_DropDownOpened(const IInspectable& sender) {
 	const auto& rootPage = App::Get().RootPage();
 	XamlHelper::UpdateThemeOfXamlPopups(rootPage.XamlRoot(), rootPage.ActualTheme());
 
-	// 修复下拉框位置不正确的问题
+	// 修复下拉框显示后 ComboBox 尺寸变化的问题
 	// https://github.com/microsoft/microsoft-ui-xaml/issues/4551
 	winrt::ComboBox comboBox = sender.try_as<winrt::ComboBox>();
-	winrt::IInspectable selectedItem = comboBox.SelectedItem();
-	if (!selectedItem) {
-		return;
-	}
+	// 旧尺寸备份在 Tag 里
+	assert(!comboBox.Tag());
+	comboBox.Tag(winrt::box_value(winrt::Size((float)comboBox.Width(), (float)comboBox.Height())));
+	comboBox.Width(comboBox.ActualWidth());
+	comboBox.Height(comboBox.ActualHeight());
+}
 
-	if (std::optional<winrt::hstring> str = selectedItem.try_as<winrt::hstring>()) {
-		comboBox.PlaceholderText(*str);
-	} else if (winrt::ContentControl container = selectedItem.try_as<winrt::ContentControl>()) {
-		if (std::optional<winrt::hstring> strContent = container.Content().try_as<winrt::hstring>()) {
-			comboBox.PlaceholderText(*strContent);
-		}
+void ControlHelper::ComboBox_DropDownClosed(const winrt::IInspectable& sender) {
+	winrt::ComboBox comboBox = sender.try_as<winrt::ComboBox>();
+	// 还原旧尺寸
+	if (std::optional<winrt::Size> oldSize = comboBox.Tag().try_as<winrt::Size>()) {
+		comboBox.Tag(nullptr);
+		comboBox.Width(oldSize->Width);
+		comboBox.Height(oldSize->Height);
+	} else {
+		assert(false);
 	}
 }
 

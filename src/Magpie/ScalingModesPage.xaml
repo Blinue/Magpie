@@ -384,6 +384,7 @@
 																	<local:SimpleStackPanel Spacing="8">
 																		<TextBlock x:Uid="ScalingModes_ScaleFlyout_Type" />
 																		<ComboBox HorizontalAlignment="Stretch"
+																		          DropDownClosed="ComboBox_DropDownClosed"
 																		          DropDownOpened="ComboBox_DropDownOpened"
 																		          SelectedIndex="{x:Bind ScalingType, Mode=TwoWay}">
 																			<ComboBox.Resources>

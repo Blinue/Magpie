@@ -158,7 +158,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<PathIcon Data="{StaticResource SpecialEffectSizeIconData}" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          ItemsSource="{x:Bind ViewModel.ScalingModes, Mode=OneTime}"
 					          SelectedIndex="{x:Bind ViewModel.ScalingMode, Mode=TwoWay}" />
 				</local:SettingsCard>
@@ -167,7 +168,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE9A6;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          ItemsSource="{x:Bind ViewModel.CaptureMethods, Mode=OneTime}"
 					          SelectedIndex="{x:Bind ViewModel.CaptureMethod, Mode=TwoWay}" />
 				</local:SettingsCard>
@@ -182,7 +184,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE945;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          SelectedIndex="{x:Bind ViewModel.AutoScale, Mode=TwoWay}">
 						<ComboBoxItem x:Uid="Profile_General_AutoScale_Disabled" />
 						<ComboBoxItem x:Uid="Profile_General_AutoScale_Fullscreen" />
@@ -203,7 +206,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xf5a9;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          SelectedIndex="{x:Bind ViewModel.MultiMonitorUsage, Mode=TwoWay}">
 						<ComboBoxItem x:Uid="Profile_General_Multimonitor_Closest" />
 						<ComboBoxItem x:Uid="Profile_General_Multimonitor_Intersected" />
@@ -227,6 +231,7 @@
 						          Grid.Column="0"
 						          HorizontalAlignment="Stretch"
 						          VerticalAlignment="Stretch"
+						          DropDownClosed="ComboBox_DropDownClosed"
 						          DropDownOpened="ComboBox_DropDownOpened"
 						          SelectedIndex="{x:Bind ViewModel.InitialWindowedScaleFactor, Mode=TwoWay}"
 						          SelectionChanged="InitialWindowedScaleFactorComboBox_SelectionChanged">
@@ -270,7 +275,8 @@
 					<local:SettingsExpander.Items>
 						<local:SettingsCard x:Uid="Profile_Toolbar_InitialState_Fullscreen"
 						                    IsWrapEnabled="True">
-							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+							<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+							          DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.FullscreenInitialToolbarState, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Profile_Toolbar_InitialState_Off" />
 								<ComboBoxItem x:Uid="Profile_Toolbar_InitialState_AlwaysShow" />
@@ -279,7 +285,8 @@
 						</local:SettingsCard>
 						<local:SettingsCard x:Uid="Profile_Toolbar_InitialState_Windowed"
 						                    IsWrapEnabled="True">
-							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+							<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+							          DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.WindowedInitialToolbarState, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Profile_Toolbar_InitialState_Off" />
 								<ComboBoxItem x:Uid="Profile_Toolbar_InitialState_AlwaysShow" />
@@ -423,7 +430,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xf211;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          ItemsSource="{x:Bind ViewModel.GraphicsCards, Mode=OneWay}"
 					          SelectedIndex="{x:Bind ViewModel.GraphicsCard, Mode=TwoWay}" />
 				</local:SettingsCard>
@@ -561,6 +569,7 @@
 							          Grid.Column="0"
 							          HorizontalAlignment="Stretch"
 							          VerticalAlignment="Stretch"
+							          DropDownClosed="ComboBox_DropDownClosed"
 							          DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.CursorScaling, Mode=TwoWay}"
 							          SelectionChanged="CursorScalingComboBox_SelectionChanged">
@@ -595,7 +604,8 @@
 					<local:SettingsExpander.Items>
 						<local:SettingsCard x:Uid="Profile_Cursor_DrawCursor_Interpolation"
 						                    IsWrapEnabled="True">
-							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+							<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+							          DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.CursorInterpolationMode, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Profile_Cursor_DrawCursor_Interpolation_NearestNeighbor" />
 								<ComboBoxItem x:Uid="Profile_Cursor_DrawCursor_Interpolation_Bilinear" />
@@ -666,7 +676,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE799;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          SelectedIndex="{x:Bind ViewModel.OutputAlignment, Mode=TwoWay}">
 						<ComboBoxItem x:Uid="Profile_Advanced_OutputAlignment_TopLeft" />
 						<ComboBoxItem x:Uid="Profile_Advanced_OutputAlignment_TopCenter" />

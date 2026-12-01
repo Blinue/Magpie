@@ -24,4 +24,8 @@ void SettingsPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspecta
 	ControlHelper::ComboBox_DropDownOpened(sender);
 }
 
+void SettingsPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+	ControlHelper::ComboBox_DropDownClosed(sender);
+}
+
 }

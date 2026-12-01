@@ -232,6 +232,7 @@
 						          MinWidth="0"
 						          Margin="0,0,8,0"
 						          HorizontalAlignment="Stretch"
+						          DropDownClosed="ComboBox_DropDownClosed"
 						          DropDownOpened="ComboBox_DropDownOpened"
 						          ItemsSource="{x:Bind local:HomeViewModel.MinFrameRateOptions, Mode=OneTime}"
 						          SelectedIndex="{x:Bind ViewModel.MinFrameRateIndex, Mode=TwoWay}" />
@@ -298,7 +299,8 @@
 						</local:SettingsCard>
 						<local:SettingsCard x:Uid="Home_Advanced_DeveloperOptions_DuplicateFrameDetection"
 						                    IsWrapEnabled="True">
-							<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+							<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+							          DropDownOpened="ComboBox_DropDownOpened"
 							          SelectedIndex="{x:Bind ViewModel.DuplicateFrameDetectionMode, Mode=TwoWay}">
 								<ComboBoxItem x:Uid="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Always" />
 								<ComboBoxItem x:Uid="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Dynamic" />
