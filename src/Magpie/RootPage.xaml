@@ -120,6 +120,7 @@
 										          x:Uid="Root_NewProfileFlyout_ComboBox"
 										          Margin="0,0,0,10"
 										          HorizontalAlignment="Stretch"
+										          DropDownClosed="ComboBox_DropDownClosed"
 										          DropDownOpened="ComboBox_DropDownOpened"
 										          ItemsSource="{x:Bind NewProfileViewModel.CandidateWindows, Mode=OneWay}"
 										          SelectedIndex="{x:Bind NewProfileViewModel.CandidateWindowIndex, Mode=TwoWay}">
@@ -161,6 +162,7 @@
 											<TextBlock x:Uid="Root_NewProfileFlyout_CopyFrom" />
 											<ComboBox x:Name="ProfilesComboBox"
 											          HorizontalAlignment="Stretch"
+											          DropDownClosed="ComboBox_DropDownClosed"
 											          DropDownOpened="ComboBox_DropDownOpened"
 											          ItemsSource="{x:Bind NewProfileViewModel.Profiles, Mode=OneWay}"
 											          SelectedIndex="{x:Bind NewProfileViewModel.ProfileIndex, Mode=TwoWay}">

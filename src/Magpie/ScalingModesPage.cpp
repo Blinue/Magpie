@@ -18,8 +18,12 @@ ScalingModesPage::ScalingModesPage() {
 	_BuildEffectMenu();
 }
 
-void ScalingModesPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) {
+void ScalingModesPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
+}
+
+void ScalingModesPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 
 void ScalingModesPage::NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&) {

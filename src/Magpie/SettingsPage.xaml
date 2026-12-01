@@ -16,7 +16,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE8C1;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          ItemsSource="{x:Bind ViewModel.Languages, Mode=OneTime}"
 					          SelectedIndex="{x:Bind ViewModel.Language, Mode=TwoWay}" />
 				</local:SettingsCard>
@@ -34,7 +35,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xEF1F;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          SelectedIndex="{x:Bind ViewModel.Theme, Mode=TwoWay}">
 						<ComboBoxItem x:Uid="Settings_General_Theme_System" />
 						<ComboBoxItem x:Uid="Settings_General_Theme_Light" />

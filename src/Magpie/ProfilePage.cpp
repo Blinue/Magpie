@@ -19,8 +19,12 @@ void ProfilePage::OnNavigatedTo(Navigation::NavigationEventArgs const& args) {
 	_viewModel = make_self<ProfileViewModel>(profileIdx);
 }
 
-void ProfilePage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) {
+void ProfilePage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
+}
+
+void ProfilePage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 
 void ProfilePage::NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&) {

@@ -273,6 +273,10 @@ void RootPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable 
 	ControlHelper::ComboBox_DropDownOpened(sender);
 }
 
+void RootPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+	ControlHelper::ComboBox_DropDownClosed(sender);
+}
+
 void RootPage::NewProfileConfirmButton_Click(IInspectable const&, RoutedEventArgs const&) {
 	_newProfileViewModel->Confirm();
 	NewProfileFlyout().Hide();

@@ -45,7 +45,9 @@ struct RootPage : RootPageT<RootPage> {
 		return *_newProfileViewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const&, IInspectable const&) const;
+	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+
+	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
 
 	void NewProfileConfirmButton_Click(IInspectable const&, RoutedEventArgs const&);
 
