@@ -46,8 +46,6 @@ SettingsCard::SettingsCard() {
 	DefaultStyleKey(box_value(GetRuntimeClassName()));
 }
 
-SettingsCard::~SettingsCard() {}
-
 void SettingsCard::OnApplyTemplate() {
 	_sizeChangedRevoker.revoke();
 	_isEnabledChangedRevoker.revoke();

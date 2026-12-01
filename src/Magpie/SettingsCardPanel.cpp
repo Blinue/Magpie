@@ -21,6 +21,10 @@ SettingsCardPanel::SettingsCardPanel() {
 	_RegisterDependencyProperties();
 }
 
+static bool IsEmptySize(Size size) noexcept {
+	return size.Width == 0.0f || size.Height == 0.0f;
+}
+
 Size SettingsCardPanel::MeasureOverride(Size availableSize) {
 	assert(!std::isinf(availableSize.Width));
 
@@ -42,7 +46,7 @@ Size SettingsCardPanel::MeasureOverride(Size availableSize) {
 	}
 
 	// content 无内容则只显示 header
-	if (contentSize.Width == 0.0f || contentSize.Height == 0.0f) {
+	if (IsEmptySize(contentSize)) {
 		header.Measure(availableSize);
 		Size headerSize = header.DesiredSize();
 		return { availableSize.Width, headerSize.Height };
@@ -64,7 +68,7 @@ Size SettingsCardPanel::MeasureOverride(Size availableSize) {
 
 	Size headerSize = header.DesiredSize();
 	// header 无内容则只显示 content
-	if (headerSize.Width == 0.0f || headerSize.Height == 0.0f) {
+	if (IsEmptySize(headerSize)) {
 		return { availableSize.Width, contentSize.Height };
 	}
 
@@ -112,8 +116,7 @@ Size SettingsCardPanel::ArrangeOverride(Size finalSize) {
 
 		Rect contentRect = {
 			0,
-			(headerSize.Width == 0.0f || headerSize.Height == 0.0f) ?
-				0 : headerSize.Height + Vertical_Spacing,
+			IsEmptySize(headerSize) ? 0 : headerSize.Height + Vertical_Spacing,
 			contentSize.Width,
 			contentSize.Height
 		};

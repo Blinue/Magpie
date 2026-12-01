@@ -3,8 +3,7 @@
 
 namespace winrt::Magpie::implementation {
 
-struct SettingsCardPanel : SettingsCardPanelT<SettingsCardPanel>,
-						   wil::notify_property_changed_base<SettingsCardPanel> {
+struct SettingsCardPanel : SettingsCardPanelT<SettingsCardPanel> {
 	DEFINE_DEPENDENCY_PROPERTY(winrt::Magpie::ContentAlignment, ContentAlignment, _contentAlignmentProperty)
 	DEFINE_DEPENDENCY_PROPERTY(bool, IsWrapEnabled, _isWrapEnabledProperty)
 

@@ -15,7 +15,6 @@ struct SettingsCard : SettingsCardT<SettingsCard> {
 
 public:
 	SettingsCard();
-	~SettingsCard();
 
 	void OnApplyTemplate();
 
