@@ -171,10 +171,6 @@
       <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
-    <ClInclude Include="KeyVisualState.h">
-      <DependentUpon>KeyVisualState.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
     <ClInclude Include="MagpieExtApi.h" />
     <ClInclude Include="MainWindow.h" />
     <ClInclude Include="NotifyIconService.h" />
@@ -369,10 +365,6 @@
       <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
-    <ClCompile Include="KeyVisualState.cpp">
-      <DependentUpon>KeyVisualState.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MainWindow.cpp" />
     <ClCompile Include="NotifyIconService.cpp" />
@@ -553,9 +545,6 @@
     <None Include="TitleBarControl.idl">
       <DependentUpon>TitleBarControl.xaml</DependentUpon>
       <SubType>Code</SubType>
-    </None>
-    <None Include="KeyVisualState.idl">
-      <SubType>Designer</SubType>
     </None>
     <None Include="WrapPanel.idl">
       <SubType>Designer</SubType>
