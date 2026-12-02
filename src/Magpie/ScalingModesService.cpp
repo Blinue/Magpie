@@ -245,7 +245,7 @@ bool ScalingModesService::Import(const rapidjson::GenericObject<true, rapidjson:
 		return true;
 	}
 
-	std::vector<ScalingMode> scalingModes;
+	SmallVector<ScalingMode, 0> scalingModes;
 	scalingModes.reserve(size);
 
 	for (const auto& elem : scalingModesArray) {

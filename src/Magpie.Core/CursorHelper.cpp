@@ -199,7 +199,7 @@ static wil::unique_hcursor LoadIcoFromFileMap(
 		}
 
 		// 寻找完美匹配或更大的资源
-		std::vector<const ICONDIRENTRY*> entries(entryCount);
+		SmallVector<const ICONDIRENTRY*> entries(entryCount);
 
 		for (uint32_t i = 0; i < entryCount; ++i) {
 			entries[i] = &pEntries[i];
@@ -234,7 +234,7 @@ static wil::unique_hcursor LoadIcoFromFileMap(
 
 	// RT_CURSOR 结构为 LOCALHEADER 后跟位图数据
 	// https://learn.microsoft.com/en-us/windows/win32/menurc/resource-file-formats#cursor-and-icon-resources
-	ByteBuffer cursorData(sizeof(LOCALHEADER) + targetEntry->dwBytesInRes);
+	ByteBuffer cursorData(sizeof(LOCALHEADER) + targetEntry->dwBytesInRes, for_overwrite);
 	// 设置热点
 	*(LOCALHEADER*)cursorData.Data() = { targetEntry->xHotSpot, targetEntry->yHotSpot };
 	// 读取位图数据

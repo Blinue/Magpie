@@ -1,11 +1,8 @@
 namespace Magpie {
 	[Windows.UI.Xaml.TemplateVisualState("Normal", "CommonStates")]
 	[Windows.UI.Xaml.TemplateVisualState("Disabled", "CommonStates")]
-	runtimeclass SettingsGroup : Windows.UI.Xaml.Controls.ItemsControl {
+	runtimeclass SettingsGroup : Windows.UI.Xaml.Controls.ItemsControl, Windows.UI.Xaml.Data.INotifyPropertyChanged {
 		SettingsGroup();
-
-		static Windows.UI.Xaml.DependencyProperty HeaderProperty { get; };
-		static Windows.UI.Xaml.DependencyProperty DescriptionProperty { get; };
 		
 		String Header;
 		Object Description;

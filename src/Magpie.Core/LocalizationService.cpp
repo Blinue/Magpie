@@ -30,8 +30,8 @@ static std::array SUPPORTED_LANGUAGES = {
 };
 
 void LocalizationService::EarlyInitialize() {
-	// 非打包应用默认使用“Windows 显示语言”，这里自行切换至“首选语言”。
-	
+	// 非打包应用默认使用“Windows 显示语言”，这里自行切换至“首选语言”
+
 	// 双空结尾
 	std::wstring userLanguages;
 	for (const winrt::hstring& language : winrt::UserProfile::GlobalizationPreferences::Languages()) {

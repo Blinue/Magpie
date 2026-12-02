@@ -2,6 +2,7 @@
 #include "Event.h"
 #include "Profile.h"
 #include "Shortcut.h"
+#include "ScalingMode.h"
 #include "Singleton.h"
 #include "OptionDesc.h"
 #include "ScalingMode.h"

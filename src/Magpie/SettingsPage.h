@@ -13,6 +13,8 @@ struct SettingsPage : SettingsPageT<SettingsPage> {
 
 	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
 
+	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
+
 private:
 	com_ptr<SettingsViewModel> _viewModel = make_self<SettingsViewModel>();
 };

@@ -527,8 +527,8 @@ static float GetSDRWhiteLevel(std::wstring_view monitorName) noexcept {
 		return 1.0f;
 	}
 
-	std::vector<DISPLAYCONFIG_PATH_INFO> paths(pathCount);
-	std::vector<DISPLAYCONFIG_MODE_INFO> modes(modeCount);
+	SmallVector<DISPLAYCONFIG_PATH_INFO, 0> paths(pathCount);
+	SmallVector<DISPLAYCONFIG_MODE_INFO, 0> modes(modeCount);
 	if (QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths.data(), &modeCount, modes.data(), nullptr) != ERROR_SUCCESS) {
 		return 1.0f;
 	}

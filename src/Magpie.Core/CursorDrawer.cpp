@@ -821,7 +821,7 @@ bool CursorDrawer::_ResolveCursorFramePixels(
 		}
 	};
 
-	ByteBuffer pixels(bi.bmiHeader.biSizeImage);
+	ByteBuffer pixels(bi.bmiHeader.biSizeImage, for_overwrite);
 	wil::unique_hdc_window hdcScreen(wil::window_dc(GetDC(NULL)));
 	if (GetDIBits(hdcScreen.get(), hColorBmp ? hColorBmp : hMaskBmp, 0, bmpSize.height,
 		pixels.Data(), &bi, DIB_RGB_COLORS) != (int)bmpSize.height
@@ -852,7 +852,7 @@ bool CursorDrawer::_ResolveCursorFramePixels(
 		if (hasAlpha) {
 			// 彩色光标
 			cursorFrame.type = _CursorType::Color;
-			cursorFrame.resTextureData.Resize(bi.bmiHeader.biSizeImage * 2);
+			cursorFrame.resTextureData.Reset((uint64_t)bi.bmiHeader.biSizeImage * 2, for_overwrite);
 
 			HALF* textureData = (HALF*)cursorFrame.resTextureData.Data();
 
@@ -863,7 +863,7 @@ bool CursorDrawer::_ResolveCursorFramePixels(
 			}
 		} else {
 			// 彩色掩码光标。如果不需要应用 XOR 则转换成彩色光标
-			ByteBuffer maskPixels(bi.bmiHeader.biSizeImage);
+			ByteBuffer maskPixels(bi.bmiHeader.biSizeImage, for_overwrite);
 
 			if (GetDIBits(hdcScreen.get(), hMaskBmp, 0, bmpSize.height,
 				maskPixels.Data(), &bi, DIB_RGB_COLORS) != (int)bmpSize.height
@@ -887,7 +887,7 @@ bool CursorDrawer::_ResolveCursorFramePixels(
 			if (canConvertToColor) {
 				// 转换为彩色光标以获得更好的插值效果和渲染性能
 				cursorFrame.type = _CursorType::Color;
-				cursorFrame.resTextureData.Resize(bi.bmiHeader.biSizeImage * 2);
+				cursorFrame.resTextureData.Reset((uint64_t)bi.bmiHeader.biSizeImage * 2, for_overwrite);
 
 				HALF* textureData = (HALF*)cursorFrame.resTextureData.Data();
 
@@ -937,7 +937,7 @@ bool CursorDrawer::_ResolveCursorFramePixels(
 		if (canConvertToColor) {
 			// 转换为彩色光标以获得更好的插值效果和渲染性能
 			cursorFrame.type = _CursorType::Color;
-			cursorFrame.resTextureData.Resize(bi.bmiHeader.biSizeImage * 2);
+			cursorFrame.resTextureData.Reset((uint64_t)bi.bmiHeader.biSizeImage * 2, for_overwrite);
 
 			HALF* textureData = (HALF*)cursorFrame.resTextureData.Data();
 
@@ -1545,7 +1545,7 @@ void CursorDrawer::_EvictOldCursorDatas(uint64_t completedFenceValue) noexcept {
 		return;
 	}
 
-	std::vector<const std::pair<const _CursorKey, _CursorData>*> cursorInfos;
+	SmallVector<const std::pair<const _CursorKey, _CursorData>*> cursorInfos;
 	for (const auto& pair : _cursorDatas) {
 		cursorInfos.push_back(&pair);
 	}

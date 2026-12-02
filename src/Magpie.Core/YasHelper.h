@@ -66,7 +66,7 @@ struct serializer<
 struct SimpleBlob : winrt::implements<SimpleBlob, ID3DBlob,
 	winrt::non_agile, winrt::no_weak_ref, winrt::no_module_lock> {
 public:
-	SimpleBlob(uint32_t size) : _buffer(size), _size(size) {}
+	SimpleBlob(uint32_t size) : _buffer(size, Magpie::for_overwrite), _size(size) {}
 
 	void* STDMETHODCALLTYPE GetBufferPointer() noexcept override {
 		return _buffer.Data();
@@ -109,6 +109,26 @@ struct serializer<
 
 		return ar;
 	}
+};
+
+}
+
+namespace Magpie {
+
+struct SmallVectorOstream {
+	SmallVectorOstream(SmallVectorImpl<uint8_t>& buffer) : _buffer(buffer) {}
+	SmallVectorOstream(const SmallVectorOstream&) = delete;
+	SmallVectorOstream(SmallVectorOstream&&) = default;
+
+	template <typename T>
+	std::size_t write(const T* ptr, std::size_t size) noexcept {
+		const uint8_t* cptr = (const uint8_t*)ptr;
+		_buffer.insert(_buffer.end(), cptr, cptr + size);
+		return size;
+	}
+
+private:
+	Magpie::SmallVectorImpl<uint8_t>& _buffer;
 };
 
 }

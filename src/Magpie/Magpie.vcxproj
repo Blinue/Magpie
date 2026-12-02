@@ -142,10 +142,6 @@
     </ClInclude>
     <ClInclude Include="ControlHelper.h" />
     <ClInclude Include="ContentDialogHelper.h" />
-    <ClInclude Include="ControlSizeTrigger.h">
-      <DependentUpon>ControlSizeTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
     <ClInclude Include="DeleteConfirmationFlyoutContent.h">
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -175,14 +171,6 @@
       <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
-    <ClInclude Include="IsEqualStateTrigger.h">
-      <DependentUpon>IsEqualStateTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
-    <ClInclude Include="IsNullStateTrigger.h">
-      <DependentUpon>IsNullStateTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
     <ClInclude Include="KeyVisualState.h">
       <DependentUpon>KeyVisualState.idl</DependentUpon>
       <SubType>Code</SubType>
@@ -192,6 +180,10 @@
     <ClInclude Include="NotifyIconService.h" />
     <ClInclude Include="SettingsCard.h">
       <DependentUpon>SettingsCard.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
+    <ClInclude Include="SettingsCardPanel.h">
+      <DependentUpon>SettingsCardPanel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="SettingsExpander.h">
@@ -232,7 +224,7 @@
     </ClInclude>
     <ClInclude Include="ShortcutHelper.h" />
     <ClInclude Include="KeyVisual.h">
-      <DependentUpon>KeyVisual.idl</DependentUpon>
+      <DependentUpon>KeyVisual.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="PageFrame.h">
@@ -261,7 +253,7 @@
       <DependentUpon>App.xaml</DependentUpon>
     </ClInclude>
     <ClInclude Include="SettingsGroup.h">
-      <DependentUpon>SettingsGroup.idl</DependentUpon>
+      <DependentUpon>SettingsGroup.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="SettingsPage.h">
@@ -350,10 +342,6 @@
     </ClCompile>
     <ClCompile Include="ContentDialogHelper.cpp" />
     <ClCompile Include="ControlHelper.cpp" />
-    <ClCompile Include="ControlSizeTrigger.cpp">
-      <DependentUpon>ControlSizeTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
     <ClCompile Include="DeleteConfirmationFlyoutContent.cpp">
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -381,14 +369,6 @@
       <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
-    <ClCompile Include="IsEqualStateTrigger.cpp">
-      <DependentUpon>IsEqualStateTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
-    <ClCompile Include="IsNullStateTrigger.cpp">
-      <DependentUpon>IsNullStateTrigger.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
     <ClCompile Include="KeyVisualState.cpp">
       <DependentUpon>KeyVisualState.idl</DependentUpon>
       <SubType>Code</SubType>
@@ -400,6 +380,10 @@
     <ClCompile Include="ScalingMode.cpp" />
     <ClCompile Include="SettingsCard.cpp">
       <DependentUpon>SettingsCard.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
+    <ClCompile Include="SettingsCardPanel.cpp">
+      <DependentUpon>SettingsCardPanel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="SettingsExpander.cpp">
@@ -438,7 +422,7 @@
     </ClCompile>
     <ClCompile Include="ShortcutHelper.cpp" />
     <ClCompile Include="KeyVisual.cpp">
-      <DependentUpon>KeyVisual.idl</DependentUpon>
+      <DependentUpon>KeyVisual.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="PageFrame.cpp">
@@ -470,7 +454,7 @@
     </ClCompile>
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
     <ClCompile Include="SettingsGroup.cpp">
-      <DependentUpon>SettingsGroup.idl</DependentUpon>
+      <DependentUpon>SettingsGroup.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="SettingsPage.cpp">
@@ -532,6 +516,9 @@
       <DependentUpon>ExtensionsPage.xaml</DependentUpon>
       <SubType>Code</SubType>
     </None>
+    <None Include="SettingsCardPanel.idl">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DeleteConfirmationFlyoutContent.idl">
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -554,15 +541,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="SettingsExpander.idl">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="IsEqualStateTrigger.idl">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="IsNullStateTrigger.idl">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="ControlSizeTrigger.idl">
       <SubType>Designer</SubType>
     </None>
     <None Include="SettingsCard.idl">
@@ -616,6 +594,7 @@
       <SubType>Code</SubType>
     </None>
     <None Include="KeyVisual.idl">
+      <DependentUpon>KeyVisual.xaml</DependentUpon>
       <SubType>Designer</SubType>
     </None>
     <None Include="BoolNegationConverter.idl">
@@ -642,6 +621,7 @@
       <SubType>Code</SubType>
     </None>
     <None Include="SettingsGroup.idl">
+      <DependentUpon>SettingsGroup.xaml</DependentUpon>
       <SubType>Designer</SubType>
     </None>
     <None Include="AboutPage.idl">
@@ -696,8 +676,7 @@
     <Page Include="HomePage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="KeyVisual.Resource.xaml">
-      <DependentUpon>KeyVisual.idl</DependentUpon>
+    <Page Include="KeyVisual.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Include="RootPage.xaml">
@@ -717,8 +696,7 @@
       <DependentUpon>SettingsExpander.idl</DependentUpon>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="SettingsGroup.Resource.xaml">
-      <DependentUpon>SettingsGroup.idl</DependentUpon>
+    <Page Include="SettingsGroup.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Include="SettingsPage.xaml">

@@ -1,5 +1,6 @@
 #pragma once
 #include "OptionDesc.h"
+#include "SmallVector.h"
 #include <parallel_hashmap/phmap.h>
 
 namespace Magpie {
@@ -220,7 +221,7 @@ struct ScalingOptions {
 	DEFINE_FLAG_ACCESSOR(IsTopmostDisabled, ScalingFlags::DisableTopmost, flags)
 	DEFINE_FLAG_ACCESSOR(IsResourceAliasingDisabled, ScalingFlags::DisableResourceAliasing, flags)
 	
-	std::vector<EffectOption> effects;
+	SmallVector<EffectOption, 0> effects;
 	ScalingFlags flags = ScalingFlags::AdjustCursorSpeed;
 	Cropping cropping{};
 	GraphicsCardId graphicsCardId;

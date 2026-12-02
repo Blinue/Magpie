@@ -153,13 +153,13 @@ private:
 #endif
 	winrt::com_ptr<ID3D12CommandQueue> _commandQueue;
 
-	std::vector<winrt::com_ptr<ID3D12CommandAllocator>> _commandAllocators;
+	SmallVector<winrt::com_ptr<ID3D12CommandAllocator>> _commandAllocators;
 	winrt::com_ptr<ID3D12GraphicsCommandList> _commandList;
 
 	winrt::com_ptr<ID3D12Fence1> _fence;
 	uint64_t _curFenceValue = 0;
 
-	std::vector<uint64_t> _frameFenceValues;
+	SmallVector<uint64_t> _frameFenceValues;
 	uint32_t _curFrameIndex = 0;
 
 	D3D_SHADER_MODEL _shaderModel = D3D_SHADER_MODEL_5_1;

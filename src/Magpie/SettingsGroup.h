@@ -3,23 +3,21 @@
 
 namespace winrt::Magpie::implementation {
 
-struct SettingsGroup : SettingsGroupT<SettingsGroup> {
-#pragma warning(suppress: 26815) // PREFast 误把 hstring 当成指针
-	DEFINE_DEPENDENCY_PROPERTY(hstring, Header, _headerProperty)
-	DEFINE_DEPENDENCY_PROPERTY(IInspectable, Description, _descriptionProperty)
-
-public:
-	SettingsGroup();
-
+struct SettingsGroup : SettingsGroupT<SettingsGroup>,
+					   wil::notify_property_changed_base<SettingsGroup> {
 	void OnApplyTemplate();
 
+	hstring Header() const { return _header; }
+	void Header(hstring value);
+
+	IInspectable Description() const { return _description; }
+	void Description(IInspectable value);
+
 private:
-	static void _RegisterDependencyProperties();
-
-	static void _OnDescriptionChanged(DependencyObject const& sender, DependencyPropertyChangedEventArgs const&);
-
 	void _SetEnabledState();
 
+	hstring _header;
+	IInspectable _description;
 	IsEnabledChanged_revoker _isEnabledChangedRevoker;
 };
 

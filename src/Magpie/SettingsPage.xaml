@@ -12,12 +12,12 @@
 		                        ChildrenTransitions="{StaticResource SettingsCardsAnimations}"
 		                        Spacing="{StaticResource SettingsGroupSpacing}">
 			<local:SettingsGroup x:Uid="Settings_General">
-				<local:SettingsCard x:Uid="Settings_General_Language"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Settings_General_Language">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE8C1;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          ItemsSource="{x:Bind ViewModel.Languages, Mode=OneTime}"
 					          SelectedIndex="{x:Bind ViewModel.Language, Mode=TwoWay}" />
 				</local:SettingsCard>
@@ -31,19 +31,20 @@
 						        Click="{x:Bind ViewModel.Restart}" />
 					</muxc:InfoBar.ActionButton>
 				</muxc:InfoBar>
-				<local:SettingsCard x:Uid="Settings_General_Theme"
-				                    IsWrapEnabled="True">
+				<local:SettingsCard x:Uid="Settings_General_Theme">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xEF1F;" />
 					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
 					          SelectedIndex="{x:Bind ViewModel.Theme, Mode=TwoWay}">
 						<ComboBoxItem x:Uid="Settings_General_Theme_System" />
 						<ComboBoxItem x:Uid="Settings_General_Theme_Light" />
 						<ComboBoxItem x:Uid="Settings_General_Theme_Dark" />
 					</ComboBox>
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Settings_General_PortableMode">
+				<local:SettingsCard x:Uid="Settings_General_PortableMode"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE88E;" />
 					</local:SettingsCard.HeaderIcon>
@@ -54,7 +55,8 @@
 					<ToggleSwitch x:Uid="ToggleSwitch"
 					              IsOn="{x:Bind ViewModel.IsPortableMode, Mode=TwoWay}" />
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Settings_General_ShowNotifyIcon">
+				<local:SettingsCard x:Uid="Settings_General_ShowNotifyIcon"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE9F5;" />
 					</local:SettingsCard.HeaderIcon>
@@ -63,7 +65,8 @@
 				</local:SettingsCard>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Settings_Launch">
-				<local:SettingsCard x:Uid="Settings_Launch_RunAtStartup">
+				<local:SettingsCard x:Uid="Settings_Launch_RunAtStartup"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7B5;" />
 					</local:SettingsCard.HeaderIcon>
@@ -71,7 +74,8 @@
 					              IsOn="{x:Bind ViewModel.IsRunAtStartup, Mode=TwoWay}" />
 				</local:SettingsCard>
 				<local:SettingsCard x:Uid="Settings_Launch_AlwaysRunAsAdmin"
-				                    IsEnabled="{x:Bind ViewModel.IsProcessElevated, Mode=OneTime}">
+				                    IsEnabled="{x:Bind ViewModel.IsProcessElevated, Mode=OneTime}"
+				                    IsWrapEnabled="False">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7EF;" />
 					</local:SettingsCard.HeaderIcon>
