@@ -4,6 +4,9 @@ namespace Magpie {
 		Large
 	};
 
+	[default_interface]
+	runtimeclass KeyVisualState {}
+
 	[Windows.UI.Xaml.TemplateVisualState("Normal", "CommonStates")]
 	[Windows.UI.Xaml.TemplateVisualState("Disabled", "CommonStates")]
 	[Windows.UI.Xaml.TemplateVisualState("Default", "StateStates")]
@@ -15,8 +18,7 @@ namespace Magpie {
 	runtimeclass KeyVisual : Windows.UI.Xaml.Controls.Control, Windows.UI.Xaml.Data.INotifyPropertyChanged {
 		KeyVisual();
 
-		Int32 Key;
 		VisualType VisualType;
-		Boolean IsError;
+		KeyVisualState State;
 	}
 }

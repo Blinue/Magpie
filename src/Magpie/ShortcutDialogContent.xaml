@@ -34,10 +34,8 @@
 		</ItemsControl.ItemsPanel>
 		<ItemsControl.ItemTemplate>
 			<DataTemplate x:DataType="local:KeyVisualState">
-				<local:KeyVisual Key="{x:Bind Key, Mode=OneTime}"
-				                 Height="56"
-				                 IsError="{x:Bind IsError, Mode=OneTime}"
-				                 IsTabStop="False"
+				<local:KeyVisual Height="56"
+				                 State="{x:Bind}"
 				                 VisualType="Large" />
 			</DataTemplate>
 		</ItemsControl.ItemTemplate>

@@ -1,5 +1,8 @@
 #include "pch.h"
 #include "KeyVisual.h"
+#if __has_include("KeyVisualState.g.cpp")
+#include "KeyVisualState.g.cpp"
+#endif
 #if __has_include("KeyVisual.g.cpp")
 #include "KeyVisual.g.cpp"
 #endif
@@ -13,9 +16,9 @@ using namespace Windows::UI::Xaml::Markup;
 namespace winrt::Magpie::implementation {
 
 void KeyVisual::OnApplyTemplate() {
-	base_type::OnApplyTemplate();
-
 	_isEnabledChangedRevoker.revoke();
+
+	base_type::OnApplyTemplate();
 
 	_Update();
 	_SetEnabledState();
@@ -24,14 +27,8 @@ void KeyVisual::OnApplyTemplate() {
 	_isEnabledChangedRevoker = IsEnabledChanged(auto_revoke, { this, &KeyVisual::_IsEnabledChanged });
 }
 
-void KeyVisual::Key(int value) {
-	if (value == _key) {
-		return;
-	}
-
-	_key = value;
-	RaisePropertyChanged(L"Key");
-
+void KeyVisual::State(winrt::Magpie::KeyVisualState value) {
+	_state = get_self<KeyVisualState>(value);
 	_Update();
 }
 
@@ -46,22 +43,15 @@ void KeyVisual::VisualType(winrt::Magpie::VisualType value) {
 	_Update();
 }
 
-void KeyVisual::IsError(bool value) {
-	if (value == _isError) {
-		return;
-	}
-
-	_isError = value;
-	RaisePropertyChanged(L"IsError");
-
-	_SetErrorState();
-}
-
 void KeyVisual::_IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&) {
 	_SetEnabledState();
 }
 
 void KeyVisual::_Update() {
+	if (!_state) {
+		return;
+	}
+
 	ContentPresenter keyPresenter{ nullptr };
 	if (DependencyObject object = GetTemplateChild(L"KeyPresenter")) {
 		keyPresenter = object.try_as<ContentPresenter>();
@@ -71,7 +61,7 @@ void KeyVisual::_Update() {
 		return;
 	}
 
-	uint8_t key = (uint8_t)Key();
+	uint8_t key = (uint8_t)_state->Key();
 	switch (key) {
 	case VK_UP:
 		_SetVisualState(true);
@@ -125,7 +115,11 @@ void KeyVisual::_Update() {
 }
 
 void KeyVisual::_SetErrorState() {
-	VisualStateManager::GoToState(*this, IsError() ? L"Error" : L"Default", true);
+	if (!_state) {
+		return;
+	}
+
+	VisualStateManager::GoToState(*this, _state->IsError() ? L"Error" : L"Default", true);
 }
 
 void KeyVisual::_SetEnabledState() {
