@@ -57,15 +57,15 @@ struct ScalingModeItem : ScalingModeItemT<ScalingModeItem>,
 
 	bool CanMoveDown() const noexcept;
 
-	void MoveUp() noexcept;
+	void MoveUp() const noexcept;
 
-	void MoveDown() noexcept;
+	void MoveDown() const noexcept;
 
 	bool CanReorderEffects() const noexcept;
 
 	bool IsShowMoveButtons() const noexcept;
 
-	void Remove();
+	void Remove() const;
 
 	IVector<IInspectable> LinkedProfiles() const noexcept {
 		return _linkedProfiles;
@@ -77,8 +77,6 @@ struct ScalingModeItem : ScalingModeItemT<ScalingModeItem>,
 
 private:
 	void _Index(uint32_t value) noexcept;
-
-	bool _IsRemoved() const noexcept;
 
 	void _ScalingModesService_Added(::Magpie::EffectAddedWay);
 

@@ -17,6 +17,7 @@
 #include <cstdlib>
 #include <string>
 #include <string_view>
+#include <array>
 #include <algorithm>
 #include <functional>
 #include <span>

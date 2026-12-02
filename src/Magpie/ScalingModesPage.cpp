@@ -72,6 +72,8 @@ void ScalingModesPage::RemoveScalingModeMenuItem_Click(IInspectable const& sende
 	} else {
 		scalingModeItem->Remove();
 	}
+
+	_moreOptionsButton = nullptr;
 }
 
 void ScalingModesPage::_BuildEffectMenu() noexcept {
