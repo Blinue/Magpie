@@ -28,131 +28,6 @@ namespace Magpie {
 // 如果配置文件和已发布的正式版本不再兼容，应提高此版本号
 static constexpr uint32_t CONFIG_VERSION = 5;
 
-// 将热键存储为 uint32_t
-// 不能存储为字符串，因为某些键的字符相同，如句号和小键盘的点
-static uint32_t EncodeShortcut(const Shortcut& shortcut) noexcept {
-	uint32_t value = shortcut.code;
-	if (shortcut.win) {
-		value |= 0x100;
-	}
-	if (shortcut.ctrl) {
-		value |= 0x200;
-	}
-	if (shortcut.alt) {
-		value |= 0x400;
-	}
-	if (shortcut.shift) {
-		value |= 0x800;
-	}
-	return value;
-}
-
-static void DecodeShortcut(uint32_t value, Shortcut& shortcut) noexcept {
-	if (value > 0xfff) {
-		return;
-	}
-
-	shortcut.code = value & 0xff;
-	shortcut.win = value & 0x100;
-	shortcut.ctrl = value & 0x200;
-	shortcut.alt = value & 0x400;
-	shortcut.shift = value & 0x800;
-}
-
-static void WriteProfile(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const Profile& profile) noexcept {
-	writer.StartObject();
-	if (!profile.name.empty()) {
-		writer.Key("name");
-		writer.String(StrHelper::UTF16ToUTF8(profile.name).c_str());
-		writer.Key("packaged");
-		writer.Bool(profile.isPackaged);
-		writer.Key("pathRule");
-		writer.String(StrHelper::UTF16ToUTF8(profile.pathRule).c_str());
-		writer.Key("classNameRule");
-		writer.String(StrHelper::UTF16ToUTF8(profile.classNameRule).c_str());
-		writer.Key("launcherPath");
-		writer.String(StrHelper::UTF16ToUTF8(profile.launcherPath.native()).c_str());
-		writer.Key("autoScale");
-		writer.Uint((uint32_t)profile.autoScale);
-		writer.Key("launchParameters");
-		writer.String(StrHelper::UTF16ToUTF8(profile.launchParameters).c_str());
-	}
-
-	writer.Key("scalingMode");
-	writer.Int(profile.scalingMode);
-	writer.Key("captureMethod");
-	writer.Uint((uint32_t)profile.captureMethod);
-	writer.Key("multiMonitorUsage");
-	writer.Uint((uint32_t)profile.multiMonitorUsage);
-
-	writer.Key("initialWindowedScaleFactor");
-	writer.Uint((uint32_t)profile.initialWindowedScaleFactor);
-	writer.Key("customInitialWindowedScaleFactor");
-	writer.Double(profile.customInitialWindowedScaleFactor);
-
-	writer.Key("fullscreenInitialToolbarState");
-	writer.Uint((uint32_t)profile.fullscreenInitialToolbarState);
-	writer.Key("windowedInitialToolbarState");
-	writer.Uint((uint32_t)profile.windowedInitialToolbarState);
-	writer.Key("screenshotsDir");
-	writer.String(StrHelper::UTF16ToUTF8(profile.screenshotsDir.native()).c_str());
-	writer.Key("screenshotFilenameTemplate");
-	writer.String(profile.screenshotFilenameTemplate.c_str());
-
-	writer.Key("graphicsCardId");
-	writer.StartObject();
-	writer.Key("idx");
-	writer.Int(profile.graphicsCardId.idx);
-	writer.Key("vendorId");
-	writer.Uint(profile.graphicsCardId.vendorId);
-	writer.Key("deviceId");
-	writer.Uint(profile.graphicsCardId.deviceId);
-	writer.EndObject();
-	writer.Key("frameRateLimiterEnabled");
-	writer.Bool(profile.isFrameRateLimiterEnabled);
-	writer.Key("maxFrameRate");
-	writer.Double(profile.maxFrameRate);
-
-	writer.Key("3DGameMode");
-	writer.Bool(profile.Is3DGameMode());
-	writer.Key("captureTitleBar");
-	writer.Bool(profile.IsCaptureTitleBar());
-	writer.Key("adjustCursorSpeed");
-	writer.Bool(profile.IsAdjustCursorSpeed());
-	writer.Key("disableDirectFlip");
-	writer.Bool(profile.IsDirectFlipDisabled());
-
-	writer.Key("cursorScaling");
-	writer.Uint((uint32_t)profile.cursorScaling);
-	writer.Key("customCursorScaling");
-	writer.Double(profile.customCursorScaleFactor);
-	writer.Key("cursorInterpolationMode");
-	writer.Uint((uint32_t)profile.cursorInterpolationMode);
-	writer.Key("autoHideCursorEnabled");
-	writer.Bool(profile.isAutoHideCursorEnabled);
-	writer.Key("autoHideCursorDelay");
-	writer.Double(profile.autoHideCursorDelay);
-
-	writer.Key("croppingEnabled");
-	writer.Bool(profile.isCroppingEnabled);
-	writer.Key("cropping");
-	writer.StartObject();
-	writer.Key("left");
-	writer.Double(profile.cropping.Left);
-	writer.Key("top");
-	writer.Double(profile.cropping.Top);
-	writer.Key("right");
-	writer.Double(profile.cropping.Right);
-	writer.Key("bottom");
-	writer.Double(profile.cropping.Bottom);
-	writer.EndObject();
-
-	writer.Key("outputAlignment");
-	writer.Uint((uint32_t)profile.outputAlignment);
-
-	writer.EndObject();
-}
-
 static void ReplaceIcon(HINSTANCE hInst, HWND hWnd, bool large) noexcept {
 	HICON hIconApp = NULL;
 	LoadIconMetric(hInst, MAKEINTRESOURCE(IDI_APP), large ? LIM_LARGE : LIM_SMALL, &hIconApp);
@@ -508,6 +383,130 @@ void AppSettings::_UpdateWindowPlacement() noexcept {
 	_isMainWindowMaximized = wp.showCmd == SW_MAXIMIZE;
 }
 
+// 将热键存储为 uint32_t。不能存储为字符串，因为某些键的字符相同，如句号和小键盘的点
+static uint32_t EncodeShortcut(const Shortcut& shortcut) noexcept {
+	uint32_t value = shortcut.code;
+	if (shortcut.win) {
+		value |= 0x100;
+	}
+	if (shortcut.ctrl) {
+		value |= 0x200;
+	}
+	if (shortcut.alt) {
+		value |= 0x400;
+	}
+	if (shortcut.shift) {
+		value |= 0x800;
+	}
+	return value;
+}
+
+static void DecodeShortcut(uint32_t value, Shortcut& shortcut) noexcept {
+	if (value > 0xfff) {
+		return;
+	}
+
+	shortcut.code = value & 0xff;
+	shortcut.win = value & 0x100;
+	shortcut.ctrl = value & 0x200;
+	shortcut.alt = value & 0x400;
+	shortcut.shift = value & 0x800;
+}
+
+static void WriteProfile(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const Profile& profile) noexcept {
+	writer.StartObject();
+	if (!profile.name.empty()) {
+		writer.Key("name");
+		writer.String(StrHelper::UTF16ToUTF8(profile.name).c_str());
+		writer.Key("packaged");
+		writer.Bool(profile.isPackaged);
+		writer.Key("pathRule");
+		writer.String(StrHelper::UTF16ToUTF8(profile.pathRule).c_str());
+		writer.Key("classNameRule");
+		writer.String(StrHelper::UTF16ToUTF8(profile.classNameRule).c_str());
+		writer.Key("launcherPath");
+		writer.String(StrHelper::UTF16ToUTF8(profile.launcherPath.native()).c_str());
+		writer.Key("autoScale");
+		writer.Uint((uint32_t)profile.autoScale);
+		writer.Key("launchParameters");
+		writer.String(StrHelper::UTF16ToUTF8(profile.launchParameters).c_str());
+	}
+
+	writer.Key("scalingMode");
+	writer.Int(profile.scalingMode);
+	writer.Key("captureMethod");
+	writer.Uint((uint32_t)profile.captureMethod);
+	writer.Key("multiMonitorUsage");
+	writer.Uint((uint32_t)profile.multiMonitorUsage);
+
+	writer.Key("initialWindowedScaleFactor");
+	writer.Uint((uint32_t)profile.initialWindowedScaleFactor);
+	writer.Key("customInitialWindowedScaleFactor");
+	writer.Double(profile.customInitialWindowedScaleFactor);
+
+	writer.Key("fullscreenInitialToolbarState");
+	writer.Uint((uint32_t)profile.fullscreenInitialToolbarState);
+	writer.Key("windowedInitialToolbarState");
+	writer.Uint((uint32_t)profile.windowedInitialToolbarState);
+	writer.Key("screenshotsDir");
+	writer.String(StrHelper::UTF16ToUTF8(profile.screenshotsDir.native()).c_str());
+	writer.Key("screenshotFilenameTemplate");
+	writer.String(profile.screenshotFilenameTemplate.c_str());
+
+	writer.Key("graphicsCardId");
+	writer.StartObject();
+	writer.Key("idx");
+	writer.Int(profile.graphicsCardId.idx);
+	writer.Key("vendorId");
+	writer.Uint(profile.graphicsCardId.vendorId);
+	writer.Key("deviceId");
+	writer.Uint(profile.graphicsCardId.deviceId);
+	writer.EndObject();
+	writer.Key("frameRateLimiterEnabled");
+	writer.Bool(profile.isFrameRateLimiterEnabled);
+	writer.Key("maxFrameRate");
+	writer.Double(profile.maxFrameRate);
+
+	writer.Key("3DGameMode");
+	writer.Bool(profile.Is3DGameMode());
+	writer.Key("captureTitleBar");
+	writer.Bool(profile.IsCaptureTitleBar());
+	writer.Key("adjustCursorSpeed");
+	writer.Bool(profile.IsAdjustCursorSpeed());
+	writer.Key("disableDirectFlip");
+	writer.Bool(profile.IsDirectFlipDisabled());
+
+	writer.Key("cursorScaling");
+	writer.Uint((uint32_t)profile.cursorScaling);
+	writer.Key("customCursorScaling");
+	writer.Double(profile.customCursorScaleFactor);
+	writer.Key("cursorInterpolationMode");
+	writer.Uint((uint32_t)profile.cursorInterpolationMode);
+	writer.Key("autoHideCursorEnabled");
+	writer.Bool(profile.isAutoHideCursorEnabled);
+	writer.Key("autoHideCursorDelay");
+	writer.Double(profile.autoHideCursorDelay);
+
+	writer.Key("croppingEnabled");
+	writer.Bool(profile.isCroppingEnabled);
+	writer.Key("cropping");
+	writer.StartObject();
+	writer.Key("left");
+	writer.Double(profile.cropping.Left);
+	writer.Key("top");
+	writer.Double(profile.cropping.Top);
+	writer.Key("right");
+	writer.Double(profile.cropping.Right);
+	writer.Key("bottom");
+	writer.Double(profile.cropping.Bottom);
+	writer.EndObject();
+
+	writer.Key("outputAlignment");
+	writer.Uint((uint32_t)profile.outputAlignment);
+
+	writer.EndObject();
+}
+
 rapidjson::StringBuffer AppSettings::_WriteConfigJson() const noexcept {
 	rapidjson::StringBuffer json;
 	rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(json);
@@ -600,8 +599,8 @@ rapidjson::StringBuffer AppSettings::_WriteConfigJson() const noexcept {
 	writer.Key("profiles");
 	writer.StartArray();
 	WriteProfile(writer, _defaultProfile);
-	for (const Profile& rule : _profiles) {
-		WriteProfile(writer, rule);
+	for (const Profile& profile : _profiles) {
+		WriteProfile(writer, profile);
 	}
 	writer.EndArray();
 

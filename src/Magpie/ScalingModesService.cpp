@@ -66,13 +66,13 @@ static void UpdateProfileAfterMove(Profile& profile, int idx, int targetIdx) {
 }
 
 bool ScalingModesService::MoveScalingMode(uint32_t scalingModeIdx, bool isMoveUp) {
-	SmallVectorImpl<ScalingMode>& profiles = AppSettings::Get().ScalingModes();
-	if (isMoveUp ? scalingModeIdx == 0 : scalingModeIdx + 1 >= (uint32_t)profiles.size()) {
+	SmallVectorImpl<ScalingMode>& scalingModes = AppSettings::Get().ScalingModes();
+	if (isMoveUp ? scalingModeIdx == 0 : scalingModeIdx + 1 >= (uint32_t)scalingModes.size()) {
 		return false;
 	}
 
 	int targetIdx = isMoveUp ? (int)scalingModeIdx - 1 : (int)scalingModeIdx + 1;
-	std::swap(profiles[scalingModeIdx], profiles[targetIdx]);
+	std::swap(scalingModes[scalingModeIdx], scalingModes[targetIdx]);
 
 	UpdateProfileAfterMove(
 		AppSettings::Get().DefaultProfile(),

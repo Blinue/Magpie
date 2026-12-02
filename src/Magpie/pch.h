@@ -73,8 +73,6 @@
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Microsoft.UI.Xaml.XamlTypeInfo.h>
 
-#include <wil/cppwinrt_authoring.h>
-
 namespace winrt {
 using namespace Windows::ApplicationModel::Resources;
 using namespace Windows::ApplicationModel::Resources::Core;
@@ -90,6 +88,8 @@ using namespace Windows::UI::Xaml::Media;
 
 namespace MUXC = Microsoft::UI::Xaml::Controls;
 }
+
+#include <wil/cppwinrt_authoring.h>
 
 // fmt
 #include <fmt/format.h>

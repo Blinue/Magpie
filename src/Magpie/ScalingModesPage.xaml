@@ -394,7 +394,7 @@
 																			<ComboBox.Resources>
 																				<Style x:Key="Description"
 																				       TargetType="TextBlock">
-																					<Setter Property="FontSize" Value="12" />
+																					<Setter Property="FontSize" Value="{StaticResource SecondaryTextFontSize}" />
 																					<Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
 																					<Setter Property="TextWrapping" Value="WrapWholeWords" />
 																				</Style>
