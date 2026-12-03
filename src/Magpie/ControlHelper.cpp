@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "ControlHelper.h"
 #include "App.h"
-#include "RootPage.h"
 
 using namespace winrt::Magpie::implementation;
 namespace winrt {
@@ -11,14 +10,18 @@ using namespace Windows::UI::Xaml::Controls;
 namespace Magpie {
 
 void ControlHelper::ComboBox_DropDownOpened(const IInspectable& sender) {
+	winrt::ComboBox comboBox = sender.try_as<winrt::ComboBox>();
+
 	// 修复下拉框不适配主题的问题
 	// https://github.com/microsoft/microsoft-ui-xaml/issues/6622
-	const auto& rootPage = App::Get().RootPage();
-	XamlHelper::UpdateThemeOfXamlPopups(rootPage.XamlRoot(), rootPage.ActualTheme());
+	XamlHelper::UpdateThemeOfXamlPopups(
+		comboBox.XamlRoot(),
+		App::Get().IsDarkTheme() ? winrt::ElementTheme::Dark : winrt::ElementTheme::Light
+	);
 
 	// 修复下拉框显示后 ComboBox 尺寸变化的问题
 	// https://github.com/microsoft/microsoft-ui-xaml/issues/4551
-	winrt::ComboBox comboBox = sender.try_as<winrt::ComboBox>();
+	
 	// 旧尺寸备份在 Tag 里
 	assert(!comboBox.Tag());
 	comboBox.Tag(winrt::box_value(winrt::Size((float)comboBox.Width(), (float)comboBox.Height())));
