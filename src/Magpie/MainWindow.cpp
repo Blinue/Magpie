@@ -74,10 +74,18 @@ bool MainWindow::Create() noexcept {
 
 	// 焦点始终位于 _hwndXamlIsland 中
 	_xamlSource.TakeFocusRequested(
-		[](winrt::DesktopWindowXamlSource const& sender,
-		winrt::DesktopWindowXamlSourceTakeFocusRequestedEventArgs const& args
+		[](const winrt::DesktopWindowXamlSource& sender,
+		const winrt::DesktopWindowXamlSourceTakeFocusRequestedEventArgs& args
 	) {
-		sender.NavigateFocus(args.Request());
+		winrt::XamlSourceFocusNavigationRequest request = args.Request();
+		winrt::XamlSourceFocusNavigationReason reason = request.Reason();
+		// 只处理 First 和 Last，这会在 XAML Islands 内导航到第一个控件前或最后一个控件后时发生。
+		// 其他类型的请求没有意义，必须忽略，如果也传递给 NavigateFocus 可能导致无限递归。
+		if (reason == winrt::XamlSourceFocusNavigationReason::First ||
+			reason == winrt::XamlSourceFocusNavigationReason::Last)
+		{
+			sender.NavigateFocus(request);
+		}
 	});
 
 	// 使 XAML Islands 背景透明，从而显露出 DWM 绘制的背景。Win11 22H2 前我们使用纯色背景，
