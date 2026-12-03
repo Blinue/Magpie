@@ -1,5 +1,4 @@
 namespace Magpie {
 	[default_interface]
-	runtimeclass ShortcutDialogContent : Windows.UI.Xaml.Controls.Grid {
-	}
+	runtimeclass ShortcutDialogContent : Windows.UI.Xaml.Controls.UserControl {}
 }

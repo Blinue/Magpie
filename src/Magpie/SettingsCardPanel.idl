@@ -7,13 +7,13 @@ namespace Magpie {
 		Vertical
 	};
 	
-    runtimeclass SettingsCardPanel : Windows.UI.Xaml.Controls.Panel {
-        SettingsCardPanel();
+	runtimeclass SettingsCardPanel : Windows.UI.Xaml.Controls.Panel {
+		SettingsCardPanel();
 
 		static Windows.UI.Xaml.DependencyProperty ContentAlignmentProperty { get; };
 		static Windows.UI.Xaml.DependencyProperty IsWrapEnabledProperty { get; };
 
 		ContentAlignment ContentAlignment;
 		Boolean IsWrapEnabled;
-    }
+	}
 }

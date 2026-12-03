@@ -39,14 +39,14 @@ namespace Magpie {
 		Int32 InitialWindowedScaleFactor;
 		Double CustomInitialWindowedScaleFactor;
 
-		String InitialToolbarStateDescription{ get; };
+		String InitialToolbarStateDescription { get; };
 		Int32 FullscreenInitialToolbarState;
 		Int32 WindowedInitialToolbarState;
-		String ScreenshotSaveDirectory{ get; };
-		void OpenScreenshotSaveDirectory ();
-		void ChangeScreenshotSaveDirectory ();
+		String ScreenshotSaveDirectory { get; };
+		void OpenScreenshotSaveDirectory();
+		void ChangeScreenshotSaveDirectory();
 		String ScreenshotFilenameTemplate;
-		Boolean IsScreenshotFilenameTemplateValid{ get; };
+		Boolean IsScreenshotFilenameTemplateValid { get; };
 
 		IVector<IInspectable> GraphicsCards { get; };
 		Int32 GraphicsCard;

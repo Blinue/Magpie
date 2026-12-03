@@ -179,7 +179,8 @@ void SettingsCardPanel::_OnLayoutPropertyChanged(
 	const DependencyPropertyChangedEventArgs&
 ) {
 	SettingsCardPanel* that = get_self<SettingsCardPanel>(sender.try_as<class_type>());
-	that->UpdateLayout();
+	that->InvalidateMeasure();
+	that->InvalidateArrange();
 }
 
 }

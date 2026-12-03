@@ -15,9 +15,9 @@ void SimpleStackPanel::Orientation(enum Orientation value) {
 	}
 
 	_orientation = value;
-	RaisePropertyChanged(L"Orientation");
-
 	_UpdateLayout();
+
+	RaisePropertyChanged(L"Orientation");
 }
 
 void SimpleStackPanel::Padding(const Thickness& value) {
@@ -26,9 +26,9 @@ void SimpleStackPanel::Padding(const Thickness& value) {
 	}
 
 	_padding = value;
-	RaisePropertyChanged(L"Padding");
-
 	_UpdateLayout();
+
+	RaisePropertyChanged(L"Padding");
 }
 
 void SimpleStackPanel::Spacing(double value) {
@@ -37,9 +37,9 @@ void SimpleStackPanel::Spacing(double value) {
 	}
 
 	_spacing = value;
-	RaisePropertyChanged(L"Spacing");
-
 	_UpdateLayout();
+
+	RaisePropertyChanged(L"Spacing");
 }
 
 Size SimpleStackPanel::MeasureOverride(Size availableSize) const {

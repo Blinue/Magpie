@@ -6,7 +6,7 @@
 #include "App.h"
 #include "AppSettings.h"
 #include "ContentDialogHelper.h"
-#include "KeyVisualState.h"
+#include "KeyVisual.h"
 #include "LocalizationService.h"
 #include "Logger.h"
 #include "MainWindow.h"

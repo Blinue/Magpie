@@ -18,7 +18,6 @@ namespace Magpie {
 #include "SettingsExpander.idl"
 #include "SettingsGroup.idl"
 #include "KeyVisual.idl"
-#include "KeyVisualState.idl"
 #include "ShortcutControl.idl"
 #include "ShortcutDialogContent.idl"
 #include "DeleteConfirmationFlyoutContent.idl"
