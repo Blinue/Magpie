@@ -22,6 +22,7 @@ namespace Magpie {
 #include "ShortcutControl.idl"
 #include "ShortcutDialogContent.idl"
 #include "DeleteConfirmationFlyoutContent.idl"
+#include "DetailedComboBoxItem.idl"
 #include "HomeViewModel.idl"
 #include "EffectParametersViewModel.idl"
 #include "ScalingModeEffectItem.idl"

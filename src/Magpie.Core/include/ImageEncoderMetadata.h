@@ -20,10 +20,12 @@ struct ImageEncoderOptionDesc {
 };
 
 struct ImageEncoderMetadata {
+	// 必需
 	std::string name;
-	std::string description;
+	// 必需
 	std::string fileExtension;
-
+	std::string description;
+	
 	SmallVector<ImageEncoderOptionDesc, 0> optionDescs;
 };
 

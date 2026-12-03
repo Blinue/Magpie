@@ -369,28 +369,28 @@
   <data name="ScalingModes_ScaleFlyout_Type.Text" xml:space="preserve">
     <value>类型</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Header" xml:space="preserve">
     <value>绝对</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Description" xml:space="preserve">
     <value>指定缩放后的尺寸</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Header" xml:space="preserve">
     <value>倍数</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Description" xml:space="preserve">
     <value>指定相对于输入图像的缩放倍数</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Header" xml:space="preserve">
     <value>填充</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Description" xml:space="preserve">
     <value>充满屏幕，画面可能被拉伸</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Header" xml:space="preserve">
     <value>适应</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Description" xml:space="preserve">
     <value>指定等比缩放到充满屏幕后的缩放倍数</value>
   </data>
   <data name="Profile_General.Header" xml:space="preserve">
@@ -1194,5 +1194,11 @@
   </data>
   <data name="Extensions_Item_Delete.Text" xml:space="preserve">
     <value>删除</value>
+  </data>
+  <data name="ImageEncoder_PNG_Description" xml:space="preserve">
+    <value>广泛支持的无损压缩图像编码格式</value>
+  </data>
+  <data name="Profile_Toolbar_ScreenshotImageFormat.Header" xml:space="preserve">
+    <value>截图图像格式</value>
   </data>
 </root>

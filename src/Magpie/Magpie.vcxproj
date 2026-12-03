@@ -145,6 +145,10 @@
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="DetailedComboBoxItem.h">
+      <DependentUpon>DetailedComboBoxItem.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
     <ClInclude Include="EffectHelper.h" />
     <ClInclude Include="EffectParametersViewModel.h">
       <DependentUpon>EffectParametersViewModel.idl</DependentUpon>
@@ -341,6 +345,10 @@
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
+    <ClCompile Include="DetailedComboBoxItem.cpp">
+      <DependentUpon>DetailedComboBoxItem.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
     <ClCompile Include="EffectParametersViewModel.cpp">
       <DependentUpon>EffectParametersViewModel.idl</DependentUpon>
       <SubType>Code</SubType>
@@ -496,6 +504,10 @@
     <ClCompile Include="XamlHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="DetailedComboBoxItem.idl">
+      <DependentUpon>DetailedComboBoxItem.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </None>
     <None Include="InfoGrid.idl">
       <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -650,6 +662,9 @@
     </Page>
     <Page Include="CriticalButtonStyle.xaml" />
     <Page Include="DeleteConfirmationFlyoutContent.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DetailedComboBoxItem.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Include="ExtensionsPage.xaml">

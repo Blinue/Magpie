@@ -47,6 +47,8 @@ namespace Magpie {
 		void ChangeScreenshotSaveDirectory();
 		String ScreenshotFilenameTemplate;
 		Boolean IsScreenshotFilenameTemplateValid { get; };
+		IVector<IInspectable> ScreenshotImageFormats { get; };
+		Int32 ScreenshotImageFormat;
 
 		IVector<IInspectable> GraphicsCards { get; };
 		Int32 GraphicsCard;

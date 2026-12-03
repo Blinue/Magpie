@@ -105,6 +105,11 @@ struct ProfileViewModel : ProfileViewModelT<ProfileViewModel>,
 		return _isScreenshotFilenameTemplateValid;
 	}
 
+	IVector<IInspectable> ScreenshotImageFormats() const noexcept;
+
+	int ScreenshotImageFormat() const noexcept;
+	void ScreenshotImageFormat(int value);
+
 	IVector<IInspectable> GraphicsCards() const noexcept;
 
 	int GraphicsCard() const noexcept;

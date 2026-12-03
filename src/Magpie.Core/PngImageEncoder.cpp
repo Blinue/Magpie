@@ -4,6 +4,7 @@
 #include "MemStream.h"
 #include "resource.h"
 #include "Win32Helper.h"
+#include "LocalizationService.h"
 #include <wincodec.h>
 
 namespace Magpie {
@@ -11,7 +12,9 @@ namespace Magpie {
 ImageEncoderMetadata PngImageEncoder::GetMetadata() noexcept {
 	return ImageEncoderMetadata{
 		.name = "PNG",
-		.fileExtension = "png"
+		.fileExtension = "png",
+		.description = StrHelper::UTF16ToUTF8(
+			LocalizationService::Get().GetLocalizedString(L"ImageEncoder_PNG_Description"))
 	};
 }
 

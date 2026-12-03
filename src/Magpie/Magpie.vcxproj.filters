@@ -350,6 +350,9 @@
     <Page Include="KeyVisual.xaml">
       <Filter>Controls</Filter>
     </Page>
+    <Page Include="DetailedComboBoxItem.xaml">
+      <Filter>Controls</Filter>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <PRIResource Include="Resources.language-zh-Hans.resw">

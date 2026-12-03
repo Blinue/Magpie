@@ -1,0 +1,15 @@
+namespace Magpie {
+    runtimeclass DetailedComboBoxItemData {
+        DetailedComboBoxItemData();
+        
+        String Header;
+        String Description;
+    }
+
+    runtimeclass DetailedComboBoxItem : Windows.UI.Xaml.Controls.UserControl {
+        DetailedComboBoxItem();
+        
+        DetailedComboBoxItemData Data;
+        Boolean IsDescriptionNotEmtpy { get; };
+    }
+}

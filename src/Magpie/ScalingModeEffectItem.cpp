@@ -1,8 +1,5 @@
 #include "pch.h"
 #include "ScalingModeEffectItem.h"
-#if __has_include("ScalingTypeItem.g.cpp")
-#include "ScalingTypeItem.g.cpp"
-#endif
 #if __has_include("ScalingModeEffectItem.g.cpp")
 #include "ScalingModeEffectItem.g.cpp"
 #endif

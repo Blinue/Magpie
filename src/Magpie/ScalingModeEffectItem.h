@@ -1,6 +1,5 @@
 #pragma once
 #include "ScalingModeEffectItem.g.h"
-#include "ScalingTypeItem.g.h"
 #include "EffectParametersViewModel.h"
 #include "Event.h"
 
@@ -9,21 +8,6 @@ struct EffectItem;
 }
 
 namespace winrt::Magpie::implementation {
-
-struct ScalingTypeItem : ScalingTypeItemT<ScalingTypeItem> {
-	ScalingTypeItem() {}
-	ScalingTypeItem(hstring name, hstring desc) : _name(std::move(name)), _desc(std::move(desc)) {}
-
-	hstring Name() const noexcept { return _name; }
-	void Name(const hstring& value) noexcept { _name = value; }
-
-	hstring Desc() const noexcept { return _desc; }
-	void Desc(const hstring& value) noexcept { _desc = value; }
-
-private:
-	hstring _name;
-	hstring _desc;
-};
 
 struct ScalingModeEffectItem : ScalingModeEffectItemT<ScalingModeEffectItem>,
                                wil::notify_property_changed_base<ScalingModeEffectItem> {
@@ -102,5 +86,3 @@ private:
 };
 
 }
-
-BASIC_FACTORY(ScalingTypeItem)

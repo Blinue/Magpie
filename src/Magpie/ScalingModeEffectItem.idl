@@ -1,10 +1,4 @@
 namespace Magpie {
-	runtimeclass ScalingTypeItem {
-		ScalingTypeItem();
-		String Name;
-		String Desc;
-	}
-
 	runtimeclass ScalingModeEffectItem : Windows.UI.Xaml.Data.INotifyPropertyChanged {
 		UInt32 ScalingModeIdx;
 		UInt32 EffectIdx;

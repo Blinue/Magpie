@@ -7,8 +7,10 @@
 #include "App.h"
 #include "AppSettings.h"
 #include "AppXReader.h"
+#include "DetailedComboBoxItem.h"
 #include "FileDialogHelper.h"
 #include "IconHelper.h"
+#include "ImageEncoderFactory.h"
 #include "LocalizationService.h"
 #include "Logger.h"
 #include "MainWindow.h"
@@ -554,6 +556,28 @@ void ProfileViewModel::ScreenshotFilenameTemplate(const hstring& value) {
 		RaisePropertyChanged(L"IsScreenshotFilenameTemplateValid");
 	}
 }
+
+IVector<IInspectable> ProfileViewModel::ScreenshotImageFormats() const noexcept {
+	std::vector<IInspectable> imageFormats;
+
+	for (const std::string& id : ImageEncoderFactory::Get().GetEncoderIds()) {
+		const ImageEncoderMetadata* metadata = ImageEncoderFactory::Get().GetEncoderMetadata(id);
+
+		auto item = make_self<DetailedComboBoxItemData>(
+			to_hstring(StrHelper::Concat(metadata->name, " (.", metadata->fileExtension, ")")),
+			metadata->description.empty() ? hstring() : to_hstring(metadata->description)
+		);
+		imageFormats.push_back(*item);
+	}
+
+	return single_threaded_vector(std::move(imageFormats));
+}
+
+int ProfileViewModel::ScreenshotImageFormat() const noexcept {
+	return 0;
+}
+
+void ProfileViewModel::ScreenshotImageFormat(int value) {}
 
 IVector<IInspectable> ProfileViewModel::GraphicsCards() const noexcept {
 	std::vector<IInspectable> graphicsCards;

@@ -10,6 +10,11 @@
 		<local:BoolToObjectConverter x:Key="BoolToForegroundConverter"
 		                             FalseObject="{ThemeResource SystemFillColorCriticalBrush}"
 		                             TrueObject="{ThemeResource TextControlForeground}" />
+		<!--  由于 cppwinrt 的 bug，直接放 ComboBox 里无法编译  -->
+		<DataTemplate x:Name="DetailedComboBoxItemTemplate"
+		              x:DataType="local:DetailedComboBoxItemData">
+			<local:DetailedComboBoxItem Data="{x:Bind}" />
+		</DataTemplate>
 	</Page.Resources>
 	<local:PageFrame Title="{x:Bind ViewModel.Name, Mode=OneWay}"
 	                 Icon="{x:Bind ViewModel.Icon, Mode=OneWay}">
@@ -414,6 +419,18 @@
 				              IsClosable="False"
 				              IsOpen="{x:Bind ViewModel.IsScreenshotFilenameTemplateValid, Mode=OneWay, Converter={StaticResource NegationConverter}}"
 				              Severity="Error" />
+				<local:SettingsExpander x:Uid="Profile_Toolbar_ScreenshotImageFormat">
+					<local:SettingsExpander.HeaderIcon>
+						<FontIcon Glyph="&#xEE71;" />
+					</local:SettingsExpander.HeaderIcon>
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
+					          ItemTemplate="{StaticResource DetailedComboBoxItemTemplate}"
+					          ItemsSource="{x:Bind ViewModel.ScreenshotImageFormats, Mode=OneWay}" />
+					<local:SettingsExpander.Items>
+						<local:SettingsCard />
+					</local:SettingsExpander.Items>
+				</local:SettingsExpander>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Profile_Performance">
 				<local:SettingsCard x:Name="GraphicsCardSettingsCard"

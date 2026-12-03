@@ -1,4 +1,5 @@
 #pragma once
+#define ProfilePage_obj50_Bindings ProfilePage_obj49_Bindings
 #include "ProfilePage.g.h"
 #include "ProfileViewModel.h"
 

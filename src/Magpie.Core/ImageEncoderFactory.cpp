@@ -42,6 +42,15 @@ const ImageEncoderMetadata* ImageEncoderFactory::GetEncoderMetadata(std::string_
 	}
 }
 
+SmallVector<std::reference_wrapper<const std::string>> ImageEncoderFactory::GetEncoderIds() const noexcept {
+	SmallVector<std::reference_wrapper<const std::string>> result;
+	result.reserve(_encoders.size());
+	for (const auto& pair : _encoders) {
+		result.emplace_back(pair.first);
+	}
+	return result;
+}
+
 HRESULT ImageEncoderFactory::EncodeImage(
 	std::string_view id,
 	const phmap::flat_hash_map<std::string, OptionValue>& optionValues,
