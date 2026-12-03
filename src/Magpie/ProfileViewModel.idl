@@ -42,9 +42,9 @@ namespace Magpie {
 		String InitialToolbarStateDescription { get; };
 		Int32 FullscreenInitialToolbarState;
 		Int32 WindowedInitialToolbarState;
-		String ScreenshotSaveDirectory{ get; };
-		void OpenScreenshotSaveDirectory ();
-		void ChangeScreenshotSaveDirectory ();
+		String ScreenshotSaveDirectory { get; };
+		void OpenScreenshotSaveDirectory();
+		void ChangeScreenshotSaveDirectory();
 		String ScreenshotFilenameTemplate;
 		Boolean IsScreenshotFilenameTemplateValid { get; };
 
