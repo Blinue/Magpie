@@ -13,7 +13,8 @@
 		<!--  由于 cppwinrt 的 bug，直接放 ComboBox 里无法编译  -->
 		<DataTemplate x:Name="DetailedComboBoxItemTemplate"
 		              x:DataType="local:DetailedComboBoxItemData">
-			<local:DetailedComboBoxItem Data="{x:Bind}" />
+			<local:DetailedComboBoxItem MaxWidth="300"
+			                            Data="{x:Bind}" />
 		</DataTemplate>
 	</Page.Resources>
 	<local:PageFrame Title="{x:Bind ViewModel.Name, Mode=OneWay}"
@@ -426,7 +427,8 @@
 					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
 					          DropDownOpened="ComboBox_DropDownOpened"
 					          ItemTemplate="{StaticResource DetailedComboBoxItemTemplate}"
-					          ItemsSource="{x:Bind ViewModel.ScreenshotImageFormats, Mode=OneWay}" />
+					          ItemsSource="{x:Bind ViewModel.ScreenshotImageFormats, Mode=OneWay}"
+					          SelectedIndex="{x:Bind ViewModel.ScreenshotImageFormat, Mode=TwoWay}" />
 					<local:SettingsExpander.Items>
 						<local:SettingsCard />
 					</local:SettingsExpander.Items>

@@ -32,7 +32,7 @@ public:
 
 	const ImageEncoderMetadata* GetEncoderMetadata(std::string_view id) const noexcept;;
 
-	SmallVector<std::reference_wrapper<const std::string>> GetEncoderIds() const noexcept;
+	SmallVector<wil::zstring_view> GetEncoderIds() const noexcept;
 
 	HRESULT EncodeImage(
 		std::string_view id,

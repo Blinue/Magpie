@@ -97,6 +97,7 @@ struct Profile {
 	// 为空表示 FOLDERID_Screenshots，支持绝对路径和相对路径
 	std::filesystem::path screenshotsDir;
 	std::string screenshotFilenameTemplate;
+	std::string screenshotEncoderId = "*/png";
 
 	CursorScaling cursorScaling = CursorScaling::NoScaling;
 	float customCursorScaleFactor = 1.0;

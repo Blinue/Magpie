@@ -55,9 +55,12 @@ ProfileViewModel::ProfileViewModel(int profileIdx) : _isDefaultProfile(profileId
 
 	_isScreenshotFilenameTemplateValid = _data->screenshotFilenameTemplate.empty() ||
 		ScreenshotFilenameTemplateHelper::IsValid(_data->screenshotFilenameTemplate);
-}
 
-ProfileViewModel::~ProfileViewModel() {}
+	_imageEncoderIds = ImageEncoderFactory::Get().GetEncoderIds();
+	// 以字典顺序排序 ID，因为内置编码器 ID 以 * 开头，所以始终在最前
+	std::sort(_imageEncoderIds.begin(), _imageEncoderIds.end());
+	assert(_imageEncoderIds[0] == "*/png");
+}
 
 bool ProfileViewModel::IsNotDefaultProfile() const noexcept {
 	return !_data->name.empty();
@@ -560,7 +563,7 @@ void ProfileViewModel::ScreenshotFilenameTemplate(const hstring& value) {
 IVector<IInspectable> ProfileViewModel::ScreenshotImageFormats() const noexcept {
 	std::vector<IInspectable> imageFormats;
 
-	for (const std::string& id : ImageEncoderFactory::Get().GetEncoderIds()) {
+	for (wil::zstring_view id : _imageEncoderIds) {
 		const ImageEncoderMetadata* metadata = ImageEncoderFactory::Get().GetEncoderMetadata(id);
 
 		auto item = make_self<DetailedComboBoxItemData>(
@@ -574,10 +577,29 @@ IVector<IInspectable> ProfileViewModel::ScreenshotImageFormats() const noexcept 
 }
 
 int ProfileViewModel::ScreenshotImageFormat() const noexcept {
-	return 0;
+	auto it = std::find(_imageEncoderIds.begin(), _imageEncoderIds.end(), _data->screenshotEncoderId);
+	if (it != _imageEncoderIds.end()) {
+		return int(it - _imageEncoderIds.begin());
+	} else {
+		return -1;
+	}
 }
 
-void ProfileViewModel::ScreenshotImageFormat(int value) {}
+void ProfileViewModel::ScreenshotImageFormat(int value) {
+	if (value < 0) {
+		return;
+	}
+
+	std::string_view id = _imageEncoderIds[value];
+	if (id == _data->screenshotEncoderId) {
+		return;
+	}
+
+	_data->screenshotEncoderId = id;
+	AppSettings::Get().SaveAsync();
+
+	RaisePropertyChanged(L"ScreenshotImageFormat");
+}
 
 IVector<IInspectable> ProfileViewModel::GraphicsCards() const noexcept {
 	std::vector<IInspectable> graphicsCards;

@@ -473,6 +473,8 @@ static void WriteProfile(rapidjson::PrettyWriter<rapidjson::StringBuffer>& write
 	writer.String(StrHelper::UTF16ToUTF8(profile.screenshotsDir.native()).c_str());
 	writer.Key("screenshotFilenameTemplate");
 	writer.String(profile.screenshotFilenameTemplate.c_str());
+	writer.Key("screenshotEncoderId");
+	writer.String(profile.screenshotEncoderId.c_str());
 
 	writer.Key("graphicsCardId");
 	writer.StartObject();
@@ -1142,6 +1144,7 @@ bool AppSettings::_LoadProfile(
 
 	// 不检查是否合法
 	JsonHelper::ReadString(profileObj, "screenshotFilenameTemplate", profile.screenshotFilenameTemplate);
+	JsonHelper::ReadString(profileObj, "screenshotEncoderId", profile.screenshotEncoderId);
 
 	if (auto it = profileObj.FindMember("graphicsCardId"); it == profileObj.end()) {
 		// v0.10 和 v0.11 只使用索引

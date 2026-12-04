@@ -1,6 +1,7 @@
 #pragma once
 #include "Event.h"
 #include "ProfileViewModel.g.h"
+#include "SmallVector.h"
 
 namespace Magpie {
 struct Profile;
@@ -11,7 +12,6 @@ namespace winrt::Magpie::implementation {
 struct ProfileViewModel : ProfileViewModelT<ProfileViewModel>,
                           wil::notify_property_changed_base<ProfileViewModel> {
 	ProfileViewModel(int profileIdx);
-	~ProfileViewModel();
 
 	IconElement Icon() const noexcept {
 		return _icon;
@@ -185,6 +185,7 @@ private:
 	uint32_t _index = 0;
 	// 可以保存此指针的原因是: 用户停留在此页面时不会有缩放配置被创建或删除
 	::Magpie::Profile* _data = nullptr;
+	::Magpie::SmallVector<wil::zstring_view> _imageEncoderIds;
 
 	::Magpie::MultithreadEvent<bool>::EventRevoker _appThemeChangedRevoker;
 	::Magpie::Event<uint32_t>::EventRevoker _dpiChangedRevoker;

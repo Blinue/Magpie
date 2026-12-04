@@ -486,8 +486,8 @@ HRESULT ExtensionService::_HostApiRegisterExtension(
 
 			ImageEncoderMetadata metadata = {
 				.name = apiEncoderDesc.name,
-				.description = apiEncoderDesc.description ? apiEncoderDesc.description : "",
-				.fileExtension = apiEncoderDesc.fileExtension
+				.fileExtension = apiEncoderDesc.fileExtension,
+				.description = apiEncoderDesc.description ? apiEncoderDesc.description : ""
 			};
 
 			if (apiEncoderDesc.optionDescs) {
