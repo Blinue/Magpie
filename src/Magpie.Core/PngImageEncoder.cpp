@@ -86,7 +86,7 @@ static uint32_t CalculateCRC32(const uint8_t* data, uint32_t len) noexcept {
 }
 
 // PNG 标准: https://www.w3.org/TR/png-3
-static std::array<uint8_t, 16> MakeCICPChunk(winrt::AdvancedColorKind acKind) noexcept {
+static std::array<uint8_t, 16> MakeHdrCICPChunk() noexcept {
 	std::array<uint8_t, 16> chunk;
 
 	// 数据长度
@@ -99,8 +99,8 @@ static std::array<uint8_t, 16> MakeCICPChunk(winrt::AdvancedColorKind acKind) no
 	*(uint32_t*)&chunk[8] = MakeUI4(
 		// Color Primaries: 9 表示 BT.2020
 		9,
-		// Transfer Function: 15 表示 BT.2020 SDR，16 表示 BT.2020/PQ
-		acKind == winrt::AdvancedColorKind::WideColorGamut ? 15 : 16,
+		// Transfer Function: 16 表示 BT.2020/PQ
+		16,
 		// Matrix Coefficients: 必须为 0
 		0,
 		// Video Full Range Flag: 1 表示 Full Range
@@ -113,6 +113,9 @@ static std::array<uint8_t, 16> MakeCICPChunk(winrt::AdvancedColorKind acKind) no
 	return chunk;
 }
 
+// sRGB: WIC 默认嵌入 sRGB 和 gAMA 数据块
+// WCG: 嵌入 icc。不嵌入 cICP 数据块，因为 cICP 无法使用伽马 2.4 作为传递函数
+// HDR: 嵌入 cICP 数据块。不嵌入 icc，这不是推荐的做法，见 https://www.w3.org/TR/png-hdr-pq
 HRESULT PngImageEncoder::Encode(
 	const phmap::flat_hash_map<std::string, OptionValue>& /*optionValues*/,
 	wil::zstring_view fileName,
@@ -148,17 +151,17 @@ HRESULT PngImageEncoder::Encode(
 			return hr;
 		}
 
-		if (colorKind == winrt::AdvancedColorKind::StandardDynamicRange) {
-			hr = wicStream->InitializeFromFilename(fileNameUtf16.c_str(), GENERIC_WRITE);
+		if (colorKind == winrt::AdvancedColorKind::HighDynamicRange) {
+			// 导出的 PNG 文件一般是几 MB 到 十几 MB，初始容量设置为 1MB
+			memStream = winrt::make_self<MemStream>(1 << 20);
+
+			hr = wicStream->InitializeFromIStream(memStream.get());
 			if (FAILED(hr)) {
 				Logger::Get().ComError("IWICStream::InitializeFromFilename 失败", hr);
 				return hr;
 			}
 		} else {
-			// 导出的 PNG 文件一般是几 MB 到 十几 MB，初始容量设置为 1MB
-			memStream = winrt::make_self<MemStream>(1 << 20);
-
-			hr = wicStream->InitializeFromIStream(memStream.get());
+			hr = wicStream->InitializeFromFilename(fileNameUtf16.c_str(), GENERIC_WRITE);
 			if (FAILED(hr)) {
 				Logger::Get().ComError("IWICStream::InitializeFromFilename 失败", hr);
 				return hr;
@@ -200,8 +203,7 @@ HRESULT PngImageEncoder::Encode(
 	assert(destFormat == GUID_WICPixelFormat48bppRGB);
 
 	if (colorKind == winrt::AdvancedColorKind::WideColorGamut) {
-		// 出于兼容性考虑为 WCG 截图嵌入 icc，这样不支持 cICP 的软件也能正确渲染。但 HDR 截图
-		// 不嵌入，因为这不是推荐的做法，而且支持的软件很少，见 https://www.w3.org/TR/png-hdr-pq
+		// WCG 图片嵌入 icc，但不嵌入 cICP 数据块
 		hr = EmbedBT2020ICC(wicFactory.get(), frameEncoder.get());
 		if (FAILED(hr)) {
 			Logger::Get().ComWarn("EmbedBT2020ICC 失败", hr);
@@ -231,9 +233,9 @@ HRESULT PngImageEncoder::Encode(
 		return hr;
 	}
 
-	// 在 WCG 和 HDR 截图中嵌入 cICP
+	// 在 HDR 图片中嵌入 cICP
 	if (memStream) {
-		assert(colorKind != winrt::AdvancedColorKind::StandardDynamicRange);
+		assert(colorKind == winrt::AdvancedColorKind::HighDynamicRange);
 
 		const uint8_t* pMem = memStream->GetData();
 		const uint32_t memSize = memStream->GetSize();
@@ -262,8 +264,8 @@ HRESULT PngImageEncoder::Encode(
 			return E_FAIL;
 		}
 
-		// 嵌入 cICP 数据块。WIC 可能添加了 sRGB 和 gAMA 块，cICP 的优先级高于它们
-		if (!Win32Helper::WriteFile(hFile.get(), MakeCICPChunk(colorKind))) {
+		// 嵌入 cICP 数据块
+		if (!Win32Helper::WriteFile(hFile.get(), MakeHdrCICPChunk())) {
 			Logger::Get().Error("Win32Helper::WriteFile 失败");
 			return E_FAIL;
 		}
