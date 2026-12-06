@@ -203,10 +203,10 @@ struct StrHelper {
 		}
 	}
 
-	template <typename T1, typename T2, typename... AV,
+	template <typename T1, typename... AV,
 		typename CHAR_T = std::conditional_t<std::is_constructible_v<std::basic_string_view<char>, T1>, char, wchar_t>>
-		static std::basic_string<CHAR_T> Concat(T1&& s1, T2&& s2, AV&&... args) noexcept {
-		return _Concat<CHAR_T>(std::forward<T1>(s1), std::forward<T2>(s2), std::forward<AV>(args)...);
+	static std::basic_string<CHAR_T> Concat(T1&& s1, AV&&... args) noexcept {
+		return _Concat<CHAR_T>(std::forward<T1>(s1), std::forward<AV>(args)...);
 	}
 
 private:
@@ -278,7 +278,7 @@ private:
 			std::forward<T5>(s5),
 			std::forward<T6>(s6),
 			std::forward<AV>(args)...
-			});
+		});
 	}
 
 	template <typename CHAR_T>

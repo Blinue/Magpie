@@ -22,7 +22,7 @@ void TextBlockHelper::_RegisterDependencyProperties() {
 	_isAutoTooltipEnabledProperty = DependencyProperty::RegisterAttached(
 		L"IsAutoTooltipEnabled",
 		xaml_typename<bool>(),
-		{ hstring(L"Magpie.TextBlockHelper"), Interop::TypeKind::Metadata },
+		{ L"Magpie.TextBlockHelper"_hs, Interop::TypeKind::Metadata },
 		PropertyMetadata(box_value(false), _OnIsAutoTooltipEnabledChanged)
 	);
 }
