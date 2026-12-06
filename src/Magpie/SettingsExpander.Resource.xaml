@@ -6,7 +6,6 @@
                     xmlns:local="using:Magpie"
                     xmlns:muxc="using:Microsoft.UI.Xaml.Controls">
 
-	<x:String x:Key="SettingsExpanderChevronToolTip">Show all settings</x:String>
 	<Thickness x:Key="SettingsExpanderHeaderPadding">16,16,4,16</Thickness>
 	<Thickness x:Key="SettingsExpanderItemPadding">58,8,44,8</Thickness>
 	<Thickness x:Key="SettingsExpanderItemBorderThickness">0,1,0,0</Thickness>
@@ -272,7 +271,6 @@
 						                CornerRadius="{ThemeResource ControlCornerRadius}"
 						                FocusVisualMargin="-3"
 						                IsTabStop="False"
-						                ToolTipService.ToolTip="{StaticResource SettingsExpanderChevronToolTip}"
 						                UseSystemFocusVisuals="True">
 							<muxc:AnimatedIcon x:Name="PART_ExpandCollapseChevron"
 							                   Width="16"

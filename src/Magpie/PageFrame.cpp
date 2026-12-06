@@ -56,14 +56,14 @@ void PageFrame::HeaderAction(FrameworkElement value) noexcept {
 	_OnHeaderActionChanged();
 }
 
-void PageFrame::Loaded(IInspectable const&, RoutedEventArgs const&) {
+void PageFrame::Loaded(const IInspectable&, const RoutedEventArgs&) {
 	// Win10 中更新 ToolTip 的主题
 	XamlHelper::UpdateThemeOfTooltips(*this, App::Get().IsDarkTheme() ? ElementTheme::Dark : ElementTheme::Light);
 }
 
-void PageFrame::SizeChanged(IInspectable const&, SizeChangedEventArgs const& e) {
+void PageFrame::SizeChanged(const IInspectable&, const SizeChangedEventArgs& args) {
 	// 宽度较小时减小边距。560~590 之间内容宽度不变，因此布局不会突然变化。
-	double spacing = (std::clamp(e.NewSize().Width, 560.0f, 590.0f) - 510.0f) / 2.0f;
+	double spacing = (std::clamp(args.NewSize().Width, 560.0f, 590.0f) - 510.0f) / 2.0f;
 	Thickness thickness = { spacing,0,spacing,0 };
 
 	if (auto headerGrid = GetTemplateChild(L"HeaderGrid").try_as<FrameworkElement>()) {
@@ -75,15 +75,25 @@ void PageFrame::SizeChanged(IInspectable const&, SizeChangedEventArgs const& e) 
 	}
 }
 
-void PageFrame::ContentScrollViewer_PointerPressed(IInspectable const&, PointerRoutedEventArgs const&) {
+void PageFrame::OnContentChanged(const IInspectable&, const IInspectable& newContent) {
+	static double pageMaxWidth =
+		Resources().TryLookup(box_value(L"PageMaxWidth")).try_as<double>().value();
+
+	// 如果在 ContentPresenter 上设置 MaxWidth，那么根元素是 Grid 的页面可能有布局错误
+	if (FrameworkElement content = newContent.try_as<FrameworkElement>()) {
+		content.MaxWidth(pageMaxWidth);
+	}
+}
+
+void PageFrame::ContentScrollViewer_PointerPressed(const IInspectable&, const PointerRoutedEventArgs&) {
 	XamlHelper::CloseComboBoxPopup(XamlRoot());
 }
 
-void PageFrame::ContentScrollViewer_ViewChanging(IInspectable const&, ScrollViewerViewChangingEventArgs const&) {
+void PageFrame::ContentScrollViewer_ViewChanging(const IInspectable&, const ScrollViewerViewChangingEventArgs&) {
 	XamlHelper::CloseComboBoxPopup(XamlRoot());
 }
 
-void PageFrame::ContentScrollViewer_KeyDown(IInspectable const& sender, KeyRoutedEventArgs const& args) {
+void PageFrame::ContentScrollViewer_KeyDown(const IInspectable& sender, const KeyRoutedEventArgs& args) {
 	ScrollViewer scrollViewer = sender.try_as<ScrollViewer>();
 	switch (args.Key()) {
 	case VirtualKey::Up:

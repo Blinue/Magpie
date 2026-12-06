@@ -18,9 +18,11 @@ struct PageFrame : PageFrameT<PageFrame>,
 	FrameworkElement HeaderAction() const noexcept { return _headerAction; }
 	void HeaderAction(FrameworkElement value) noexcept;
 
-	void Loaded(IInspectable const&, RoutedEventArgs const&);
+	void Loaded(const IInspectable&, const RoutedEventArgs&);
 
-	void SizeChanged(IInspectable const&, SizeChangedEventArgs const& e);
+	void SizeChanged(const IInspectable&, const SizeChangedEventArgs&);
+
+	void OnContentChanged(const IInspectable& oldContent, const IInspectable& newContent);
 
 	void ContentScrollViewer_PointerPressed(IInspectable const&, Input::PointerRoutedEventArgs const&);
 	void ContentScrollViewer_ViewChanging(IInspectable const&, ScrollViewerViewChangingEventArgs const&);

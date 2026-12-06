@@ -52,8 +52,7 @@
 				              PointerPressed="ContentScrollViewer_PointerPressed"
 				              VerticalScrollBarVisibility="Auto"
 				              ViewChanging="ContentScrollViewer_ViewChanging">
-					<ContentPresenter MaxWidth="{StaticResource PageMaxWidth}"
-					                  Margin="0,0,0,20"
+					<ContentPresenter Margin="0,0,0,20"
 					                  HorizontalContentAlignment="Stretch"
 					                  VerticalContentAlignment="Stretch"
 					                  Content="{x:Bind Content, Mode=OneWay}" />
