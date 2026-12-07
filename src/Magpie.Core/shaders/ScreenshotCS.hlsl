@@ -34,7 +34,7 @@ float3 PQFromLinear(float3 value) {
 
 float3 ProcessTexel(float3 color) {
 #ifdef MP_TONEMAPPING
-	float maxL = float(maxLuminace) * 1e-6;
+	float maxL = asfloat(maxLuminace);
 	if (maxL > sdrWhiteLevel) {
 		color /= maxL;
 	} else {
