@@ -194,7 +194,8 @@ enum class ScalingFlags {
 	BenchmarkMode = 1 << 17,
 	DeveloperMode = 1 << 18,
 	DisableTopmost = 1 << 19,
-	DisableResourceAliasing = 1 << 20
+	DisableResourceAliasing = 1 << 20,
+	AdvancedColorScreenshot = 1 << 21
 };
 DEFINE_ENUM_FLAG_OPERATORS(ScalingFlags)
 
@@ -220,6 +221,7 @@ struct ScalingOptions {
 	DEFINE_FLAG_ACCESSOR(IsDeveloperMode, ScalingFlags::DeveloperMode, flags)
 	DEFINE_FLAG_ACCESSOR(IsTopmostDisabled, ScalingFlags::DisableTopmost, flags)
 	DEFINE_FLAG_ACCESSOR(IsResourceAliasingDisabled, ScalingFlags::DisableResourceAliasing, flags)
+	DEFINE_FLAG_ACCESSOR(IsAdvancedColorScreenshot, ScalingFlags::AdvancedColorScreenshot, flags)
 	
 	SmallVector<EffectOption, 0> effects;
 	ScalingFlags flags = ScalingFlags::AdjustCursorSpeed;

@@ -7,10 +7,8 @@
       xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
       mc:Ignorable="d">
 	<local:PageFrame x:Uid="Extensions_PageFrame">
-		<Grid Padding="0,4,0,0"
-		      ChildrenTransitions="{StaticResource SettingsCardsAnimations}">
+		<Grid Padding="0,4,0,0">
 			<Grid.RowDefinitions>
-				<RowDefinition Height="Auto" />
 				<RowDefinition Height="Auto" />
 				<RowDefinition Height="*" />
 			</Grid.RowDefinitions>
@@ -48,74 +46,82 @@
 				           HorizontalAlignment="Center"
 				           TextWrapping="WrapWholeWords" />
 			</local:SimpleStackPanel>
-			<muxc:InfoBar x:Uid="Extensions_ManagementTip"
-			              Grid.Row="1"
-			              Margin="0,2,0,0"
-			              IsClosable="False"
-			              IsOpen="{x:Bind ViewModel.CanNotManage, Mode=OneWay}"
-			              Severity="Informational">
-				<muxc:InfoBar.Resources>
-					<ResourceDictionary Source="ms-appx:///Magpie/BlueInfoBarStyle.xaml" />
-				</muxc:InfoBar.Resources>
-			</muxc:InfoBar>
-			<ListView Grid.Row="2"
-			          Margin="0,2,0,0"
-			          ItemsSource="{x:Bind ViewModel.Extensions, Mode=OneTime}"
-			          SelectionMode="None"
-			          TabNavigation="Local"
-			          Visibility="{x:Bind ViewModel.HasExtension, Mode=OneWay}">
-				<ListView.Resources>
-					<Style TargetType="ListViewItem">
-						<Setter Property="Padding" Value="0" />
-						<Setter Property="MinHeight" Value="0" />
-						<Setter Property="HorizontalContentAlignment" Value="Stretch" />
-						<Setter Property="IsTabStop" Value="False" />
-					</Style>
-				</ListView.Resources>
-				<ListView.ItemsPanel>
-					<ItemsPanelTemplate>
-						<local:SimpleStackPanel Orientation="Vertical"
-						                        Spacing="{StaticResource SettingsCardSpacing}" />
-					</ItemsPanelTemplate>
-				</ListView.ItemsPanel>
-				<ListView.ItemContainerTransitions>
-					<TransitionCollection>
-						<ContentThemeTransition />
-						<RepositionThemeTransition IsStaggeringEnabled="False" />
-						<AddDeleteThemeTransition />
-					</TransitionCollection>
-				</ListView.ItemContainerTransitions>
-				<ListView.ItemTemplate>
-					<DataTemplate x:DataType="local:ExtensionItem">
-						<local:SettingsExpander Description="{x:Bind Description, Mode=OneTime}"
-						                        Header="{x:Bind Name, Mode=OneTime}">
-							<ToggleSwitch x:Uid="ToggleSwitch"
-							              IsEnabled="{x:Bind CanManage, Mode=OneWay}"
-							              IsOn="{x:Bind IsEnabled, Mode=TwoWay}" />
-							<local:SettingsExpander.Items>
-								<local:SettingsCard ContentAlignment="Left">
-									<local:InfoGrid Margin="0,6"
-									                ColumnSpacing="20"
-									                Data="{x:Bind InfoData, Mode=OneWay}"
-									                RowSpacing="8" />
-								</local:SettingsCard>
-								<local:SettingsCard x:Uid="Extensions_Item_Management"
-								                    IsWrapEnabled="True">
-									<Button Click="{x:Bind Remove}"
-									        IsEnabled="{x:Bind CanManage, Mode=OneWay}">
-										<local:SimpleStackPanel Orientation="Horizontal"
-										                        Spacing="8">
-											<FontIcon Glyph="&#xE74D;"
-											          Style="{StaticResource ButtonFontIconStyle}" />
-											<TextBlock x:Uid="Extensions_Item_Delete" />
-										</local:SimpleStackPanel>
-									</Button>
-								</local:SettingsCard>
-							</local:SettingsExpander.Items>
-						</local:SettingsExpander>
-					</DataTemplate>
-				</ListView.ItemTemplate>
-			</ListView>
+			<!--  ListView 应有无限的空间，否则有动画错误，因此使用 Grid 而不是 StackPanel  -->
+			<Grid Grid.Row="1"
+			      ChildrenTransitions="{StaticResource SettingsCardsAnimations}"
+			      Visibility="{x:Bind ViewModel.HasExtension, Mode=OneWay}">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto" />
+					<RowDefinition Height="*" />
+				</Grid.RowDefinitions>
+				<muxc:InfoBar x:Uid="Extensions_ManagementTip"
+				              Grid.Row="0"
+				              Margin="0,2,0,0"
+				              IsClosable="False"
+				              IsOpen="{x:Bind ViewModel.CanNotManage, Mode=OneWay}"
+				              Severity="Informational">
+					<muxc:InfoBar.Resources>
+						<ResourceDictionary Source="ms-appx:///Magpie/BlueInfoBarStyle.xaml" />
+					</muxc:InfoBar.Resources>
+				</muxc:InfoBar>
+				<ListView Grid.Row="1"
+				          Margin="0,2,0,0"
+				          ItemsSource="{x:Bind ViewModel.Extensions, Mode=OneTime}"
+				          SelectionMode="None"
+				          TabNavigation="Local">
+					<ListView.Resources>
+						<Style TargetType="ListViewItem">
+							<Setter Property="Padding" Value="0" />
+							<Setter Property="MinHeight" Value="0" />
+							<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+							<Setter Property="IsTabStop" Value="False" />
+						</Style>
+					</ListView.Resources>
+					<ListView.ItemsPanel>
+						<ItemsPanelTemplate>
+							<local:SimpleStackPanel Orientation="Vertical"
+							                        Spacing="{StaticResource SettingsCardSpacing}" />
+						</ItemsPanelTemplate>
+					</ListView.ItemsPanel>
+					<ListView.ItemContainerTransitions>
+						<TransitionCollection>
+							<ContentThemeTransition />
+							<RepositionThemeTransition IsStaggeringEnabled="False" />
+							<AddDeleteThemeTransition />
+						</TransitionCollection>
+					</ListView.ItemContainerTransitions>
+					<ListView.ItemTemplate>
+						<DataTemplate x:DataType="local:ExtensionItem">
+							<local:SettingsExpander Description="{x:Bind Description, Mode=OneTime}"
+							                        Header="{x:Bind Name, Mode=OneTime}">
+								<ToggleSwitch x:Uid="ToggleSwitch"
+								              IsEnabled="{x:Bind CanManage, Mode=OneWay}"
+								              IsOn="{x:Bind IsEnabled, Mode=TwoWay}" />
+								<local:SettingsExpander.Items>
+									<local:SettingsCard ContentAlignment="Left">
+										<local:InfoGrid Margin="0,6"
+										                ColumnSpacing="20"
+										                Data="{x:Bind InfoData, Mode=OneWay}"
+										                RowSpacing="8" />
+									</local:SettingsCard>
+									<local:SettingsCard x:Uid="Extensions_Item_Management"
+									                    IsWrapEnabled="True">
+										<Button Click="{x:Bind Remove}"
+										        IsEnabled="{x:Bind CanManage, Mode=OneWay}">
+											<local:SimpleStackPanel Orientation="Horizontal"
+											                        Spacing="8">
+												<FontIcon Glyph="&#xE74D;"
+												          Style="{StaticResource ButtonFontIconStyle}" />
+												<TextBlock x:Uid="Extensions_Item_Delete" />
+											</local:SimpleStackPanel>
+										</Button>
+									</local:SettingsCard>
+								</local:SettingsExpander.Items>
+							</local:SettingsExpander>
+						</DataTemplate>
+					</ListView.ItemTemplate>
+				</ListView>
+			</Grid>
 		</Grid>
 	</local:PageFrame>
 </Page>

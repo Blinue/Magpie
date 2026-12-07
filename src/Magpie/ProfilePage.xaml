@@ -430,7 +430,10 @@
 					          ItemsSource="{x:Bind ViewModel.ScreenshotImageFormats, Mode=OneWay}"
 					          SelectedIndex="{x:Bind ViewModel.ScreenshotImageFormat, Mode=TwoWay}" />
 					<local:SettingsExpander.Items>
-						<local:SettingsCard />
+						<local:SettingsCard Description="可准确还原画色彩表现和亮度层次，但尚未获得广泛支持"
+						                    Header="导出 WCG 和 HDR 图像">
+							<ToggleSwitch />
+						</local:SettingsCard>
 					</local:SettingsExpander.Items>
 				</local:SettingsExpander>
 			</local:SettingsGroup>

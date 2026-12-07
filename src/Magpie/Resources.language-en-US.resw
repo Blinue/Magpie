@@ -1199,7 +1199,7 @@
     <value>Delete</value>
   </data>
   <data name="ImageEncoder_PNG_Description" xml:space="preserve">
-    <value>Widely supported lossless image format</value>
+    <value>Widely used lossless image format</value>
   </data>
   <data name="Profile_Toolbar_ScreenshotImageFormat.Header" xml:space="preserve">
     <value>Screenshot image format</value>

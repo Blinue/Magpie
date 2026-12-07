@@ -6,12 +6,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d">
 	<local:SimpleStackPanel>
-		<TextBlock Text="{x:Bind Data.Header}"
+		<TextBlock Text="{x:Bind Data.Header, Mode=OneWay}"
 		           TextWrapping="WrapWholeWords" />
 		<TextBlock FontSize="{StaticResource SecondaryTextFontSize}"
 		           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-		           Text="{x:Bind Data.Description}"
+		           Text="{x:Bind Data.Description, Mode=OneWay}"
 		           TextWrapping="WrapWholeWords"
-		           Visibility="{x:Bind IsDescriptionNotEmtpy}" />
+		           Visibility="{x:Bind IsDescriptionNotEmtpy, Mode=OneWay}" />
 	</local:SimpleStackPanel>
 </UserControl>

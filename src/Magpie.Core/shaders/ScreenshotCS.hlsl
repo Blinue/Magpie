@@ -3,7 +3,16 @@
 cbuffer RootConstants : register(b0) {
 	uint texWidth;
 	float2 inputPt;
+#ifdef MP_TONEMAPPING
+	float sdrWhiteLevel;
+#endif
 };
+
+#ifdef MP_TONEMAPPING
+cbuffer TonemappingConstants : register(b1) {
+	uint maxLuminace;
+};
+#endif
 
 Texture2D<float4> inputTex : register(t0);
 RWBuffer<unorm float> outputBuffer : register(u0);
@@ -24,6 +33,15 @@ float3 PQFromLinear(float3 value) {
 }
 
 float3 ProcessTexel(float3 color) {
+#ifdef MP_TONEMAPPING
+	float maxL = float(maxLuminace) * 1e-6;
+	if (maxL > sdrWhiteLevel) {
+		color /= maxL;
+	} else {
+		color /= sdrWhiteLevel;
+	}
+#endif
+	
 #if defined(MP_WCG) || defined(MP_HDR)
 	// 来自 https://www.itu.int/rec/R-REC-BT.2087-0-201510-I
 	static const float3x3 mat709to2020 = float3x3(
@@ -32,24 +50,22 @@ float3 ProcessTexel(float3 color) {
 		0.0164f, 0.0880f, 0.8956f
 	);
 	color = mul(mat709to2020, color);
+	
 #ifdef MP_WCG
-	color = BT2020FromLinear(saturate(color));
+	return BT2020FromLinear(saturate(color));
 #else
-	// scRGB 的 1.0 表示 80 尼特
-	color *= 80.0f / 10000.0f;
-	// 防止将负值传入 pow
-	color = PQFromLinear(max(color, 0.0f));
-#endif
-#else
-	color = EncodeSrgb(saturate(color));
+	// scRGB 的 1.0 表示 80 尼特；max 用于防止将负值传入 pow
+	return PQFromLinear(max(color * (80.0f / 10000.0f), 0.0f));
 #endif
 	
-	return color;
+#else
+	return EncodeSrgb(saturate(color));
+#endif
 }
 
-[numthreads(64, 1, 1)]
+[numthreads(8, 8, 1)]
 void main(uint3 tid : SV_GroupThreadID, uint3 gid : SV_GroupID) {
-	uint2 gxy = (gid.xy << 4) + (Rmp8x8(tid.x) << 1);
+	uint2 gxy = (gid.xy << 4) + (tid.xy << 1);
 	
 	// 如果宽度越界会把数据写入到错误的位置，高度越界则无关紧要
     if (gxy.x >= texWidth) {

@@ -48,9 +48,14 @@ HRESULT GpuResourceManager::CreateResource(
 	D3D12_HEAP_TYPE heapType,
 	const D3D12_RESOURCE_DESC& resDesc,
 	D3D12_RESOURCE_STATES initialResourceState,
-	D3D12MA::Allocation** allocation
+	D3D12MA::Allocation** allocation,
+	bool zeroed
 ) const noexcept {
-	D3D12MA::CALLOCATION_DESC allocDesc(heapType);
+	D3D12_HEAP_FLAGS extraFlags = D3D12MA_RECOMMENDED_HEAP_FLAGS;
+	if (zeroed) {
+		extraFlags &= ~D3D12_HEAP_FLAG_CREATE_NOT_ZEROED;
+	}
+	D3D12MA::CALLOCATION_DESC allocDesc(heapType, D3D12MA::ALLOCATION_FLAG_NONE, nullptr, extraFlags);
 
 	HRESULT hr = _allocator->CreateResource(&allocDesc, &resDesc,
 		initialResourceState, nullptr, allocation, IID_NULL, nullptr);
@@ -67,13 +72,15 @@ HRESULT GpuResourceManager::CreateBuffer(
 	UINT64 bufferSize,
 	D3D12_RESOURCE_FLAGS flags,
 	D3D12_RESOURCE_STATES initialResourceState,
-	D3D12MA::Allocation** allocation
+	D3D12MA::Allocation** allocation,
+	bool zeroed
 ) const noexcept {
 	return CreateResource(
 		heapType,
 		CD3DX12_RESOURCE_DESC::Buffer(bufferSize, flags),
 		initialResourceState,
-		allocation
+		allocation,
+		zeroed
 	);
 }
 

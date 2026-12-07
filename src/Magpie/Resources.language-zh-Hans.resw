@@ -1196,7 +1196,7 @@
     <value>删除</value>
   </data>
   <data name="ImageEncoder_PNG_Description" xml:space="preserve">
-    <value>广泛支持的无损压缩图像编码格式</value>
+    <value>广泛使用的无损压缩图像编码格式</value>
   </data>
   <data name="Profile_Toolbar_ScreenshotImageFormat.Header" xml:space="preserve">
     <value>截图图像格式</value>

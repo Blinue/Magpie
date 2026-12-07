@@ -21,13 +21,16 @@ private:
 	hstring _description;
 };
 
-struct DetailedComboBoxItem : DetailedComboBoxItemT<DetailedComboBoxItem> {
+struct DetailedComboBoxItem : DetailedComboBoxItemT<DetailedComboBoxItem>,
+							  wil::notify_property_changed_base<DetailedComboBoxItem> {
 	winrt::Magpie::DetailedComboBoxItemData Data() const noexcept {
 		return *_data;
 	}
 
 	void Data(winrt::Magpie::DetailedComboBoxItemData value) noexcept {
 		_data = get_self<DetailedComboBoxItemData>(value);
+		RaisePropertyChanged(L"Data");
+		RaisePropertyChanged(L"IsDescriptionNotEmtpy");
 	}
 
 	bool IsDescriptionNotEmtpy() const noexcept {
