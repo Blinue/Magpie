@@ -171,22 +171,23 @@ void SwapChainPresenter::BeginFrame(
 HRESULT SwapChainPresenter::EndFrame(bool waitForGpu) noexcept {
 #ifdef MP_DEBUG_INFO
 	{
-		auto lk = DEBUG_INFO.lock.lock_exclusive();
+		DebugInfo& debugInfo = DebugInfo::Get();
+		auto lk = debugInfo.lock.lock_exclusive();
 
-		if (DEBUG_INFO.dtmFrameNumer != 0) {
+		if (debugInfo.dtmFrameNumer != 0) {
 			bool restartMeasure = false;
 
-			if (DEBUG_INFO.dtmSwapChainRefreshCount == 0) {
-				if (DEBUG_INFO.dtmFrameNumer == DEBUG_INFO.consumerFrameNumber) {
+			if (debugInfo.dtmSwapChainRefreshCount == 0) {
+				if (debugInfo.dtmFrameNumer == debugInfo.consumerFrameNumber) {
 					// 追踪的帧将被呈现，记录当前交换链 VSync 计数
 					DXGI_FRAME_STATISTICS statistics;
 					HRESULT hr = _dxgiSwapChain->GetFrameStatistics(&statistics);
 					if (SUCCEEDED(hr)) {
-						DEBUG_INFO.dtmSwapChainRefreshCount = statistics.SyncRefreshCount;
+						debugInfo.dtmSwapChainRefreshCount = statistics.SyncRefreshCount;
 					} else {
 						restartMeasure = true;
 					}
-				} else if (DEBUG_INFO.dtmFrameNumer < DEBUG_INFO.consumerFrameNumber) {
+				} else if (debugInfo.dtmFrameNumer < debugInfo.consumerFrameNumber) {
 					// 追踪的帧被错过，应重新测量
 					restartMeasure = true;
 				}
@@ -194,13 +195,13 @@ HRESULT SwapChainPresenter::EndFrame(bool waitForGpu) noexcept {
 				DXGI_FRAME_STATISTICS statistics;
 				HRESULT hr = _dxgiSwapChain->GetFrameStatistics(&statistics);
 				if (SUCCEEDED(hr)) {
-					if (statistics.SyncRefreshCount != DEBUG_INFO.dtmSwapChainRefreshCount) {
+					if (statistics.SyncRefreshCount != debugInfo.dtmSwapChainRefreshCount) {
 						// 追踪的帧已被呈现
 						LARGE_INTEGER frequency;
 						QueryPerformanceFrequency(&frequency);
 
-						DEBUG_INFO.dwmToMagpieLatency =
-							int32_t((statistics.SyncQPCTime.QuadPart - DEBUG_INFO.dtmDwmQPC) * 1000000LL / frequency.QuadPart);
+						debugInfo.dwmToMagpieLatency =
+							int32_t((statistics.SyncQPCTime.QuadPart - debugInfo.dtmDwmQPC) * 1000000LL / frequency.QuadPart);
 						restartMeasure = true;
 					}
 				} else {
@@ -209,8 +210,8 @@ HRESULT SwapChainPresenter::EndFrame(bool waitForGpu) noexcept {
 			}
 
 			if (restartMeasure) {
-				DEBUG_INFO.dtmFrameNumer = 0;
-				DEBUG_INFO.dtmSwapChainRefreshCount = 0;
+				debugInfo.dtmFrameNumer = 0;
+				debugInfo.dtmSwapChainRefreshCount = 0;
 			}
 		}
 	}
@@ -252,23 +253,24 @@ HRESULT SwapChainPresenter::EndFrame(bool waitForGpu) noexcept {
 
 #ifdef MP_DEBUG_INFO
 	{
-		auto lk = DEBUG_INFO.lock.lock_exclusive();
+		DebugInfo& debugInfo = DebugInfo::Get();
+		auto lk = debugInfo.lock.lock_exclusive();
 
-		if (DEBUG_INFO.ctpFrameNumer != 0 && DEBUG_INFO.ctpFrameNumer <= DEBUG_INFO.consumerFrameNumber) {
+		if (debugInfo.ctpFrameNumer != 0 && debugInfo.ctpFrameNumer <= debugInfo.consumerFrameNumber) {
 			// 如果 ctpFrameNumer < consumerFrameNumber 那么追踪的帧被错过，应重新测量
-			if (DEBUG_INFO.ctpFrameNumer == DEBUG_INFO.consumerFrameNumber) {
+			if (debugInfo.ctpFrameNumer == debugInfo.consumerFrameNumber) {
 				LARGE_INTEGER counter;
 				QueryPerformanceCounter(&counter);
 
 				LARGE_INTEGER frequency;
 				QueryPerformanceFrequency(&frequency);
 
-				DEBUG_INFO.captureToPresentLatency =
-					uint32_t((counter.QuadPart - DEBUG_INFO.ctpCaptureQPC) * 1000000LL / frequency.QuadPart);
+				debugInfo.captureToPresentLatency =
+					uint32_t((counter.QuadPart - debugInfo.ctpCaptureQPC) * 1000000LL / frequency.QuadPart);
 			}
 
-			DEBUG_INFO.ctpCapturedFrame = 0;
-			DEBUG_INFO.ctpFrameNumer = 0;
+			debugInfo.ctpCapturedFrame = 0;
+			debugInfo.ctpFrameNumer = 0;
 		}
 	}
 #endif

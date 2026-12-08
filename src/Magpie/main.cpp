@@ -56,7 +56,7 @@ static void InitializeDirectX() noexcept {
 			debugController->EnableDebugLayer();
 			
 #ifdef MP_DEBUG_INFO
-			if (DEBUG_INFO.enableGPUBasedValidation) {
+			if (DebugInfo::Get().enableGPUBasedValidation) {
 				// 会产生警告消息
 				debugController->SetEnableGPUBasedValidation(TRUE);
 			}

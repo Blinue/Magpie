@@ -51,11 +51,14 @@ HRESULT GpuResourceManager::CreateResource(
 	D3D12MA::Allocation** allocation,
 	bool zeroed
 ) const noexcept {
+	D3D12MA::ALLOCATION_FLAGS allocFlags = D3D12MA::ALLOCATION_FLAG_NONE;
 	D3D12_HEAP_FLAGS extraFlags = D3D12MA_RECOMMENDED_HEAP_FLAGS;
 	if (zeroed) {
+		// D3D12MA 中的默认堆没有置零，因此需要申请新堆
+		allocFlags |= D3D12MA::ALLOCATION_FLAG_COMMITTED;
 		extraFlags &= ~D3D12_HEAP_FLAG_CREATE_NOT_ZEROED;
 	}
-	D3D12MA::CALLOCATION_DESC allocDesc(heapType, D3D12MA::ALLOCATION_FLAG_NONE, nullptr, extraFlags);
+	D3D12MA::CALLOCATION_DESC allocDesc(heapType, allocFlags, nullptr, extraFlags);
 
 	HRESULT hr = _allocator->CreateResource(&allocDesc, &resDesc,
 		initialResourceState, nullptr, allocation, IID_NULL, nullptr);

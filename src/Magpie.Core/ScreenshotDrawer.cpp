@@ -2,6 +2,7 @@
 #include "CommandContext.h"
 #include "DescriptorHeap.h"
 #include "DirectXHelper.h"
+#include "DebugInfo.h"
 #include "EffectDrawerBase.h"
 #include "GpuResourceManager.h"
 #include "ImageEncoderFactory.h"
@@ -39,7 +40,7 @@ ScreenshotDrawer::~ScreenshotDrawer() {
 	assert(_screenshotDatas.empty());
 }
 
-void ScreenshotDrawer::Initialize(
+bool ScreenshotDrawer::Initialize(
 	D3D12Context& d3d12Context,
 	const winrt::DispatcherQueue& dispatcher,
 	const ColorInfo& colorInfo
@@ -47,6 +48,28 @@ void ScreenshotDrawer::Initialize(
 	_d3d12Context = &d3d12Context;
 	_dispatcher = dispatcher;
 	_colorInfo = colorInfo;
+
+#ifdef MP_DEBUG_INFO
+	// 最多两个 pass
+	D3D12_QUERY_HEAP_DESC queryHeapDesc = {
+		.Type = D3D12_QUERY_HEAP_TYPE_TIMESTAMP,
+		.Count = 3
+	};
+	HRESULT hr = _d3d12Context->GetDevice()->CreateQueryHeap(
+		&queryHeapDesc, IID_PPV_ARGS(&_debugQueryHeap));
+	if (FAILED(hr)) {
+		Logger::Get().ComError("CreateQueryHeap 失败", hr);
+		return false;
+	}
+
+	hr = d3d12Context.GetCommandQueue()->GetTimestampFrequency(&_debugTimestampFrequency);
+	if (FAILED(hr)) {
+		Logger::Get().ComError("ID3D12CommandQueue::GetTimestampFrequency 失败", hr);
+		return false;
+	}
+#endif
+
+	return true;
 }
 
 HRESULT ScreenshotDrawer::Draw(
@@ -317,6 +340,38 @@ void ScreenshotDrawer::OnProducerFrameCompleted(uint64_t fenceValue) noexcept {
 			continue;
 		}
 
+#ifdef MP_DEBUG_INFO
+		{
+			ID3D12Resource* readbackBuffer = curData.debugReadbackBufferAllocation->GetResource();
+
+			void* pData;
+			CD3DX12_RANGE range(0, curData.maxLuminanceBufferAllocation ?
+				3 * sizeof(UINT64) + sizeof(UINT32) : 2 * sizeof(UINT64));
+			HRESULT hr = readbackBuffer->Map(0, nullptr, &pData);
+			if (SUCCEEDED(hr)) {
+				UINT64* timestampes = (UINT64*)pData;
+
+				DebugInfo& debugInfo = DebugInfo::Get();
+
+				if (curData.maxLuminanceBufferAllocation) {
+					debugInfo.ssFindMaxLuminaceTiming =
+						float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
+					debugInfo.ssPackTiming = float(timestampes[2] - timestampes[1]) / _debugTimestampFrequency;
+					debugInfo.ssMaxLuminace = *(float*)(timestampes + 3);
+				} else {
+					debugInfo.ssFindMaxLuminaceTiming = 0.0f;
+					debugInfo.ssPackTiming = float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
+					debugInfo.ssMaxLuminace = 0.0f;
+				}
+
+				range = {};
+				readbackBuffer->Unmap(0, &range);
+			} else {
+				Logger::Get().ComError("ID3D12Resource::Map 失败", hr);
+			}
+		}
+#endif
+
 		[&curData, this](winrt::DispatcherQueue dispatcher) -> winrt::fire_and_forget {
 			++_pendingScreenshotCount;
 
@@ -577,6 +632,23 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		curData.colorInfo = _colorInfo;
 	}
 
+#ifdef MP_DEBUG_INFO
+	{
+		// 3 个时间戳 + 最大亮度
+		HRESULT hr = gpuResourceManager.CreateBuffer(
+			D3D12_HEAP_TYPE_READBACK,
+			3 * sizeof(UINT64) + sizeof(UINT32),
+			D3D12_RESOURCE_FLAG_NONE,
+			D3D12_RESOURCE_STATE_COPY_DEST,
+			curData.debugReadbackBufferAllocation.put()
+		);
+		if (FAILED(hr)) {
+			Logger::Get().ComError("GpuResourceManager::CreateBuffer 失败", hr);
+			return hr;
+		}
+	}
+#endif
+
 	// 需要色调映射时需要为用于存储最大亮度的临时缓冲区
 	if (needTonemapping) {
 		HRESULT hr = gpuResourceManager.CreateBuffer(
@@ -652,6 +724,10 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 			curData.rgbBufferAllocation->GetResource(), nullptr, &uavDesc, cpuHandle);
 	}
 
+#ifdef MP_DEBUG_INFO
+	computeContext.GetCommandList()->EndQuery(_debugQueryHeap.get(), D3D12_QUERY_TYPE_TIMESTAMP, 0);
+#endif
+
 	if (needTonemapping) {
 		if (!_maxLuminanceRootSignature) {
 			hr = _InitializeMaxLuminanceRootSignature();
@@ -700,11 +776,38 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 			(textureSize.height + BLOCK_SIZE - 1) / BLOCK_SIZE
 		);
 
+#ifdef MP_DEBUG_INFO
+		// 由于 DATA_STATIC 的限制必须在转为 VERTEX_AND_CONSTANT_BUFFER 状态前复制
+		computeContext.InsertTransitionBarrier(
+			curData.maxLuminanceBufferAllocation->GetResource(),
+			D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+			D3D12_RESOURCE_STATE_COPY_SOURCE
+		);
+
+		computeContext.CopyBufferRegion(
+			curData.debugReadbackBufferAllocation->GetResource(),
+			3 * sizeof(UINT64),
+			curData.maxLuminanceBufferAllocation->GetResource(),
+			0,
+			4
+		);
+
+		computeContext.InsertTransitionBarrier(
+			curData.maxLuminanceBufferAllocation->GetResource(),
+			D3D12_RESOURCE_STATE_COPY_SOURCE,
+			D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER
+		);
+#else
 		computeContext.InsertTransitionBarrier(
 			curData.maxLuminanceBufferAllocation->GetResource(),
 			D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
 			D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER
 		);
+#endif
+
+#ifdef MP_DEBUG_INFO
+		computeContext.GetCommandList()->EndQuery(_debugQueryHeap.get(), D3D12_QUERY_TYPE_TIMESTAMP, 1);
+#endif
 	}
 
 	if (!_screenshotRootSignature) {
@@ -802,6 +905,20 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		curData.readbackBufferAllocation->GetResource(),
 		curData.rgbBufferAllocation->GetResource()
 	);
+
+#ifdef MP_DEBUG_INFO
+	computeContext.GetCommandList()->EndQuery(
+		_debugQueryHeap.get(), D3D12_QUERY_TYPE_TIMESTAMP, needTonemapping ? 2 : 1);
+
+	computeContext.GetCommandList()->ResolveQueryData(
+		_debugQueryHeap.get(),
+		D3D12_QUERY_TYPE_TIMESTAMP,
+		0,
+		needTonemapping ? 3 : 2,
+		curData.debugReadbackBufferAllocation->GetResource(),
+		0
+	);
+#endif
 
 	return S_OK;
 }

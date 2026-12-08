@@ -18,7 +18,7 @@ public:
 
 	~ScreenshotDrawer();
 
-	void Initialize(
+	bool Initialize(
 		D3D12Context& d3d12Context,
 		const winrt::DispatcherQueue& dispatcher,
 		const ColorInfo& colorInfo
@@ -87,6 +87,10 @@ private:
 
 		// 通常只需要 tempTexture 的 UAV，但导出最终输出画面时需要额外为环形缓冲创建 SRV
 		bool hasSRV = false;
+
+#ifdef MP_DEBUG_INFO
+		winrt::com_ptr<D3D12MA::Allocation> debugReadbackBufferAllocation;
+#endif
 	};
 	SmallVector<_ScreenshotData, 0> _screenshotDatas;
 
@@ -96,6 +100,11 @@ private:
 	winrt::com_ptr<ID3D12PipelineState> _screenshotPSO;
 
 	uint32_t _pendingScreenshotCount = 0;
+
+#ifdef MP_DEBUG_INFO
+	winrt::com_ptr<ID3D12QueryHeap> _debugQueryHeap;
+	UINT64 _debugTimestampFrequency = 0;
+#endif
 };
 
 }

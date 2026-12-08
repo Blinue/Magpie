@@ -457,19 +457,20 @@ HRESULT GraphicsCaptureFrameSource::Update(uint32_t& outputIdx) noexcept {
 	
 #ifdef MP_DEBUG_INFO
 	{
-		auto lk = DEBUG_INFO.lock.lock_exclusive();
+		DebugInfo& debugInfo = DebugInfo::Get();
+		auto lk = debugInfo.lock.lock_exclusive();
 
-		if (DEBUG_INFO.dtmFrameNumer == 0) {
-			DEBUG_INFO.dtmDwmQPC = curSlot.captureFrame.SystemRelativeTime().count();
-			DEBUG_INFO.dtmFrameNumer = DEBUG_INFO.producerFrameNumber;
+		if (debugInfo.dtmFrameNumer == 0) {
+			debugInfo.dtmDwmQPC = curSlot.captureFrame.SystemRelativeTime().count();
+			debugInfo.dtmFrameNumer = debugInfo.producerFrameNumber;
 		}
 
-		if (DEBUG_INFO.ctpCapturedFrame && DEBUG_INFO.ctpFrameNumer == 0) {
-			if (winrt::get_abi(curSlot.captureFrame) == DEBUG_INFO.ctpCapturedFrame) {
-				DEBUG_INFO.ctpFrameNumer = DEBUG_INFO.producerFrameNumber;
+		if (debugInfo.ctpCapturedFrame && debugInfo.ctpFrameNumer == 0) {
+			if (winrt::get_abi(curSlot.captureFrame) == debugInfo.ctpCapturedFrame) {
+				debugInfo.ctpFrameNumer = debugInfo.producerFrameNumber;
 			} else {
 				// 追踪的捕获帧被错过，需要重新测量
-				DEBUG_INFO.ctpCapturedFrame = nullptr;
+				debugInfo.ctpCapturedFrame = nullptr;
 			}
 		}
 	}
@@ -1192,14 +1193,15 @@ void GraphicsCaptureFrameSource::_Direct3D11CaptureFramePool_FrameArrived(
 		
 #ifdef MP_DEBUG_INFO
 		{
-			auto debugLock = DEBUG_INFO.lock.lock_exclusive();
+			DebugInfo& debugInfo = DebugInfo::Get();
+			auto debugLock = debugInfo.lock.lock_exclusive();
 
-			if (!DEBUG_INFO.ctpCapturedFrame) {
+			if (!debugInfo.ctpCapturedFrame) {
 				LARGE_INTEGER counter;
 				QueryPerformanceCounter(&counter);
-				DEBUG_INFO.ctpCaptureQPC = counter.QuadPart;
+				debugInfo.ctpCaptureQPC = counter.QuadPart;
 
-				DEBUG_INFO.ctpCapturedFrame = winrt::get_abi(_latestFrame);
+				debugInfo.ctpCapturedFrame = winrt::get_abi(_latestFrame);
 			}
 		}
 #endif

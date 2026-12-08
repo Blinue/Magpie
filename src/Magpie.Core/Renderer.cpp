@@ -184,7 +184,7 @@ ScalingError Renderer::Initialize(
 #ifdef MP_DEBUG_INFO
 	{
 		// 禁用动态时钟频率调整
-		if (DEBUG_INFO.enableStablePower) {
+		if (DebugInfo::Get().enableStablePower) {
 			HRESULT hr = device->SetStablePowerState(TRUE);
 			if (FAILED(hr)) {
 				Logger::Get().ComError("SetStablePowerState 失败", hr);
@@ -197,7 +197,7 @@ ScalingError Renderer::Initialize(
 		HRESULT hr = device->QueryInterface<ID3D12DebugDevice1>(debugDevice.put());
 		if (SUCCEEDED(hr)) {
 			D3D12_DEBUG_DEVICE_GPU_SLOWDOWN_PERFORMANCE_FACTOR value = {
-				.SlowdownFactor = DEBUG_INFO.gpuSlowDownFactor
+				.SlowdownFactor = DebugInfo::Get().gpuSlowDownFactor
 			};
 			hr = debugDevice->SetDebugParameter(
 				D3D12_DEBUG_DEVICE_PARAMETER_GPU_SLOWDOWN_PERFORMANCE_FACTOR, &value, sizeof(value));

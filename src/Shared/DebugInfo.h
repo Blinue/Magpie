@@ -1,10 +1,12 @@
 #pragma once
+#ifdef MP_DEBUG_INFO
+#include "Singleton.h"
 
 namespace Magpie {
 
-#ifdef MP_DEBUG_INFO
-// 不要定义成匿名类，和 inline 冲突
-struct DebugInfo {
+struct DebugInfo : Singleton<DebugInfo> {
+	friend Singleton<DebugInfo>;
+
 	// 模拟低速 GPU
 	float gpuSlowDownFactor = 0.0f;
 	// 缩放窗口的不透明度
@@ -58,9 +60,20 @@ struct DebugInfo {
 	uint32_t ddfdSkippedFrameCount = 0;
 	// 跳过的帧中预测错误的帧数量
 	uint32_t ddfdWrongPredictionCount = 0;
+
+	// 下面几个成员用于调试截图功能
+
+	// 统计最大亮度的着色器的用时
+	float ssFindMaxLuminaceTiming = 0.0f;
+	// 制作颜色数据缓冲区的着色器的用时
+	float ssPackTiming = 0.0f;
+	// 统计出的最大亮度
+	float ssMaxLuminace = 0.0f;
+
+private:
+	DebugInfo() = default;
 };
 
-inline DebugInfo DEBUG_INFO;
-#endif
-
 }
+
+#endif

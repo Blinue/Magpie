@@ -19,6 +19,10 @@ RWBuffer<unorm float> outputBuffer : register(u0);
 
 SamplerState sam : register(s0);
 
+float3 Tonemapping(float3 color, float maxL) {
+	return color / maxL;
+}
+
 // BT.2020 的光电转换函数比较混乱，有标准使用和 sRGB 类似的分段函数，也有标准使用伽马 2.4。
 // 目前看来，伽马 2.4 将会成为主流，见 https://github.com/w3c/csswg-drafts/issues/12574。
 // 我们在图片中嵌入的 icc (BT2020_G24.icc) 也使用伽马 2.4。
@@ -35,8 +39,10 @@ float3 PQFromLinear(float3 value) {
 float3 ProcessTexel(float3 color) {
 #ifdef MP_TONEMAPPING
 	float maxL = asfloat(maxLuminace);
+	// 不会产生分歧
+	[branch]
 	if (maxL > sdrWhiteLevel) {
-		color /= maxL;
+		color = Tonemapping(color, maxL);
 	} else {
 		color /= sdrWhiteLevel;
 	}
