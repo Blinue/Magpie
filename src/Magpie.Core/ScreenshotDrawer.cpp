@@ -535,7 +535,7 @@ HRESULT ScreenshotDrawer::_InitializeScreenshotRootSignature(bool needTonemappin
 	rootParams.push_back(D3D12_ROOT_PARAMETER1{
 		.ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS,
 		.Constants = {
-			.Num32BitValues = needTonemapping ? 4u : 3u
+			.Num32BitValues = needTonemapping ? 5u : 4u
 		}
 	});
 
@@ -666,8 +666,9 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		}
 	}
 	
-	// rgbBufferAllocation 结构为 R16G16B16_UNORM，每个像素六个字节
-	curData.rowPitch = textureSize.width * 6;
+	// rgbBufferAllocation 结构为 R16G16B16_UNORM。相邻的两个像素打包到 uint3 中，
+	// 确保宽度是 2 的倍数使得不同行的像素不会打包到一起。
+	curData.rowPitch = DirectXHelper::Align(textureSize.width, 2) * 6;
 	curData.bufferSize = (uint64_t)curData.rowPitch * textureSize.height;
 
 	HRESULT hr = gpuResourceManager.CreateBuffer(
@@ -719,7 +720,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		}
 
 		CD3DX12_UNORDERED_ACCESS_VIEW_DESC uavDesc =
-			CD3DX12_UNORDERED_ACCESS_VIEW_DESC::TypedBuffer(DXGI_FORMAT_R16_UNORM, UINT(curData.bufferSize / 2));
+			CD3DX12_UNORDERED_ACCESS_VIEW_DESC::RawBuffer(UINT(curData.bufferSize / 4));
 		device->CreateUnorderedAccessView(
 			curData.rgbBufferAllocation->GetResource(), nullptr, &uavDesc, cpuHandle);
 	}
@@ -860,8 +861,9 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 	{
 		using Constant32 = DirectXHelper::Constant32;
 
-		SmallVector<Constant32, 4> constants;
+		SmallVector<Constant32, 5> constants;
 		constants.push_back(Constant32::UInt(textureSize.width));
+		constants.push_back(Constant32::UInt(curData.rowPitch));
 		constants.push_back(Constant32::Float(1.0f / textureSize.width));
 		constants.push_back(Constant32::Float(1.0f / textureSize.height));
 
@@ -889,10 +891,11 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		computeContext.SetRootDescriptorTable(rootParameterIndex, curData.descriptorBaseOffset);
 	}
 
-	constexpr uint32_t BLOCK_SIZE = 16;
+	// 这个选择是为了提高缓存利用率
+	constexpr SizeU BLOCK_SIZE = { 64, 4 };
 	computeContext.Dispatch(
-		(textureSize.width + BLOCK_SIZE - 1) / BLOCK_SIZE,
-		(textureSize.height + BLOCK_SIZE - 1) / BLOCK_SIZE
+		(textureSize.width + BLOCK_SIZE.width - 1) / BLOCK_SIZE.width,
+		(textureSize.height + BLOCK_SIZE.height - 1) / BLOCK_SIZE.height
 	);
 
 	computeContext.InsertTransitionBarrier(

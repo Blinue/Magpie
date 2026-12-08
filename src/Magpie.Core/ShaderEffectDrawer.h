@@ -136,7 +136,7 @@ private:
 		SmallVector<uint32_t> outputTexResIdxes;
 		// 这里是 _descriptorBaseOffset 中成员的引用，无需释放
 		uint32_t descriptorBaseOffset = UINT_MAX;
-		std::pair<uint32_t, uint32_t> dispatchCount;
+		SizeU dispatchCount;
 	};
 	SmallVector<_PassData> _passDatas;
 	

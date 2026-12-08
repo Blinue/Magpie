@@ -2,6 +2,7 @@
 
 cbuffer RootConstants : register(b0) {
 	uint texWidth;
+	uint rowPitch;
 	float2 inputPt;
 #ifdef MP_TONEMAPPING
 	float sdrWhiteLevel;
@@ -15,7 +16,7 @@ cbuffer TonemappingConstants : register(b1) {
 #endif
 
 Texture2D<float4> inputTex : register(t0);
-RWBuffer<unorm float> outputBuffer : register(u0);
+RWByteAddressBuffer outputBuffer : register(u0);
 
 SamplerState sam : register(s0);
 
@@ -36,7 +37,7 @@ float3 PQFromLinear(float3 value) {
 	return pow((0.835938f + 18.8516f * p) / (1.0f + 18.6875f * p), 78.8438f);
 }
 
-float3 ProcessTexel(float3 color) {
+float3 ProcessPixel(float3 color) {
 #ifdef MP_TONEMAPPING
 	float maxL = asfloat(maxLuminace);
 	// 不会产生分歧
@@ -69,9 +70,23 @@ float3 ProcessTexel(float3 color) {
 #endif
 }
 
-[numthreads(8, 8, 1)]
+void Store2Pixels(uint address, float3 c1, float3 c2) {
+	uint3 u1 = uint3(c1 * 65535 + 0.5);
+	uint3 u2 = uint3(c2 * 65535 + 0.5);
+	
+	// 把两个像素打包成 uint3
+	outputBuffer.Store3(address, uint3(
+		u1.r | (u1.g << 16),
+		u1.b | (u2.r << 16),
+		u2.g | (u2.b << 16)
+	));
+}
+
+[numthreads(32, 2, 1)]
 void main(uint3 tid : SV_GroupThreadID, uint3 gid : SV_GroupID) {
-	uint2 gxy = (gid.xy << 4) + (tid.xy << 1);
+	// 每组写入 64x8 以提高缓存利用率，此时可以连续写入 64 * 6 = 384 个字节，
+	// 刚好三个缓存行。
+	uint2 gxy = (gid.xy << uint2(6, 2)) + (tid.xy << 1);
 	
 	// 如果宽度越界会把数据写入到错误的位置，高度越界则无关紧要
     if (gxy.x >= texWidth) {
@@ -85,28 +100,13 @@ void main(uint3 tid : SV_GroupThreadID, uint3 gid : SV_GroupID) {
 	float4 sg = inputTex.GatherGreen(sam, tpos);
 	float4 sb = inputTex.GatherBlue(sam, tpos);
 	
-    uint offset1 = (gxy.y * texWidth + gxy.x) * 3;
-    uint offset2 = offset1 + texWidth * 3;
+	float3 c1 = ProcessPixel(float3(sr.w, sg.w, sb.w));
+	float3 c2 = ProcessPixel(float3(sr.z, sg.z, sb.z));
+	float3 c3 = ProcessPixel(float3(sr.x, sg.x, sb.x));
+	float3 c4 = ProcessPixel(float3(sr.y, sg.y, sb.y));
 	
-	float3 c = ProcessTexel(float3(sr.w, sg.w, sb.w));
-	outputBuffer[offset1++] = c.r;
-	outputBuffer[offset1++] = c.g;
-	outputBuffer[offset1++] = c.b;
-    c = ProcessTexel(float3(sr.x, sg.x, sb.x));
-    outputBuffer[offset2++] = c.r;
-    outputBuffer[offset2++] = c.g;
-    outputBuffer[offset2++] = c.b;
-	
-    if (gxy.x + 1 >= texWidth) {
-        return;
-    }
-	
-	c = ProcessTexel(float3(sr.z, sg.z, sb.z));
-	outputBuffer[offset1++] = c.r;
-	outputBuffer[offset1++] = c.g;
-	outputBuffer[offset1] = c.b;
-	c = ProcessTexel(float3(sr.y, sg.y, sb.y));
-	outputBuffer[offset2++] = c.r;
-	outputBuffer[offset2++] = c.g;
-	outputBuffer[offset2] = c.b;
+	// 每像素 6 个字节
+	uint offset = gxy.y * rowPitch + gxy.x * 6;
+	Store2Pixels(offset, c1, c2);
+	Store2Pixels(offset + rowPitch, c3, c4);
 }

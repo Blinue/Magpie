@@ -500,7 +500,7 @@ HRESULT ShaderEffectDrawer::Draw(
 			computeContext.SetRootDescriptorTable(rootParameterIndex++, curPassData.descriptorBaseOffset);
 		}
 
-		computeContext.Dispatch(curPassData.dispatchCount.first, curPassData.dispatchCount.second);
+		computeContext.Dispatch(curPassData.dispatchCount.width, curPassData.dispatchCount.height);
 
 		// 导出输出纹理
 		if ((int)passIdx == exportData.passIdx) {
