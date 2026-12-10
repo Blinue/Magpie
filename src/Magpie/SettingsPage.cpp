@@ -20,11 +20,11 @@ void SettingsPage::InitializeComponent() {
 	PageFrame().Title(versionStr);
 }
 
-void SettingsPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
+void SettingsPage::ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
 }
 
-void SettingsPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+void SettingsPage::ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 

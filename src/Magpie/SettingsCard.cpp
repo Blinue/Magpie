@@ -66,7 +66,7 @@ void SettingsCard::OnApplyTemplate() {
 	_OnIsClickEnabledChanged();
 
 	VisualStateManager::GoToState(*this, IsEnabled() ? NormalState : DisabledState, true);
-	_isEnabledChangedRevoker = IsEnabledChanged(auto_revoke, [this](IInspectable const&, DependencyPropertyChangedEventArgs const&) {
+	_isEnabledChangedRevoker = IsEnabledChanged(auto_revoke, [this](const IInspectable&, DependencyPropertyChangedEventArgs const&) {
 		VisualStateManager::GoToState(*this, IsEnabled() ? NormalState : DisabledState, true);
 		_CheckHeaderIconState();
 	});
@@ -229,24 +229,24 @@ void SettingsCard::_EnableButtonInteraction() {
 
 	IsTabStop(true);
 
-	_pointerEnteredRevoker = PointerEntered(auto_revoke, [this](IInspectable const&, PointerRoutedEventArgs const&) {
+	_pointerEnteredRevoker = PointerEntered(auto_revoke, [this](const IInspectable&, PointerRoutedEventArgs const&) {
 		VisualStateManager::GoToState(*this, _isCursorCaptured ? PressedState : PointerOverState, true);
 		_isCursorOnControl = true;
 	});
 
-	_pointerExitedRevoker = PointerExited(auto_revoke, [this](IInspectable const&, PointerRoutedEventArgs const&) {
+	_pointerExitedRevoker = PointerExited(auto_revoke, [this](const IInspectable&, PointerRoutedEventArgs const&) {
 		VisualStateManager::GoToState(*this, NormalState, true);
 		_isCursorOnControl = false;
 	});
 
-	auto goToNormalState = [this](IInspectable const&, PointerRoutedEventArgs const&) {
+	auto goToNormalState = [this](const IInspectable&, PointerRoutedEventArgs const&) {
 		VisualStateManager::GoToState(*this, NormalState, true);
 	};
 
 	_pointerCaptureLostRevoker = PointerCaptureLost(auto_revoke, goToNormalState);
 	_pointerCanceledRevoker = PointerCanceled(auto_revoke, goToNormalState);
 
-	_previewKeyDownRevoker = PreviewKeyDown(auto_revoke, [this](IInspectable const&, KeyRoutedEventArgs const& args) {
+	_previewKeyDownRevoker = PreviewKeyDown(auto_revoke, [this](const IInspectable&, KeyRoutedEventArgs const& args) {
 		const VirtualKey key = args.Key();
 		if (key == VirtualKey::Enter || key == VirtualKey::Space || key == VirtualKey::GamepadA) {
 			// Check if the active focus is on the card itself - only then we show the pressed state.
@@ -256,7 +256,7 @@ void SettingsCard::_EnableButtonInteraction() {
 		}
 	});
 
-	_previewKeyUpRevoker = PreviewKeyUp(auto_revoke, [this](IInspectable const&, KeyRoutedEventArgs const& args) {
+	_previewKeyUpRevoker = PreviewKeyUp(auto_revoke, [this](const IInspectable&, KeyRoutedEventArgs const& args) {
 		const VirtualKey key = args.Key();
 		if (key == VirtualKey::Enter || key == VirtualKey::Space || key == VirtualKey::GamepadA) {
 			VisualStateManager::GoToState(*this, NormalState, true);

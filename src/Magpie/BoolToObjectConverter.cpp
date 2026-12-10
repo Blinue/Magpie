@@ -16,12 +16,12 @@ BoolToObjectConverter::BoolToObjectConverter() {
 	_RegisterDependencyProperties();
 }
 
-IInspectable BoolToObjectConverter::Convert(IInspectable const& value, TypeName const&, IInspectable const&, hstring const&) {
+IInspectable BoolToObjectConverter::Convert(const IInspectable& value, TypeName const&, const IInspectable&, hstring const&) {
 	assert(TrueObject() && FalseObject());
 	return box_value(value.try_as<bool>().value() ? TrueObject() : FalseObject());
 }
 
-IInspectable BoolToObjectConverter::ConvertBack(IInspectable const&, TypeName const&, IInspectable const&, hstring const&) {
+IInspectable BoolToObjectConverter::ConvertBack(const IInspectable&, TypeName const&, const IInspectable&, hstring const&) {
 	assert(false);
 	return nullptr;
 }

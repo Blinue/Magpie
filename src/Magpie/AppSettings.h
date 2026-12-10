@@ -283,12 +283,6 @@ public:
 		return _overlayWindowOptions;
 	}
 
-	phmap::flat_hash_map<std::string, phmap::flat_hash_map<std::string, OptionValue>>&
-		ImageEncoderParams() noexcept
-	{
-		return _imageEncoderParams;
-	}
-
 	SmallVectorImpl<ExtensionSetting>& ExtensionSettings() noexcept {
 		return _extensionSettings;
 	}
@@ -347,9 +341,6 @@ private:
 
 	phmap::flat_hash_map<std::string, OverlayWindowOption> _overlayWindowOptions;
 	
-	// imageEncoderFullId -> (optionId -> value)
-	phmap::flat_hash_map<std::string, phmap::flat_hash_map<std::string, OptionValue>> _imageEncoderParams;
-
 	SmallVector<::Magpie::ExtensionSetting, 0> _extensionSettings;
 
 	std::atomic<bool> _isSaving;

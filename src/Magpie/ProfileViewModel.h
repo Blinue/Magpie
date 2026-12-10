@@ -110,6 +110,11 @@ struct ProfileViewModel : ProfileViewModelT<ProfileViewModel>,
 	int ScreenshotImageFormat() const noexcept;
 	void ScreenshotImageFormat(int value);
 
+	bool IsAdvancedColorScreenshot() const noexcept;
+	void IsAdvancedColorScreenshot(bool value);
+
+	IVector<IInspectable> ImageEncoderOptions() const noexcept;
+
 	IVector<IInspectable> GraphicsCards() const noexcept;
 
 	int GraphicsCard() const noexcept;

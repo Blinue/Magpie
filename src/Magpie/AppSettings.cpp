@@ -475,6 +475,42 @@ static void WriteProfile(rapidjson::PrettyWriter<rapidjson::StringBuffer>& write
 	writer.String(profile.screenshotFilenameTemplate.c_str());
 	writer.Key("screenshotEncoderId");
 	writer.String(profile.screenshotEncoderId.c_str());
+	writer.Key("advancedColorScreenshot");
+	writer.Bool(profile.IsAdvancedColorScreenshot());
+
+	writer.Key("imageEncoderParams");
+	writer.StartArray();
+	for (const auto& [encoderId, params] : profile.imageEncoderParams) {
+		for (const auto& [optionId, optionValue] : params) {
+			writer.StartObject();
+			writer.Key("id");
+			writer.String(StrHelper::Concat(encoderId, "/", optionId).c_str());
+			switch (optionValue.index()) {
+			case 0:
+				writer.Key("boolValue");
+				writer.Bool(std::get<0>(optionValue));
+				break;
+			case 1:
+				writer.Key("intValue");
+				writer.Int(std::get<1>(optionValue));
+				break;
+			case 2:
+				writer.Key("floatValue");
+				writer.Double(std::get<2>(optionValue));
+				break;
+			case 3:
+				writer.Key("stringValue");
+				writer.String(std::get<3>(optionValue).c_str());
+				break;
+			default:
+				writer.Key("selectionValue");
+				writer.Uint(std::get<4>(optionValue));
+				break;
+			}
+			writer.EndObject();
+		}
+	}
+	writer.EndArray();
 
 	writer.Key("graphicsCardId");
 	writer.StartObject();
@@ -650,40 +686,6 @@ rapidjson::StringBuffer AppSettings::_WriteConfigJson() const noexcept {
 	}
 	writer.EndObject();
 	writer.EndObject();
-
-	writer.Key("imageEncoderParams");
-	writer.StartArray();
-	for (const auto& [encoderId, params] : _imageEncoderParams) {
-		for (const auto& [optionId, optionValue] : params) {
-			writer.StartObject();
-			writer.Key("id");
-			writer.String(StrHelper::Concat(encoderId, "/", optionId).c_str());
-			switch (optionValue.index()) {
-			case 0:
-				writer.Key("boolValue");
-				writer.Bool(std::get<0>(optionValue));
-				break;
-			case 1:
-				writer.Key("intValue");
-				writer.Int(std::get<1>(optionValue));
-				break;
-			case 2:
-				writer.Key("floatValue");
-				writer.Double(std::get<2>(optionValue));
-				break;
-			case 3:
-				writer.Key("stringValue");
-				writer.String(std::get<3>(optionValue).c_str());
-				break;
-			default:
-				writer.Key("selectionValue");
-				writer.Uint(std::get<4>(optionValue));
-				break;
-			}
-			writer.EndObject();
-		}
-	}
-	writer.EndArray();
 
 	// 保存成数组以保留顺序
 	writer.Key("extensions");
@@ -993,35 +995,6 @@ void AppSettings::_LoadSettings(const rapidjson::GenericObject<true, rapidjson::
 		}
 	}
 
-	if (auto it = root.FindMember("imageEncoderParams"); it != root.MemberEnd() && it->value.IsArray()) {
-		auto encoderParamsArray = it->value.GetArray();
-
-		for (const rapidjson::Value& enocderParamNode : encoderParamsArray) {
-			if (!enocderParamNode.IsObject()) {
-				continue;
-			}
-
-			auto enocderParamObj = enocderParamNode.GetObj();
-
-			// 格式为 extId/encoderId/optionId
-			wil::zstring_view optionFullId;
-			if (!JsonHelper::ReadString(enocderParamObj, "id", optionFullId, true)) {
-				continue;
-			}
-
-			auto splits = StrHelper::Split<3>(optionFullId, '/');
-			if (splits.size() != 3) {
-				continue;
-			}
-
-			std::optional<OptionValue> value = LoadOptionValue(enocderParamObj);
-			if (value) {
-				std::string_view encoderFullId(optionFullId.c_str(), splits[0].size() + 1 + splits[1].size());
-				_imageEncoderParams[encoderFullId][splits[2]] = *value;
-			}
-		}
-	}
-
 	if (auto it = root.FindMember("extensions"); it != root.MemberEnd() && it->value.IsArray()) {
 		auto extensionsArray = it->value.GetArray();
 		_extensionSettings.reserve(extensionsArray.Size());
@@ -1145,6 +1118,37 @@ bool AppSettings::_LoadProfile(
 	// 不检查是否合法
 	JsonHelper::ReadString(profileObj, "screenshotFilenameTemplate", profile.screenshotFilenameTemplate);
 	JsonHelper::ReadString(profileObj, "screenshotEncoderId", profile.screenshotEncoderId);
+	JsonHelper::ReadBoolFlag(profileObj, "advancedColorScreenshot",
+		ScalingFlags::AdvancedColorScreenshot, profile.scalingFlags);
+
+	if (auto it = profileObj.FindMember("imageEncoderParams"); it != profileObj.MemberEnd() && it->value.IsArray()) {
+		auto encoderParamsArray = it->value.GetArray();
+
+		for (const rapidjson::Value& enocderParamNode : encoderParamsArray) {
+			if (!enocderParamNode.IsObject()) {
+				continue;
+			}
+
+			auto enocderParamObj = enocderParamNode.GetObj();
+
+			// 格式为 extId/encoderId/optionId
+			wil::zstring_view optionFullId;
+			if (!JsonHelper::ReadString(enocderParamObj, "id", optionFullId, true)) {
+				continue;
+			}
+
+			auto splits = StrHelper::Split<3>(optionFullId, '/');
+			if (splits.size() != 3) {
+				continue;
+			}
+
+			std::optional<OptionValue> value = LoadOptionValue(enocderParamObj);
+			if (value) {
+				std::string_view encoderFullId(optionFullId.c_str(), splits[0].size() + 1 + splits[1].size());
+				profile.imageEncoderParams[encoderFullId][splits[2]] = *value;
+			}
+		}
+	}
 
 	if (auto it = profileObj.FindMember("graphicsCardId"); it == profileObj.end()) {
 		// v0.10 和 v0.11 只使用索引

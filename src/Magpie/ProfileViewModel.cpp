@@ -11,6 +11,7 @@
 #include "FileDialogHelper.h"
 #include "IconHelper.h"
 #include "ImageEncoderFactory.h"
+#include "ImageEncoderOptionItem.h"
 #include "LocalizationService.h"
 #include "Logger.h"
 #include "MainWindow.h"
@@ -599,6 +600,39 @@ void ProfileViewModel::ScreenshotImageFormat(int value) {
 	AppSettings::Get().SaveAsync();
 
 	RaisePropertyChanged(L"ScreenshotImageFormat");
+	RaisePropertyChanged(L"ImageEncoderOptions");
+}
+
+bool ProfileViewModel::IsAdvancedColorScreenshot() const noexcept {
+	return _data->IsAdvancedColorScreenshot();
+}
+
+void ProfileViewModel::IsAdvancedColorScreenshot(bool value) {
+	if (_data->IsAdvancedColorScreenshot() == value) {
+		return;
+	}
+
+	_data->IsAdvancedColorScreenshot(value);
+	AppSettings::Get().SaveAsync();
+
+	RaisePropertyChanged(L"IsAdvancedColorScreenshot");
+}
+
+IVector<IInspectable> ProfileViewModel::ImageEncoderOptions() const noexcept {
+	std::vector<IInspectable> items;
+
+	const ImageEncoderMetadata* metadata = 
+		ImageEncoderFactory::Get().GetEncoderMetadata(_data->screenshotEncoderId);
+	if (metadata) {
+		uint32_t optionCount = (uint32_t)metadata->optionDescs.size();
+		items.reserve(optionCount);
+		for (uint32_t i = 0; i < optionCount; ++i) {
+			items.push_back(make<ImageEncoderOptionItem>(
+				_data->screenshotEncoderId, metadata->optionDescs[i], _data->imageEncoderParams));
+		}
+	}
+	
+	return single_threaded_vector(std::move(items));
 }
 
 IVector<IInspectable> ProfileViewModel::GraphicsCards() const noexcept {

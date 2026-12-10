@@ -49,6 +49,8 @@ namespace Magpie {
 		Boolean IsScreenshotFilenameTemplateValid { get; };
 		IVector<IInspectable> ScreenshotImageFormats { get; };
 		Int32 ScreenshotImageFormat;
+		Boolean IsAdvancedColorScreenshot;
+		IVector<IInspectable> ImageEncoderOptions { get; };
 
 		IVector<IInspectable> GraphicsCards { get; };
 		Int32 GraphicsCard;

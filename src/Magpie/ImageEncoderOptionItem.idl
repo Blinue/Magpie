@@ -1,0 +1,15 @@
+namespace Magpie {
+    runtimeclass ImageEncoderOptionItem : Windows.UI.Xaml.Data.INotifyPropertyChanged {
+        String Name { get; };
+        String Description { get; };
+        Boolean IsBoolOption { get; };
+        Boolean IsDecimalOption { get; };
+        Boolean IsStringOption { get; };
+        Boolean IsSelectionOption { get; };
+        Boolean BoolValue;
+        Single DecimalMin { get; };
+        Single DecimalMax { get; };
+        Single DecimalStep { get; };
+        Single DecimalValue;
+    }
+}

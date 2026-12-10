@@ -129,7 +129,7 @@ void NewProfileViewModel::PrepareForOpen() {
 
 	CandidateWindowIndex(-1);
 	if (candidateWindows.size() == 1) {
-		candidateWindows[0]->PropertyChanged([this](IInspectable const&, PropertyChangedEventArgs const& args) {
+		candidateWindows[0]->PropertyChanged([this](const IInspectable&, PropertyChangedEventArgs const& args) {
 			if (args.PropertyName() == L"DefaultProfileName") {
 				CandidateWindowIndex(0);
 				return;

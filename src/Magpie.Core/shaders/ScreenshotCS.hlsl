@@ -20,9 +20,13 @@ RWByteAddressBuffer outputBuffer : register(u0);
 
 SamplerState sam : register(s0);
 
+#ifdef MP_TONEMAPPING
+
 float3 Tonemapping(float3 color, float maxL) {
-	return color / maxL;
+	// reinhard
+    return color * (1 + color * sdrWhiteLevel / (maxL * maxL)) / (color + sdrWhiteLevel);
 }
+#endif
 
 // BT.2020 的光电转换函数比较混乱，有标准使用和 sRGB 类似的分段函数，也有标准使用伽马 2.4。
 // 目前看来，伽马 2.4 将会成为主流，见 https://github.com/w3c/csswg-drafts/issues/12574。
@@ -84,7 +88,7 @@ void Store2Pixels(uint address, float3 c1, float3 c2) {
 
 [numthreads(32, 2, 1)]
 void main(uint3 tid : SV_GroupThreadID, uint3 gid : SV_GroupID) {
-	// 每组写入 64x8 以提高缓存利用率，此时可以连续写入 64 * 6 = 384 个字节，
+	// 每组写入 64x4 以提高缓存利用率，此时可以连续写入 64 * 6 = 384 个字节，
 	// 刚好三个缓存行。
 	uint2 gxy = (gid.xy << uint2(6, 2)) + (tid.xy << 1);
 	

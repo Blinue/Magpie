@@ -11,31 +11,33 @@ struct ProfilePage : ProfilePageT<ProfilePage> {
 		return *_viewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const;
 
-	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const;
 
-	void NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&);
+	void NumberBox_Loaded(const IInspectable& sender, const RoutedEventArgs&) const;
 
-	void InitialWindowedScaleFactorComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&);
+	void Slider_Loaded(const IInspectable& sender, const RoutedEventArgs&) const;
 
-	void CursorScalingComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&);
+	void InitialWindowedScaleFactorComboBox_SelectionChanged(const IInspectable&, SelectionChangedEventArgs const&);
 
-	void RenameMenuItem_Click(IInspectable const&, RoutedEventArgs const&);
+	void CursorScalingComboBox_SelectionChanged(const IInspectable&, SelectionChangedEventArgs const&);
 
-	void RenameFlyout_Opening(IInspectable const&, IInspectable const&);
+	void RenameMenuItem_Click(const IInspectable&, const RoutedEventArgs&);
 
-	void RenameConfirmButton_Click(IInspectable const&, RoutedEventArgs const&);
+	void RenameFlyout_Opening(const IInspectable&, const IInspectable&);
 
-	void RenameTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args);
+	void RenameConfirmButton_Click(const IInspectable&, const RoutedEventArgs&);
 
-	void ReorderMenuItem_Click(IInspectable const&, RoutedEventArgs const&);
+	void RenameTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args);
 
-	void DeleteMenuItem_Click(IInspectable const&, RoutedEventArgs const&);
+	void ReorderMenuItem_Click(const IInspectable&, const RoutedEventArgs&);
 
-	void DeleteButton_Click(IInspectable const&, RoutedEventArgs const&);
+	void DeleteMenuItem_Click(const IInspectable&, const RoutedEventArgs&);
 
-	void LaunchParametersTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args);
+	void DeleteButton_Click(const IInspectable&, const RoutedEventArgs&);
+
+	void LaunchParametersTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args);
 
 private:
 	com_ptr<ProfileViewModel> _viewModel;

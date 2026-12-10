@@ -1201,4 +1201,10 @@
   <data name="Profile_Toolbar_ScreenshotImageFormat.Header" xml:space="preserve">
     <value>截图图像格式</value>
   </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Header" xml:space="preserve">
+    <value>导出 WCG 和 HDR 图像</value>
+  </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Description" xml:space="preserve">
+    <value>可准确还原画色彩表现和亮度层次，但尚未获得广泛支持</value>
+  </data>
 </root>

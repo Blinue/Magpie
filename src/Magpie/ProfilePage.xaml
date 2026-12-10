@@ -10,11 +10,34 @@
 		<local:BoolToObjectConverter x:Key="BoolToForegroundConverter"
 		                             FalseObject="{ThemeResource SystemFillColorCriticalBrush}"
 		                             TrueObject="{ThemeResource TextControlForeground}" />
-		<!--  由于 cppwinrt 的 bug，直接放 ComboBox 里无法编译  -->
+		<!--  由于 cppwinrt 的 bug，内联就无法编译  -->
 		<DataTemplate x:Name="DetailedComboBoxItemTemplate"
 		              x:DataType="local:DetailedComboBoxItemData">
 			<local:DetailedComboBoxItem MaxWidth="300"
 			                            Data="{x:Bind}" />
+		</DataTemplate>
+		<DataTemplate x:Name="ImageEncoderOptionItemTemplate"
+		              x:DataType="local:ImageEncoderOptionItem">
+			<local:SettingsCard Description="{x:Bind Description}"
+			                    Header="{x:Bind Name}"
+			                    Style="{StaticResource DefaultSettingsExpanderItemStyle}">
+				<local:SimpleStackPanel>
+					<ToggleSwitch x:Name="ImageEncoderOptionItemBoolOption"
+					              x:Load="{x:Bind IsBoolOption}"
+					              IsOn="{x:Bind BoolValue, Mode=TwoWay}" />
+					<Slider x:Name="ImageEncoderOptionItemDecimalOption"
+					        x:Load="{x:Bind IsDecimalOption}"
+					        Loaded="Slider_Loaded"
+					        Maximum="{x:Bind DecimalMax}"
+					        Minimum="{x:Bind DecimalMin}"
+					        StepFrequency="{x:Bind DecimalStep}"
+					        Value="{x:Bind DecimalValue, Mode=TwoWay}" />
+					<TextBox x:Name="ImageEncoderOptionItemStringOption"
+					         x:Load="{x:Bind IsStringOption}" />
+					<ComboBox x:Name="ImageEncoderOptionItemSelectionOption"
+					          x:Load="{x:Bind IsSelectionOption}" />
+				</local:SimpleStackPanel>
+			</local:SettingsCard>
 		</DataTemplate>
 	</Page.Resources>
 	<local:PageFrame Title="{x:Bind ViewModel.Name, Mode=OneWay}"
@@ -430,10 +453,13 @@
 					          ItemsSource="{x:Bind ViewModel.ScreenshotImageFormats, Mode=OneWay}"
 					          SelectedIndex="{x:Bind ViewModel.ScreenshotImageFormat, Mode=TwoWay}" />
 					<local:SettingsExpander.Items>
-						<local:SettingsCard Description="可准确还原画色彩表现和亮度层次，但尚未获得广泛支持"
-						                    Header="导出 WCG 和 HDR 图像">
-							<ToggleSwitch />
+						<local:SettingsCard x:Uid="Profile_Toolbar_ExportAdvancedColorImages">
+							<ToggleSwitch x:Uid="ToggleSwitch"
+							              IsOn="{x:Bind ViewModel.IsAdvancedColorScreenshot, Mode=TwoWay}" />
 						</local:SettingsCard>
+						<ItemsControl IsTabStop="False"
+						              ItemTemplate="{StaticResource ImageEncoderOptionItemTemplate}"
+						              ItemsSource="{x:Bind ViewModel.ImageEncoderOptions, Mode=OneWay}" />
 					</local:SettingsExpander.Items>
 				</local:SettingsExpander>
 			</local:SettingsGroup>

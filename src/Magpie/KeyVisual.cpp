@@ -43,7 +43,7 @@ void KeyVisual::VisualType(winrt::Magpie::VisualType value) {
 	_Update();
 }
 
-void KeyVisual::_IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&) {
+void KeyVisual::_IsEnabledChanged(const IInspectable&, DependencyPropertyChangedEventArgs const&) {
 	_SetEnabledState();
 }
 

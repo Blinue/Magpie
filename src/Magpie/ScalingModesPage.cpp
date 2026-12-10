@@ -19,33 +19,33 @@ ScalingModesPage::ScalingModesPage() {
 	_BuildEffectMenu();
 }
 
-void ScalingModesPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
+void ScalingModesPage::ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
 }
 
-void ScalingModesPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+void ScalingModesPage::ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 
-void ScalingModesPage::NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&) {
+void ScalingModesPage::NumberBox_Loaded(const IInspectable& sender, const RoutedEventArgs&) {
 	ControlHelper::NumberBox_Loaded(sender);
 }
 
-void ScalingModesPage::EffectSettingsCard_Loaded(IInspectable const& sender, RoutedEventArgs const&) {
+void ScalingModesPage::EffectSettingsCard_Loaded(const IInspectable& sender, const RoutedEventArgs&) {
 	XamlHelper::UpdateThemeOfTooltips(sender.try_as<DependencyObject>(), ActualTheme());
 }
 
-void ScalingModesPage::AddEffectButton_Click(IInspectable const& sender, RoutedEventArgs const&) {
+void ScalingModesPage::AddEffectButton_Click(const IInspectable& sender, const RoutedEventArgs&) {
 	Button btn = sender.try_as<Button>();
 	_curScalingMode = get_self<ScalingModeItem>(btn.Tag().try_as<winrt::Magpie::ScalingModeItem>());
 	_addEffectMenuFlyout.ShowAt(btn);
 }
 
-void ScalingModesPage::NewScalingModeFlyout_Opening(IInspectable const&, IInspectable const&) {
+void ScalingModesPage::NewScalingModeFlyout_Opening(const IInspectable&, const IInspectable&) {
 	_viewModel->PrepareForAdd();
 }
 
-void ScalingModesPage::NewScalingModeNameTextBox_KeyDown(IInspectable const&, KeyRoutedEventArgs const& args) {
+void ScalingModesPage::NewScalingModeNameTextBox_KeyDown(const IInspectable&, KeyRoutedEventArgs const& args) {
 	if (args.Key() == VirtualKey::Enter) {
 		if (_viewModel->IsAddButtonEnabled()) {
 			NewScalingModeConfirmButton_Click(nullptr, nullptr);
@@ -53,16 +53,16 @@ void ScalingModesPage::NewScalingModeNameTextBox_KeyDown(IInspectable const&, Ke
 	}
 }
 
-void ScalingModesPage::NewScalingModeConfirmButton_Click(IInspectable const&, RoutedEventArgs const&) {
+void ScalingModesPage::NewScalingModeConfirmButton_Click(const IInspectable&, const RoutedEventArgs&) {
 	NewScalingModeFlyout().Hide();
 	_viewModel->AddScalingMode();
 }
 
-void ScalingModesPage::ScalingModeMoreOptionsButton_Click(IInspectable const& sender, RoutedEventArgs const&) {
+void ScalingModesPage::ScalingModeMoreOptionsButton_Click(const IInspectable& sender, const RoutedEventArgs&) {
 	_moreOptionsButton = sender;
 }
 
-void ScalingModesPage::RemoveScalingModeMenuItem_Click(IInspectable const& sender, RoutedEventArgs const&) {
+void ScalingModesPage::RemoveScalingModeMenuItem_Click(const IInspectable& sender, const RoutedEventArgs&) {
 	MenuFlyoutItem menuItem = sender.try_as<MenuFlyoutItem>();
 	ScalingModeItem* scalingModeItem = get_self<ScalingModeItem>(menuItem.Tag().try_as<winrt::Magpie::ScalingModeItem>());
 	if (scalingModeItem->IsInUse()) {
@@ -161,7 +161,7 @@ void ScalingModesPage::_BuildEffectMenu() noexcept {
 	}
 }
 
-void ScalingModesPage::_AddEffectMenuFlyoutItem_Click(IInspectable const& sender, RoutedEventArgs const&) {
+void ScalingModesPage::_AddEffectMenuFlyoutItem_Click(const IInspectable& sender, const RoutedEventArgs&) {
 	hstring effectName = unbox_value<hstring>(sender.try_as<MenuFlyoutItem>().Tag());
 	_curScalingMode->AddEffect(effectName);
 }

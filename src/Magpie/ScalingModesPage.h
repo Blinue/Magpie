@@ -12,29 +12,29 @@ struct ScalingModesPage : ScalingModesPageT<ScalingModesPage> {
 		return *_viewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const;
 
-	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const;
 
-	void NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&);
+	void NumberBox_Loaded(const IInspectable& sender, const RoutedEventArgs&);
 
-	void EffectSettingsCard_Loaded(IInspectable const& sender, RoutedEventArgs const&);
+	void EffectSettingsCard_Loaded(const IInspectable& sender, const RoutedEventArgs&);
 
-	void AddEffectButton_Click(IInspectable const& sender, RoutedEventArgs const&);
+	void AddEffectButton_Click(const IInspectable& sender, const RoutedEventArgs&);
 
-	void NewScalingModeFlyout_Opening(IInspectable const&, IInspectable const&);
+	void NewScalingModeFlyout_Opening(const IInspectable&, const IInspectable&);
 
-	void NewScalingModeNameTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args);
+	void NewScalingModeNameTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args);
 
-	void NewScalingModeConfirmButton_Click(IInspectable const& sender, RoutedEventArgs const&);
+	void NewScalingModeConfirmButton_Click(const IInspectable& sender, const RoutedEventArgs&);
 
-	void ScalingModeMoreOptionsButton_Click(IInspectable const& sender, RoutedEventArgs const&);
+	void ScalingModeMoreOptionsButton_Click(const IInspectable& sender, const RoutedEventArgs&);
 
-	void RemoveScalingModeMenuItem_Click(IInspectable const& sender, RoutedEventArgs const&);
+	void RemoveScalingModeMenuItem_Click(const IInspectable& sender, const RoutedEventArgs&);
 private:
 	void _BuildEffectMenu() noexcept;
 
-	void _AddEffectMenuFlyoutItem_Click(IInspectable const& sender, RoutedEventArgs const&);
+	void _AddEffectMenuFlyoutItem_Click(const IInspectable& sender, const RoutedEventArgs&);
 
 	IInspectable _moreOptionsButton{ nullptr };
 

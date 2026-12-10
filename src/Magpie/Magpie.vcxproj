@@ -170,6 +170,10 @@
       <DependentUpon>HomeViewModel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="ImageEncoderOptionItem.h">
+      <DependentUpon>ImageEncoderOptionItem.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
     <ClInclude Include="InfoGrid.h">
       <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -368,6 +372,10 @@
       <DependentUpon>HomeViewModel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
+    <ClCompile Include="ImageEncoderOptionItem.cpp">
+      <DependentUpon>ImageEncoderOptionItem.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
     <ClCompile Include="InfoGrid.cpp">
       <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -504,6 +512,9 @@
     <ClCompile Include="XamlHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="ImageEncoderOptionItem.idl">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DetailedComboBoxItem.idl">
       <DependentUpon>DetailedComboBoxItem.xaml</DependentUpon>
       <SubType>Code</SubType>

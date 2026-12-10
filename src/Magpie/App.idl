@@ -29,6 +29,7 @@ namespace Magpie {
 #include "ScalingModeItem.idl"
 #include "ScalingModesViewModel.idl"
 #include "ExtensionsViewModel.idl"
+#include "ImageEncoderOptionItem.idl"
 #include "ProfileViewModel.idl"
 #include "SettingsViewModel.idl"
 #include "CandidateWindowItem.idl"

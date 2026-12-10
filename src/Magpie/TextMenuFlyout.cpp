@@ -16,7 +16,7 @@ TextMenuFlyout::TextMenuFlyout() {
 	Opening({ this, &TextMenuFlyout::MenuFlyout_Opening });
 }
 
-void TextMenuFlyout::MenuFlyout_Opening(IInspectable const&, IInspectable const&) {
+void TextMenuFlyout::MenuFlyout_Opening(const IInspectable&, const IInspectable&) {
 	FrameworkElement target = Target();
 	if (!target) {
 		return;
@@ -114,7 +114,7 @@ void TextMenuFlyout::MenuFlyout_Opening(IInspectable const&, IInspectable const&
 	}
 }
 
-void TextMenuFlyout::Cut_Click(IInspectable const&, RoutedEventArgs const&) {
+void TextMenuFlyout::Cut_Click(const IInspectable&, const RoutedEventArgs&) {
 	// 右键菜单关闭后仍会接收到文本框上的快捷键事件，可以安全忽略，因为 TextBox
 	// 仍会正常处理，除了 Ctrl+A
 	FrameworkElement target = Target();
@@ -129,7 +129,7 @@ void TextMenuFlyout::Cut_Click(IInspectable const&, RoutedEventArgs const&) {
 	}
 }
 
-void TextMenuFlyout::Copy_Click(IInspectable const&, RoutedEventArgs const&) {
+void TextMenuFlyout::Copy_Click(const IInspectable&, const RoutedEventArgs&) {
 	FrameworkElement target = Target();
 	if (!target) {
 		return;
@@ -145,7 +145,7 @@ void TextMenuFlyout::Copy_Click(IInspectable const&, RoutedEventArgs const&) {
 	}
 }
 
-void TextMenuFlyout::Paste_Click(IInspectable const&, RoutedEventArgs const&) {
+void TextMenuFlyout::Paste_Click(const IInspectable&, const RoutedEventArgs&) {
 	FrameworkElement target = Target();
 	if (!target) {
 		return;
@@ -161,7 +161,7 @@ void TextMenuFlyout::Paste_Click(IInspectable const&, RoutedEventArgs const&) {
 	}
 }
 
-void TextMenuFlyout::Undo_Click(IInspectable const&, RoutedEventArgs const&) {
+void TextMenuFlyout::Undo_Click(const IInspectable&, const RoutedEventArgs&) {
 	FrameworkElement target = Target();
 	if (!target) {
 		return;
@@ -177,7 +177,7 @@ void TextMenuFlyout::Undo_Click(IInspectable const&, RoutedEventArgs const&) {
 	}
 }
 
-void TextMenuFlyout::Redo_Click(IInspectable const&, RoutedEventArgs const&) {
+void TextMenuFlyout::Redo_Click(const IInspectable&, const RoutedEventArgs&) {
 	FrameworkElement target = Target();
 	if (!target) {
 		return;
@@ -193,7 +193,7 @@ void TextMenuFlyout::Redo_Click(IInspectable const&, RoutedEventArgs const&) {
 	}
 }
 
-void TextMenuFlyout::SelectAll_Click(IInspectable const&, RoutedEventArgs const&) {
+void TextMenuFlyout::SelectAll_Click(const IInspectable&, const RoutedEventArgs&) {
 	// !!! HACK !!!
 	// 由于 WinUI 的 bug，一旦右键菜单被打开过一次，TextBox 就不再处理 Ctrl+A，而我们
 	// 仍会收到回调。这里必须自己实现全选功能，否则 Ctrl+A 会永久失效。

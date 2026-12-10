@@ -83,7 +83,7 @@ static void SkipToggleSwitchAnimations(const DependencyObject& elem) {
 	}
 }
 
-void RootPage::RootPage_Loaded(IInspectable const&, RoutedEventArgs const&) {
+void RootPage::RootPage_Loaded(const IInspectable&, const RoutedEventArgs&) {
 	// 设置 NavigationView 内的 Tooltip 的主题
 	XamlHelper::UpdateThemeOfTooltips(RootNavigationView(), ActualTheme());
 
@@ -109,7 +109,7 @@ void RootPage::RootPage_Loaded(IInspectable const&, RoutedEventArgs const&) {
 	} while (!elems.empty());
 }
 
-void RootPage::NavigationViewItemMenuFlyout_Opening(IInspectable const&, IInspectable const&) {
+void RootPage::NavigationViewItemMenuFlyout_Opening(const IInspectable&, const IInspectable&) {
 	if (FrameworkElement target = NavigationViewItemMenuFlyout().Target()) {
 		uint32_t index;
 		const MUXC::NavigationView& nv = RootNavigationView();
@@ -131,17 +131,17 @@ void RootPage::NavigationViewItemMenuFlyout_Opening(IInspectable const&, IInspec
 	_curMenuFlyoutTargetProfileIdx = std::numeric_limits<uint32_t>::max();
 }
 
-void RootPage::LaunchMenuFlyoutItem_Click(IInspectable const&, RoutedEventArgs const&) {
+void RootPage::LaunchMenuFlyoutItem_Click(const IInspectable&, const RoutedEventArgs&) {
 	assert(_curMenuFlyoutTargetProfileIdx != std::numeric_limits<uint32_t>::max());
 	ProfileService::Get().GetProfile(_curMenuFlyoutTargetProfileIdx).Launch();
 }
 
-void RootPage::OpenProgramLocationFlyoutItem_Click(IInspectable const&, RoutedEventArgs const&) {
+void RootPage::OpenProgramLocationFlyoutItem_Click(const IInspectable&, const RoutedEventArgs&) {
 	assert(_curMenuFlyoutTargetProfileIdx != std::numeric_limits<uint32_t>::max());
 	ProfileService::Get().GetProfile(_curMenuFlyoutTargetProfileIdx).OpenProgramLocation();
 }
 
-void RootPage::DeleteProfileFlyoutItem_Click(IInspectable const&, RoutedEventArgs const&) {
+void RootPage::DeleteProfileFlyoutItem_Click(const IInspectable&, const RoutedEventArgs&) {
 	const Flyout& deleteFlyout = DeleteFlyout();
 
 	if (!_deleteConfirmationFlyoutContent) {
@@ -153,7 +153,7 @@ void RootPage::DeleteProfileFlyoutItem_Click(IInspectable const&, RoutedEventArg
 	deleteFlyout.ShowAt(NavigationViewItemMenuFlyout().Target());
 }
 
-void RootPage::DeleteFlyout_Opening(IInspectable const&, IInspectable const&) {
+void RootPage::DeleteFlyout_Opening(const IInspectable&, const IInspectable&) {
 	assert(_curMenuFlyoutTargetProfileIdx != std::numeric_limits<uint32_t>::max());
 	const Profile& profile = ProfileService::Get().GetProfile(_curMenuFlyoutTargetProfileIdx);
 
@@ -163,7 +163,7 @@ void RootPage::DeleteFlyout_Opening(IInspectable const&, IInspectable const&) {
 	_deleteConfirmationFlyoutContent->Text(hstring(text));
 }
 
-void RootPage::DeleteConfirmationButton_Click(IInspectable const&, RoutedEventArgs const&) {
+void RootPage::DeleteConfirmationButton_Click(const IInspectable&, const RoutedEventArgs&) {
 	assert(_curMenuFlyoutTargetProfileIdx != std::numeric_limits<uint32_t>::max());
 	ProfileService::Get().RemoveProfile(_curMenuFlyoutTargetProfileIdx);
 }
@@ -210,7 +210,7 @@ void RootPage::NavigationView_SelectionChanged(
 	}
 }
 
-void RootPage::NavigationView_PaneOpening(MUXC::NavigationView const&, IInspectable const&) {
+void RootPage::NavigationView_PaneOpening(MUXC::NavigationView const&, const IInspectable&) {
 	if (Win32Helper::GetOSVersion().IsWin11()) {
 		// Win11 中 Tooltip 自动适应主题
 		return;
@@ -269,20 +269,20 @@ void RootPage::NavigationView_ItemInvoked(MUXC::NavigationView const&, MUXC::Nav
 	}
 }
 
-void RootPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
+void RootPage::ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
 }
 
-void RootPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+void RootPage::ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 
-void RootPage::NewProfileConfirmButton_Click(IInspectable const&, RoutedEventArgs const&) {
+void RootPage::NewProfileConfirmButton_Click(const IInspectable&, const RoutedEventArgs&) {
 	_newProfileViewModel->Confirm();
 	NewProfileFlyout().Hide();
 }
 
-void RootPage::NewProfileNameContextFlyout_Opening(IInspectable const&, IInspectable const&) {
+void RootPage::NewProfileNameContextFlyout_Opening(const IInspectable&, const IInspectable&) {
 	auto menuItems = NewProfileNameContextFlyout().Items();
 	
 	int idx = _newProfileViewModel->CandidateWindowIndex();
@@ -339,7 +339,7 @@ void RootPage::NewProfileNameContextFlyout_Opening(IInspectable const&, IInspect
 	icon1.Glyph(L"\xE9F5");
 	item1.Text(ls.GetLocalizedString(L"Root_NewProfileFlyout_NameContextFlyout_ProcessName"));
 	item1.Icon(icon1);
-	RoutedEventHandler clickHandler([this](IInspectable const&, IInspectable const&) {
+	RoutedEventHandler clickHandler([this](const IInspectable&, const IInspectable&) {
 		_UpdateNewProfileNameTextBox(false);
 	});
 	item1.Click(clickHandler);
@@ -368,14 +368,14 @@ void RootPage::NewProfileNameContextFlyout_Opening(IInspectable const&, IInspect
 	icon3.Glyph(L"\xE737");
 	item3.Icon(icon3);
 	item3.Text(ls.GetLocalizedString(L"Root_NewProfileFlyout_NameContextFlyout_WindowTitle"));
-	item3.Click([this](IInspectable const&, IInspectable const&) {
+	item3.Click([this](const IInspectable&, const IInspectable&) {
 		_UpdateNewProfileNameTextBox(true);
 	});
 	item3.Tag(box_value(3));
 	menuItems.Append(item3);
 }
 
-void RootPage::NewProfileNameTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args) {
+void RootPage::NewProfileNameTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args) {
 	if (args.Key() == VirtualKey::Enter && _newProfileViewModel->IsConfirmButtonEnabled()) {
 		NewProfileConfirmButton_Click(nullptr, nullptr);
 	}

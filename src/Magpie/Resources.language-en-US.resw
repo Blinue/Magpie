@@ -1204,4 +1204,10 @@
   <data name="Profile_Toolbar_ScreenshotImageFormat.Header" xml:space="preserve">
     <value>Screenshot image format</value>
   </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Header" xml:space="preserve">
+    <value>Export WCG and HDR images</value>
+  </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Description" xml:space="preserve">
+    <value>Accurately preserves color reproduction and brightness levels, but is not yet widely supported</value>
+  </data>
 </root>

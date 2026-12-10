@@ -24,9 +24,9 @@ struct PageFrame : PageFrameT<PageFrame>,
 
 	void OnContentChanged(const IInspectable& oldContent, const IInspectable& newContent);
 
-	void ContentScrollViewer_PointerPressed(IInspectable const&, Input::PointerRoutedEventArgs const&);
-	void ContentScrollViewer_ViewChanging(IInspectable const&, ScrollViewerViewChangingEventArgs const&);
-	void ContentScrollViewer_KeyDown(IInspectable const& sender, Input::KeyRoutedEventArgs const& args);
+	void ContentScrollViewer_PointerPressed(const IInspectable&, Input::PointerRoutedEventArgs const&);
+	void ContentScrollViewer_ViewChanging(const IInspectable&, ScrollViewerViewChangingEventArgs const&);
+	void ContentScrollViewer_KeyDown(const IInspectable& sender, const Input::KeyRoutedEventArgs& args);
 
 private:
 	void _OnIconChanged();

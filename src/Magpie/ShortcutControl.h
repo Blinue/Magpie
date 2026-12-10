@@ -10,7 +10,7 @@ struct ShortcutControl : ShortcutControlT<ShortcutControl>,
 						 wil::notify_property_changed_base<ShortcutControl> {
 	void OnApplyTemplate();
 
-	fire_and_forget EditButton_Click(IInspectable const&, RoutedEventArgs const&);
+	fire_and_forget EditButton_Click(const IInspectable&, const RoutedEventArgs&);
 
 	ShortcutAction Action() const { return _action; }
 	void Action(ShortcutAction value);
@@ -19,7 +19,7 @@ struct ShortcutControl : ShortcutControlT<ShortcutControl>,
 	void Title(hstring value);
 
 private:
-	void _IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&);
+	void _IsEnabledChanged(const IInspectable&, DependencyPropertyChangedEventArgs const&);
 
 	void _SetEnabledState();
 

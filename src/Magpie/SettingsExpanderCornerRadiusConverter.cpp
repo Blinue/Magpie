@@ -1,4 +1,4 @@
-﻿#include "pch.h"
+#include "pch.h"
 #include "SettingsExpanderCornerRadiusConverter.h"
 #if __has_include("SettingsExpanderCornerRadiusConverter.g.cpp")
 #include "SettingsExpanderCornerRadiusConverter.g.cpp"
@@ -9,7 +9,7 @@ using namespace Windows::UI::Xaml::Interop;
 
 namespace winrt::Magpie::implementation {
 
-IInspectable SettingsExpanderCornerRadiusConverter::Convert(IInspectable const& value, TypeName const&, IInspectable const&, hstring const&) {
+IInspectable SettingsExpanderCornerRadiusConverter::Convert(const IInspectable& value, TypeName const&, const IInspectable&, hstring const&) {
 	auto cornerRadius = value.try_as<CornerRadius>();
 	if (!cornerRadius) {
 		return value;
@@ -20,7 +20,7 @@ IInspectable SettingsExpanderCornerRadiusConverter::Convert(IInspectable const& 
 	return box_value(*cornerRadius);
 }
 
-IInspectable SettingsExpanderCornerRadiusConverter::ConvertBack(IInspectable const& value, TypeName const&, IInspectable const&, hstring const&) {
+IInspectable SettingsExpanderCornerRadiusConverter::ConvertBack(const IInspectable& value, TypeName const&, const IInspectable&, hstring const&) {
 	return value;
 }
 

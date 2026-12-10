@@ -129,7 +129,7 @@ void ScalingService::_ShortcutService_ShortcutPressed(ShortcutAction action) {
 	}
 }
 
-void ScalingService::_CountDownTimer_Tick(winrt::DispatcherQueueTimer const&, winrt::IInspectable const&) {
+void ScalingService::_CountDownTimer_Tick(const winrt::DispatcherQueueTimer&, const winrt::IInspectable&) {
 	const double timeLeft = SecondsLeft();
 
 	// 剩余时间在 10 ms 以内计时结束
@@ -245,7 +245,7 @@ static bool IsReadyForScaling(HWND hwndFore) noexcept {
 	return !Win32Helper::IsWindowHung(hwndFore);
 }
 
-void ScalingService::_CheckForegroundTimer_Tick(winrt::DispatcherQueueTimer const&, winrt::IInspectable const&) {
+void ScalingService::_CheckForegroundTimer_Tick(const winrt::DispatcherQueueTimer&, const winrt::IInspectable&) {
 	const HWND hwndFore = GetForegroundWindow();
 	if (!hwndFore || hwndFore == _hwndChecked) {
 		return;

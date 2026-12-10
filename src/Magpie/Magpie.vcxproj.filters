@@ -285,6 +285,9 @@
     <None Include="SettingsCardPanel.idl">
       <Filter>Controls</Filter>
     </None>
+    <None Include="ImageEncoderOptionItem.idl">
+      <Filter>ViewModels</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Page Include="HomePage.xaml">

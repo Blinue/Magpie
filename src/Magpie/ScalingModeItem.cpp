@@ -271,7 +271,7 @@ void ScalingModeItem::RenameFlyout_Opening() {
 	RaisePropertyChanged(L"RenameTextBoxSelectionStart");
 }
 
-void ScalingModeItem::RenameTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args) {
+void ScalingModeItem::RenameTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args) {
 	if (args.Key() == VirtualKey::Enter) {
 		RenameButton_Click();
 	}

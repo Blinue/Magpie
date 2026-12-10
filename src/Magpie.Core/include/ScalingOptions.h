@@ -224,7 +224,7 @@ struct ScalingOptions {
 	DEFINE_FLAG_ACCESSOR(IsAdvancedColorScreenshot, ScalingFlags::AdvancedColorScreenshot, flags)
 	
 	SmallVector<EffectOption, 0> effects;
-	ScalingFlags flags = ScalingFlags::AdjustCursorSpeed;
+	ScalingFlags flags = ScalingFlags::None;
 	Cropping cropping{};
 	GraphicsCardId graphicsCardId;
 	float minFrameRate = 0.0f;

@@ -17,23 +17,23 @@ struct RootPage : RootPageT<RootPage> {
 
 	void InitializeComponent();
 
-	void RootPage_Loaded(IInspectable const&, RoutedEventArgs const&);
+	void RootPage_Loaded(const IInspectable&, const RoutedEventArgs&);
 
-	void NavigationViewItemMenuFlyout_Opening(IInspectable const&, IInspectable const&);
+	void NavigationViewItemMenuFlyout_Opening(const IInspectable&, const IInspectable&);
 
-	void LaunchMenuFlyoutItem_Click(IInspectable const& sender, RoutedEventArgs const& e);
+	void LaunchMenuFlyoutItem_Click(const IInspectable& sender, const RoutedEventArgs& e);
 
-	void OpenProgramLocationFlyoutItem_Click(IInspectable const& sender, RoutedEventArgs const& e);
+	void OpenProgramLocationFlyoutItem_Click(const IInspectable& sender, const RoutedEventArgs& e);
 
-	void DeleteProfileFlyoutItem_Click(IInspectable const& sender, RoutedEventArgs const& e);
+	void DeleteProfileFlyoutItem_Click(const IInspectable& sender, const RoutedEventArgs& e);
 
-	void DeleteFlyout_Opening(IInspectable const& sender, IInspectable const& e);
+	void DeleteFlyout_Opening(const IInspectable& sender, const IInspectable& e);
 
-	void DeleteConfirmationButton_Click(IInspectable const&, RoutedEventArgs const&);
+	void DeleteConfirmationButton_Click(const IInspectable&, const RoutedEventArgs&);
 
 	void NavigationView_SelectionChanged(MUXC::NavigationView const&, MUXC::NavigationViewSelectionChangedEventArgs const& args);
 
-	void NavigationView_PaneOpening(MUXC::NavigationView const&, IInspectable const&);
+	void NavigationView_PaneOpening(MUXC::NavigationView const&, const IInspectable&);
 
 	void NavigationView_PaneClosing(MUXC::NavigationView const&, MUXC::NavigationViewPaneClosingEventArgs const&);
 
@@ -45,15 +45,15 @@ struct RootPage : RootPageT<RootPage> {
 		return *_newProfileViewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const;
 
-	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const;
 
-	void NewProfileConfirmButton_Click(IInspectable const&, RoutedEventArgs const&);
+	void NewProfileConfirmButton_Click(const IInspectable&, const RoutedEventArgs&);
 
-	void NewProfileNameContextFlyout_Opening(IInspectable const&, IInspectable const&);
+	void NewProfileNameContextFlyout_Opening(const IInspectable&, const IInspectable&);
 
-	void NewProfileNameTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args);
+	void NewProfileNameTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args);
 
 	void NavigateToAboutPage();
 

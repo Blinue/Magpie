@@ -11,9 +11,9 @@ struct SettingsPage : SettingsPageT<SettingsPage> {
 		return *_viewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const;
 
-	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const;
 
 private:
 	com_ptr<SettingsViewModel> _viewModel = make_self<SettingsViewModel>();

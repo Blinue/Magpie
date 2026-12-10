@@ -62,6 +62,7 @@ struct Profile {
 	}
 
 	DEFINE_FLAG_ACCESSOR(Is3DGameMode, ScalingFlags::Is3DGameMode, scalingFlags)
+	DEFINE_FLAG_ACCESSOR(IsAdvancedColorScreenshot, ScalingFlags::AdvancedColorScreenshot, scalingFlags)
 	DEFINE_FLAG_ACCESSOR(IsCaptureTitleBar, ScalingFlags::CaptureTitleBar, scalingFlags)
 	DEFINE_FLAG_ACCESSOR(IsAdjustCursorSpeed, ScalingFlags::AdjustCursorSpeed, scalingFlags)
 	DEFINE_FLAG_ACCESSOR(IsDirectFlipDisabled, ScalingFlags::DisableDirectFlip, scalingFlags)
@@ -98,6 +99,8 @@ struct Profile {
 	std::filesystem::path screenshotsDir;
 	std::string screenshotFilenameTemplate;
 	std::string screenshotEncoderId = "*/png";
+	// imageEncoderFullId -> (optionId -> value)
+	phmap::flat_hash_map<std::string, phmap::flat_hash_map<std::string, OptionValue>> imageEncoderParams;
 
 	CursorScaling cursorScaling = CursorScaling::NoScaling;
 	float customCursorScaleFactor = 1.0;
