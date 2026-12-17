@@ -82,6 +82,9 @@
     <ClCompile Include="Profile.cpp">
       <Filter>Models</Filter>
     </ClCompile>
+    <ClCompile Include="ZipHelper.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -163,6 +166,9 @@
       <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="BorderlessWindow.h" />
+    <ClInclude Include="ZipHelper.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Pages">

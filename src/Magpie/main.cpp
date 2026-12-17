@@ -20,6 +20,7 @@
 #include "TouchHelper.h"
 #include "CommonSharedConstants.h"
 #include "Logger.h"
+#include "ZipHelper.h"
 
 using namespace Magpie;
 using namespace winrt::Magpie::implementation;
