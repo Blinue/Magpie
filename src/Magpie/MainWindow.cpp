@@ -123,7 +123,7 @@ bool MainWindow::Create() noexcept {
 		POINT workspacePos = { windowPos.x + monitorInfo.rcWork.left , windowPos.y + monitorInfo.rcWork.top };
 
 		// RootPage 加载完成后显示主窗口
-		_rootPage->Loaded([this, workspacePos, windowSize](winrt::IInspectable const&, winrt::RoutedEventArgs const&) {
+		_rootPage->Loaded([this, workspacePos, windowSize](const winrt::IInspectable&, const winrt::RoutedEventArgs&) {
 			// 显示窗口弹出动画
 			ShowWindow(Handle(), SW_SHOWNORMAL);
 
@@ -144,7 +144,7 @@ bool MainWindow::Create() noexcept {
 		SetWindowPos(Handle(), NULL, windowPos.x, windowPos.y, windowSize.cx, windowSize.cy,
 			SWP_FRAMECHANGED | SWP_NOACTIVATE | SWP_NOCOPYBITS);
 
-		_rootPage->Loaded([this](winrt::IInspectable const&, winrt::RoutedEventArgs const&) {
+		_rootPage->Loaded([this](const winrt::IInspectable&, const winrt::RoutedEventArgs&) {
 			ShowWindow(Handle(), SW_SHOWNORMAL);
 		});
 	}

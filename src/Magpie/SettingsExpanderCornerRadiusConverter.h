@@ -4,8 +4,8 @@
 namespace winrt::Magpie::implementation {
 
 struct SettingsExpanderCornerRadiusConverter : SettingsExpanderCornerRadiusConverterT<SettingsExpanderCornerRadiusConverter> {
-    IInspectable Convert(IInspectable const& value, Interop::TypeName const&, IInspectable const&, hstring const&);
-    IInspectable ConvertBack(IInspectable const& value, Interop::TypeName const&, IInspectable const&, hstring const&);
+    IInspectable Convert(const IInspectable& value, Interop::TypeName const&, const IInspectable&, hstring const&);
+    IInspectable ConvertBack(const IInspectable& value, Interop::TypeName const&, const IInspectable&, hstring const&);
 };
 
 }

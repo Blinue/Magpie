@@ -161,7 +161,7 @@ bool EffectParametersViewModel::_IsRemoved() const noexcept {
 }
 
 void EffectParametersViewModel::_ScalingModeBoolParameter_PropertyChanged(
-	IInspectable const& sender,
+	const IInspectable& sender,
 	PropertyChangedEventArgs const& args
 ) {
 	if (_IsRemoved() || args.PropertyName() != L"Value") {
@@ -177,7 +177,7 @@ void EffectParametersViewModel::_ScalingModeBoolParameter_PropertyChanged(
 }
 
 void EffectParametersViewModel::_ScalingModeFloatParameter_PropertyChanged(
-	IInspectable const& sender,
+	const IInspectable& sender,
 	PropertyChangedEventArgs const& args
 ) {
 	if (_IsRemoved() || args.PropertyName() != L"Value") {

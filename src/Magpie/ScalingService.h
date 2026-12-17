@@ -51,9 +51,9 @@ private:
 
 	void _ShortcutService_ShortcutPressed(winrt::Magpie::ShortcutAction action);
 
-	void _CountDownTimer_Tick(winrt::DispatcherQueueTimer const&, winrt::IInspectable const&);
+	void _CountDownTimer_Tick(const winrt::DispatcherQueueTimer&, const winrt::IInspectable&);
 
-	void _CheckForegroundTimer_Tick(winrt::DispatcherQueueTimer const&, winrt::IInspectable const&);
+	void _CheckForegroundTimer_Tick(const winrt::DispatcherQueueTimer&, const winrt::IInspectable&);
 
 	void _ScalingRuntime_StateChanged(ScalingState value);
 

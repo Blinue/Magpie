@@ -161,7 +161,7 @@ fire_and_forget ToastPage::ShowMessageOnWindow(std::wstring title, std::wstring 
 	// !!! HACK !!!
 	// 移除关闭按钮和修复弹出动画。必须在模板加载完成后做，TeachingTip 没有 Opening 事件，但可以监听 
 	// MessageTextBlock 的 LayoutUpdated 事件，它在 TeachingTip 显示前必然会被引发。
-	MessageTextBlock().LayoutUpdated([this, weak(weak_ref(curTeachingTip)), dispatcher](IInspectable const&, IInspectable const&) {
+	MessageTextBlock().LayoutUpdated([this, weak(weak_ref(curTeachingTip)), dispatcher](const IInspectable&, const IInspectable&) {
 		auto teachingTip = weak.get();
 		if (!teachingTip) {
 			return;

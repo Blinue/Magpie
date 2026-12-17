@@ -9,13 +9,13 @@ struct AboutPage : AboutPageT<AboutPage> {
 		return *_viewModel;
 	}
 
-	void VersionTextBlock_DoubleTapped(IInspectable const&, Input::DoubleTappedRoutedEventArgs const&);
+	void VersionTextBlock_DoubleTapped(const IInspectable&, Input::DoubleTappedRoutedEventArgs const&);
 
-	void BugReport_Click(IInspectable const&, RoutedEventArgs const&);
-	void FeatureRequest_Click(IInspectable const&, RoutedEventArgs const&);
-	void Discussions_Click(IInspectable const&, RoutedEventArgs const&);
+	void BugReport_Click(const IInspectable&, const RoutedEventArgs&);
+	void FeatureRequest_Click(const IInspectable&, const RoutedEventArgs&);
+	void Discussions_Click(const IInspectable&, const RoutedEventArgs&);
 
-	void InfoBar_SizeChanged(IInspectable const& sender, SizeChangedEventArgs const&) const;
+	void InfoBar_SizeChanged(const IInspectable& sender, SizeChangedEventArgs const&) const;
 
 private:
 	winrt::com_ptr<AboutViewModel> _viewModel = make_self<AboutViewModel>();

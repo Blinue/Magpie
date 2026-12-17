@@ -19,15 +19,15 @@ void ProfilePage::OnNavigatedTo(Navigation::NavigationEventArgs const& args) {
 	_viewModel = make_self<ProfileViewModel>(profileIdx);
 }
 
-void ProfilePage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
+void ProfilePage::ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
 }
 
-void ProfilePage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+void ProfilePage::ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const {
 	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 
-void ProfilePage::NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&) {
+void ProfilePage::NumberBox_Loaded(const IInspectable& sender, const RoutedEventArgs&) const {
 	ControlHelper::NumberBox_Loaded(sender);
 }
 
@@ -46,7 +46,7 @@ void ProfilePage::InitialWindowedScaleFactorComboBox_SelectionChanged(IInspectab
 	}
 }
 
-void ProfilePage::CursorScalingComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&) {
+void ProfilePage::CursorScalingComboBox_SelectionChanged(const IInspectable&, SelectionChangedEventArgs const&) {
 	if ((CursorScaling)_viewModel->CursorScaling() == CursorScaling::Custom) {
 		CursorScalingComboBox().MinWidth(0);
 		CustomCursorScaleFactorNumberBox().Visibility(Visibility::Visible);
@@ -61,42 +61,42 @@ void ProfilePage::CursorScalingComboBox_SelectionChanged(IInspectable const&, Se
 	}
 }
 
-void ProfilePage::RenameMenuItem_Click(IInspectable const&, RoutedEventArgs const&) {
+void ProfilePage::RenameMenuItem_Click(const IInspectable&, const RoutedEventArgs&) {
 	RenameFlyout().ShowAt(MoreOptionsButton());
 }
 
-void ProfilePage::RenameFlyout_Opening(IInspectable const&, IInspectable const&) {
+void ProfilePage::RenameFlyout_Opening(const IInspectable&, const IInspectable&) {
 	TextBox tb = RenameTextBox();
 	hstring name = _viewModel->Name();
 	tb.Text(name);
 	tb.SelectionStart(name.size());
 }
 
-void ProfilePage::RenameConfirmButton_Click(IInspectable const&, RoutedEventArgs const&) {
+void ProfilePage::RenameConfirmButton_Click(const IInspectable&, const RoutedEventArgs&) {
 	RenameFlyout().Hide();
 	_viewModel->Rename();
 }
 
-void ProfilePage::RenameTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args) {
+void ProfilePage::RenameTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args) {
 	if (args.Key() == VirtualKey::Enter && _viewModel->IsRenameConfirmButtonEnabled()) {
 		RenameConfirmButton_Click(nullptr, nullptr);
 	}
 }
 
-void ProfilePage::ReorderMenuItem_Click(IInspectable const&, RoutedEventArgs const&) {
+void ProfilePage::ReorderMenuItem_Click(const IInspectable&, const RoutedEventArgs&) {
 	ReorderFlyout().ShowAt(MoreOptionsButton());
 }
 
-void ProfilePage::DeleteMenuItem_Click(IInspectable const&, RoutedEventArgs const&) {
+void ProfilePage::DeleteMenuItem_Click(const IInspectable&, const RoutedEventArgs&) {
 	DeleteFlyout().ShowAt(MoreOptionsButton());
 }
 
-void ProfilePage::DeleteButton_Click(IInspectable const&, RoutedEventArgs const&) {
+void ProfilePage::DeleteButton_Click(const IInspectable&, const RoutedEventArgs&) {
 	DeleteFlyout().Hide();
 	_viewModel->Delete();
 }
 
-void ProfilePage::LaunchParametersTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args) {
+void ProfilePage::LaunchParametersTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args) {
 	if (args.Key() == VirtualKey::Enter) {
 		Focus(FocusState::Pointer);
 	}

@@ -12,7 +12,7 @@ using namespace Magpie;
 
 namespace winrt::Magpie::implementation {
 
-void AboutPage::VersionTextBlock_DoubleTapped(IInspectable const&, Input::DoubleTappedRoutedEventArgs const&) {
+void AboutPage::VersionTextBlock_DoubleTapped(const IInspectable&, Input::DoubleTappedRoutedEventArgs const&) {
 	// 按住 Alt 键双击版本号即可启用开发者模式
 	if (!_viewModel->IsDeveloperMode() && (GetAsyncKeyState(VK_MENU) & 0x8000)) {
 		_viewModel->IsDeveloperMode(true);
@@ -23,19 +23,19 @@ void AboutPage::VersionTextBlock_DoubleTapped(IInspectable const&, Input::Double
 	}
 }
 
-void AboutPage::BugReport_Click(IInspectable const&, RoutedEventArgs const&) {
+void AboutPage::BugReport_Click(const IInspectable&, const RoutedEventArgs&) {
 	Win32Helper::OpenUrl(L"https://github.com/Blinue/Magpie/issues/new?assignees=&labels=bug&template=01_bug.yaml");
 }
 
-void AboutPage::FeatureRequest_Click(IInspectable const&, RoutedEventArgs const&) {
+void AboutPage::FeatureRequest_Click(const IInspectable&, const RoutedEventArgs&) {
 	Win32Helper::OpenUrl(L"https://github.com/Blinue/Magpie/issues/new?assignees=&labels=enhancement&template=03_request.yaml");
 }
 
-void AboutPage::Discussions_Click(IInspectable const&, RoutedEventArgs const&) {
+void AboutPage::Discussions_Click(const IInspectable&, const RoutedEventArgs&) {
 	Win32Helper::OpenUrl(L"https://github.com/Blinue/Magpie/discussions");
 }
 
-void AboutPage::InfoBar_SizeChanged(IInspectable const& sender, SizeChangedEventArgs const&) const {
+void AboutPage::InfoBar_SizeChanged(const IInspectable& sender, SizeChangedEventArgs const&) const {
 	// 修复 InfoBar 中 Tooltip 的主题
 	XamlHelper::UpdateThemeOfTooltips(sender.try_as<DependencyObject>(), ActualTheme());
 }

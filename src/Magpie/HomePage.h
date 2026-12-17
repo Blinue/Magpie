@@ -5,17 +5,17 @@
 namespace winrt::Magpie::implementation {
 
 struct HomePage : HomePageT<HomePage> {
-	void TimerSlider_Loaded(IInspectable const& sender, RoutedEventArgs const&) const;
+	void Slider_Loaded(const IInspectable& sender, const RoutedEventArgs&) const;
 
 	winrt::Magpie::HomeViewModel ViewModel() const noexcept {
 		return *_viewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const;
 
-	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const;
 
-	void InfoBar_SizeChanged(IInspectable const& sender, SizeChangedEventArgs const&) const;
+	void InfoBar_SizeChanged(const IInspectable& sender, SizeChangedEventArgs const&) const;
 
 private:
 	com_ptr<HomeViewModel> _viewModel = make_self<HomeViewModel>();

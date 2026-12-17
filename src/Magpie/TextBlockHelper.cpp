@@ -34,7 +34,7 @@ void TextBlockHelper::_OnIsAutoTooltipEnabledChanged(DependencyObject const& sen
     _SetTooltipBasedOnTrimmingState(tb, newValue);
 
     if (newValue) {
-        tb.SizeChanged([](IInspectable const& sender, SizeChangedEventArgs const&) {
+        tb.SizeChanged([](const IInspectable& sender, SizeChangedEventArgs const&) {
             _SetTooltipBasedOnTrimmingState(sender.try_as<TextBlock>(), true);
         });
         tb.RegisterPropertyChangedCallback(

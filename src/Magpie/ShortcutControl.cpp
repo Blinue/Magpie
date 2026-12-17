@@ -59,7 +59,7 @@ void ShortcutControl::OnApplyTemplate() {
 		auto_revoke, std::bind_front(&ShortcutControl::_AppSettings_OnShortcutChanged, this));
 }
 
-fire_and_forget ShortcutControl::EditButton_Click(IInspectable const&, RoutedEventArgs const&) {
+fire_and_forget ShortcutControl::EditButton_Click(const IInspectable&, const RoutedEventArgs&) {
 	if (ContentDialogHelper::IsAnyDialogOpen()) {
 		co_return;
 	}
@@ -130,7 +130,7 @@ void ShortcutControl::Title(hstring value) {
 	}
 }
 
-void ShortcutControl::_IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&) {
+void ShortcutControl::_IsEnabledChanged(const IInspectable&, DependencyPropertyChangedEventArgs const&) {
 	_SetEnabledState();
 }
 
