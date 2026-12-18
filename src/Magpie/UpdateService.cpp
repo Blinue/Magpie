@@ -354,7 +354,6 @@ fire_and_forget UpdateService::DownloadAndInstall() {
 	// 后台解压 zip
 	co_await resume_background();
 
-	// kuba-zip 内部使用 UTF-8 编码
 	if (!ZipHelper::Extract(updatePkgPath, CommonSharedConstants::UPDATE_DIR)) {
 		Logger::Get().Error("ZipHelper::Extract 失败");
 		co_await App::Get().Dispatcher();

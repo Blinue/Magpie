@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "ZipHelper.h"
+#include "ByteBuffer.h"
 #include "Win32Helper.h"
 #include "Logger.h"
 #include <miniz.h>
@@ -63,10 +64,10 @@ bool ZipHelper::Extract(wil::zwstring_view zipPath, std::wstring_view targetDir)
 			Logger::Get().Error("获取文件名失败");
 			return false;
 		}
-		std::unique_ptr<char[]> filenameBuffer = std::make_unique_for_overwrite<char[]>(bufferSize);
-		mz_zip_reader_get_filename(&archive, i, filenameBuffer.get(), bufferSize);
+		ByteBuffer<char> filenameBuffer(bufferSize, for_overwrite);
+		mz_zip_reader_get_filename(&archive, i, filenameBuffer.Data(), bufferSize);
 
-		std::filesystem::path filename(StrHelper::UTF8ToUTF16(filenameBuffer.get()));
+		std::filesystem::path filename(StrHelper::UTF8ToUTF16(filenameBuffer.Data()));
 		filename = filename.lexically_normal();
 
 		// 防止路径穿越
