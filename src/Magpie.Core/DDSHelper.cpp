@@ -15,7 +15,7 @@ namespace Magpie {
 
 static HRESULT LoadTextureDataFromFile(
 	_In_z_ const wchar_t* fileName,
-	ByteBuffer& ddsData,
+	ByteBuffer<>& ddsData,
 	const DDS_HEADER** header,
 	const uint8_t** bitData,
 	size_t* bitSize
