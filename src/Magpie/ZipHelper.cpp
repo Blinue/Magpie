@@ -42,6 +42,7 @@ bool ZipHelper::Extract(wil::zwstring_view zipPath, std::wstring_view targetDir)
 
 	// 快速检查文件夹是否存在
 	phmap::flat_hash_set<std::filesystem::path> existingDirs;
+	existingDirs.insert(basePath);
 
 	const auto ensureDir = [&](std::filesystem::path&& path) {
 		if (existingDirs.contains(path)) {
