@@ -507,7 +507,7 @@ LRESULT ScalingWindow::_MessageHandler(UINT msg, WPARAM wParam, LPARAM lParam) n
 
 		// 设置窗口不透明度
 #ifdef MP_DEBUG_INFO
-		const BYTE alpha = DEBUG_INFO.scalingWindowOpacity;
+		const BYTE alpha = DebugInfo::Get().scalingWindowOpacity;
 #else
 		constexpr BYTE alpha = 255;
 #endif
@@ -995,19 +995,20 @@ LRESULT ScalingWindow::_MessageHandler(UINT msg, WPARAM wParam, LPARAM lParam) n
 
 #ifdef MP_DEBUG_INFO
 		{
-			auto lk = DEBUG_INFO.lock.lock_exclusive();
+			DebugInfo& debugInfo = DebugInfo::Get();
+			auto lk = debugInfo.lock.lock_exclusive();
 
-			DEBUG_INFO.producerFrameNumber = 1;
-			DEBUG_INFO.consumerFrameNumber = 0;
-			DEBUG_INFO.consumerLatency = DEBUG_INFO.producerFrameNumber - DEBUG_INFO.consumerFrameNumber;
-			DEBUG_INFO.dtmDwmQPC = 0;
-			DEBUG_INFO.dtmFrameNumer = 0;
-			DEBUG_INFO.dtmSwapChainRefreshCount = 0;
-			DEBUG_INFO.dwmToMagpieLatency = 0;
-			DEBUG_INFO.ctpCaptureQPC = 0;
-			DEBUG_INFO.ctpCapturedFrame = nullptr;
-			DEBUG_INFO.ctpFrameNumer = 0;
-			DEBUG_INFO.captureToPresentLatency = 0;
+			debugInfo.producerFrameNumber = 1;
+			debugInfo.consumerFrameNumber = 0;
+			debugInfo.consumerLatency = debugInfo.producerFrameNumber - debugInfo.consumerFrameNumber;
+			debugInfo.dtmDwmQPC = 0;
+			debugInfo.dtmFrameNumer = 0;
+			debugInfo.dtmSwapChainRefreshCount = 0;
+			debugInfo.dwmToMagpieLatency = 0;
+			debugInfo.ctpCaptureQPC = 0;
+			debugInfo.ctpCapturedFrame = nullptr;
+			debugInfo.ctpFrameNumer = 0;
+			debugInfo.captureToPresentLatency = 0;
 		}
 #endif
 		break;
@@ -1626,7 +1627,7 @@ LRESULT ScalingWindow::_BorderHelperWndProc(HWND hWnd, UINT msg, WPARAM wParam, 
 #ifdef MP_DEBUG_INFO
 		case WM_ERASEBKGND:
 		{
-			if (DEBUG_INFO.highlightBorder) {
+			if (DebugInfo::Get().highlightBorder) {
 				// 用颜色标示辅助窗口
 				int side = (int)GetWindowLongPtr(hWnd, GWLP_USERDATA);
 				HBRUSH hBrush = CreateSolidBrush(side % 2 == 0 ? RGB(255, 0, 0) : RGB(0, 0, 255));
@@ -1744,7 +1745,7 @@ void ScalingWindow::_CreateBorderHelperWindows() noexcept {
 
 		_hwndResizeHelpers[i].reset(CreateWindowEx(
 #ifdef MP_DEBUG_INFO
-			DEBUG_INFO.highlightBorder ? WS_EX_NOACTIVATE :
+			DebugInfo::Get().highlightBorder ? WS_EX_NOACTIVATE :
 #endif
 			WS_EX_NOACTIVATE | WS_EX_NOREDIRECTIONBITMAP,
 			CommonSharedConstants::SCALING_BORDER_HELPER_WINDOW_CLASS_NAME,
@@ -1786,7 +1787,7 @@ void ScalingWindow::_RepostionBorderHelperWindows() noexcept {
 	}
 
 #ifdef MP_DEBUG_INFO
-	if (DEBUG_INFO.highlightBorder) {
+	if (DebugInfo::Get().highlightBorder) {
 		flags &= ~SWP_NOREDRAW;
 	}
 #endif

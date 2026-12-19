@@ -400,7 +400,15 @@ ScalingError ScalingService::_StartScaleImpl(HWND hWnd, const Profile& profile, 
 	// 将在截图时显示错误消息。
 	options.screenshotsDir = profile.GetScreenshotsDir();
 	options.screenshotFilenameTemplate = profile.screenshotFilenameTemplate;
+	options.screenshotEncoderId = profile.screenshotEncoderId;
 
+	{
+		auto it = profile.screenshotEncoderParams.find(profile.screenshotEncoderId);
+		if (it != profile.screenshotEncoderParams.end()) {
+			options.screenshotEncoderParams = it->second;
+		}
+	}
+	
 	if (profile.isCroppingEnabled) {
 		options.cropping = profile.cropping;
 	}

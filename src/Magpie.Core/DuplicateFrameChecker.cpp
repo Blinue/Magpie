@@ -210,7 +210,8 @@ HRESULT DuplicateFrameChecker::CheckFrame(
 		}
 
 #ifdef MP_DEBUG_INFO
-		if (DEBUG_INFO.enableStatisticsForDynamicDuplicateFrameDetection) {
+		DebugInfo& debugInfo = DebugInfo::Get();
+		if (debugInfo.enableStatisticsForDynamicDuplicateFrameDetection) {
 			// 预测此帧不会重复，验证是否正确
 			SmallVector<RectU> tempRects(dirtyRects.begin(), dirtyRects.end());
 			HRESULT hr = _CheckDirtyRects(frameIdx, tempRects);
@@ -219,10 +220,10 @@ HRESULT DuplicateFrameChecker::CheckFrame(
 				return hr;
 			}
 
-			auto lk = DEBUG_INFO.lock.lock_exclusive();
-			++DEBUG_INFO.ddfdSkippedFrameCount;
+			auto lk = debugInfo.lock.lock_exclusive();
+			++debugInfo.ddfdSkippedFrameCount;
 			if (tempRects.empty()) {
-				++DEBUG_INFO.ddfdWrongPredictionCount;
+				++debugInfo.ddfdWrongPredictionCount;
 			}
 		}
 #endif

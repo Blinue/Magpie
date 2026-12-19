@@ -4,7 +4,8 @@
 #include "Shortcut.h"
 #include "ScalingMode.h"
 #include "Singleton.h"
-#include "SmallVector.h"
+#include "OptionDesc.h"
+#include "ScalingMode.h"
 #include <rapidjson/document.h>
 #include <rapidjson/stringbuffer.h>
 #include <winrt/Magpie.h>
@@ -15,6 +16,11 @@ enum class AppTheme {
 	Light,
 	Dark,
 	System
+};
+
+struct ExtensionSetting {
+	std::string extId;
+	bool isEnabled = false;
 };
 
 class AppSettings : public Singleton<AppSettings> {
@@ -277,6 +283,10 @@ public:
 		return _overlayWindowOptions;
 	}
 
+	SmallVectorImpl<ExtensionSetting>& ExtensionSettings() noexcept {
+		return _extensionSettings;
+	}
+
 	Event<AppTheme> ThemeChanged;
 	Event<winrt::Magpie::ShortcutAction> ShortcutChanged;
 	Event<uint32_t> CountdownSecondsChanged;
@@ -330,6 +340,8 @@ private:
 	float _minFrameRate = 10.0f;
 
 	phmap::flat_hash_map<std::string, OverlayWindowOption> _overlayWindowOptions;
+	
+	SmallVector<::Magpie::ExtensionSetting, 0> _extensionSettings;
 
 	std::atomic<bool> _isSaving;
 	bool _isAlwaysRunAsAdmin = false;

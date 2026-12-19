@@ -1,4 +1,5 @@
 #pragma once
+#include "ColorInfo.h"
 #include "SmallVector.h"
 
 namespace Magpie {

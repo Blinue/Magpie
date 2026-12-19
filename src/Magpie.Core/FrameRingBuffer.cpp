@@ -115,9 +115,10 @@ HRESULT FrameRingBuffer::ProducerEndFrame(ID3D12CommandQueue* commandQueue) noex
 
 #ifdef MP_DEBUG_INFO
 	{
-		auto debugLock = DEBUG_INFO.lock.lock_exclusive();
+		DebugInfo& debugInfo = DebugInfo::Get();
+		auto debugLock = debugInfo.lock.lock_exclusive();
 		// 在这里计算的 consumerLatency 不准确
-		DEBUG_INFO.producerFrameNumber = (uint32_t)nextFenceValue;
+		debugInfo.producerFrameNumber = (uint32_t)nextFenceValue;
 	}
 #endif
 
@@ -184,9 +185,10 @@ HRESULT FrameRingBuffer::ConsumerEndFrame(
 
 #ifdef MP_DEBUG_INFO
 	{
-		auto debugLock = DEBUG_INFO.lock.lock_exclusive();
-		DEBUG_INFO.consumerFrameNumber = (uint32_t)_slots[_curConsumerIdx].producerFenceValue;
-		DEBUG_INFO.consumerLatency = DEBUG_INFO.producerFrameNumber - DEBUG_INFO.consumerFrameNumber;
+		DebugInfo& debugInfo = DebugInfo::Get();
+		auto debugLock = debugInfo.lock.lock_exclusive();
+		debugInfo.consumerFrameNumber = (uint32_t)_slots[_curConsumerIdx].producerFenceValue;
+		debugInfo.consumerLatency = debugInfo.producerFrameNumber - debugInfo.consumerFrameNumber;
 	}
 #endif
 

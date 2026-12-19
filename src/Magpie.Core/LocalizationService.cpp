@@ -33,10 +33,10 @@ void LocalizationService::EarlyInitialize() {
 	// 非打包应用默认使用“Windows 显示语言”，这里自行切换至“首选语言”
 
 	// 双空结尾
-	std::wstring userLanguages;
+	std::wstring languageList;
 	for (const winrt::hstring& language : winrt::UserProfile::GlobalizationPreferences::Languages()) {
-		userLanguages += language;
-		userLanguages += L'\0';
+		languageList += language;
+		languageList += L'\0';
 	}
 
 	double bestScore = 0.0;
@@ -44,7 +44,7 @@ void LocalizationService::EarlyInitialize() {
 	const wchar_t* bestLanguage = L"en-us";
 	for (const wchar_t* language : SUPPORTED_LANGUAGES) {
 		double score = 0.0;
-		HRESULT hr = GetDistanceOfClosestLanguageInList(language, userLanguages.data(), 0, &score);
+		HRESULT hr = GetDistanceOfClosestLanguageInList(language, languageList.data(), 0, &score);
 		if (FAILED(hr)) {
 			if (hr != HRESULT_FROM_WIN32(ERROR_NO_MATCH)) {
 				Logger::Get().ComError("GetDistanceOfClosestLanguageInList 失败", hr);

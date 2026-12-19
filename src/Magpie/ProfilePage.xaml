@@ -10,16 +10,54 @@
 		<local:BoolToObjectConverter x:Key="BoolToForegroundConverter"
 		                             FalseObject="{ThemeResource SystemFillColorCriticalBrush}"
 		                             TrueObject="{ThemeResource TextControlForeground}" />
+		<!--  由于 cppwinrt 的 bug，内联就无法编译  -->
+		<DataTemplate x:Name="DetailedComboBoxItemTemplate"
+		              x:DataType="local:DetailedComboBoxItemData">
+			<local:DetailedComboBoxItem MaxWidth="300"
+			                            Data="{x:Bind}" />
+		</DataTemplate>
+		<DataTemplate x:Name="ImageEncoderOptionItemTemplate"
+		              x:DataType="local:ImageEncoderOptionItem">
+			<local:SettingsCard Description="{x:Bind Description}"
+			                    Header="{x:Bind Name}"
+			                    Style="{StaticResource DefaultSettingsExpanderItemStyle}">
+				<local:SimpleStackPanel>
+					<ToggleSwitch x:Name="ImageEncoderOptionItemBoolOption"
+					              x:Load="{x:Bind IsBoolOption}"
+					              IsOn="{x:Bind BoolValue, Mode=TwoWay}" />
+					<Slider x:Name="ImageEncoderOptionItemDecimalOption"
+					        x:Load="{x:Bind IsDecimalOption}"
+					        Loaded="Slider_Loaded"
+					        Maximum="{x:Bind DecimalMax}"
+					        Minimum="{x:Bind DecimalMin}"
+					        StepFrequency="{x:Bind DecimalStep}"
+					        Value="{x:Bind DecimalValue, Mode=TwoWay}">
+						<Slider.ThumbToolTipValueConverter>
+							<local:SliderToolTipValueConverter StepFrequency="{x:Bind DecimalStep}" />
+						</Slider.ThumbToolTipValueConverter>
+					</Slider>
+					<TextBox x:Name="ImageEncoderOptionItemStringOption"
+					         x:Load="{x:Bind IsStringOption}"
+					         Text="{x:Bind StringValue, Mode=TwoWay}" />
+					<ComboBox x:Name="ImageEncoderOptionItemSelectionOption"
+					          x:Load="{x:Bind IsSelectionOption}"
+					          DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
+					          ItemsSource="{x:Bind SelectionItems}"
+					          SelectedIndex="{x:Bind SelectionValue, Mode=TwoWay}" />
+				</local:SimpleStackPanel>
+			</local:SettingsCard>
+		</DataTemplate>
 	</Page.Resources>
 	<local:PageFrame Title="{x:Bind ViewModel.Name, Mode=OneWay}"
 	                 Icon="{x:Bind ViewModel.Icon, Mode=OneWay}">
 		<local:PageFrame.HeaderAction>
 			<local:SimpleStackPanel Orientation="Horizontal"
 			                        Spacing="2"
-			                        Visibility="{x:Bind ViewModel.IsNotDefaultProfile, Mode=OneTime}">
+			                        Visibility="{x:Bind ViewModel.IsNotDefaultProfile}">
 				<Button Height="{StaticResource PageFrameHeaderButtonHeight}"
 				        Click="{x:Bind ViewModel.Launch}"
-				        IsEnabled="{x:Bind ViewModel.IsProgramExist, Mode=OneTime}"
+				        IsEnabled="{x:Bind ViewModel.IsProgramExist}"
 				        Style="{StaticResource SubtleButtonStyle}">
 					<local:SimpleStackPanel Orientation="Horizontal"
 					                        Spacing="8">
@@ -45,15 +83,15 @@
 						            ShouldConstrainToRootBounds="False">
 							<MenuFlyoutItem x:Uid="Profile_MoreOptions_OpenProgramLocation"
 							                Click="{x:Bind ViewModel.OpenProgramLocation}"
-							                IsEnabled="{x:Bind ViewModel.IsProgramExist, Mode=OneTime}">
+							                IsEnabled="{x:Bind ViewModel.IsProgramExist}">
 								<MenuFlyoutItem.Icon>
 									<FontIcon Glyph="&#xE8DA;" />
 								</MenuFlyoutItem.Icon>
 							</MenuFlyoutItem>
 							<MenuFlyoutItem x:Uid="Profile_MoreOptions_ChangeExecutableForLaunching"
 							                Click="{x:Bind ViewModel.ChangeExeForLaunching}"
-							                IsEnabled="{x:Bind ViewModel.IsProgramExist, Mode=OneTime}"
-							                Visibility="{x:Bind ViewModel.IsNotPackaged, Mode=OneTime}">
+							                IsEnabled="{x:Bind ViewModel.IsProgramExist}"
+							                Visibility="{x:Bind ViewModel.IsNotPackaged}">
 								<MenuFlyoutItem.Icon>
 									<FontIcon Glyph="&#xE8E5;" />
 								</MenuFlyoutItem.Icon>
@@ -159,7 +197,7 @@
 					</local:SettingsCard.HeaderIcon>
 					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
 					          DropDownOpened="ComboBox_DropDownOpened"
-					          ItemsSource="{x:Bind ViewModel.ScalingModes, Mode=OneTime}"
+					          ItemsSource="{x:Bind ViewModel.ScalingModes}"
 					          SelectedIndex="{x:Bind ViewModel.ScalingMode, Mode=TwoWay}" />
 				</local:SettingsCard>
 				<local:SettingsCard x:Uid="Profile_General_CaptureMethod">
@@ -168,7 +206,7 @@
 					</local:SettingsCard.HeaderIcon>
 					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
 					          DropDownOpened="ComboBox_DropDownOpened"
-					          ItemsSource="{x:Bind ViewModel.CaptureMethods, Mode=OneTime}"
+					          ItemsSource="{x:Bind ViewModel.CaptureMethods}"
 					          SelectedIndex="{x:Bind ViewModel.CaptureMethod, Mode=TwoWay}" />
 				</local:SettingsCard>
 				<muxc:InfoBar x:Uid="Profile_General_DesktopDuplicationWarning"
@@ -177,7 +215,7 @@
 				              Severity="Warning" />
 				<local:SettingsCard x:Name="AutoScaleSettingsCard"
 				                    x:Uid="Profile_General_AutoScale"
-				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile, Mode=OneTime}">
+				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile}">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE945;" />
 					</local:SettingsCard.HeaderIcon>
@@ -199,7 +237,7 @@
 				</local:SettingsCard>
 				<local:SettingsCard x:Name="MultimonitorSettingsCard"
 				                    x:Uid="Profile_General_Multimonitor"
-				                    x:Load="{x:Bind ViewModel.HasMultipleMonitors, Mode=OneTime}">
+				                    x:Load="{x:Bind ViewModel.HasMultipleMonitors}">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xf5a9;" />
 					</local:SettingsCard.HeaderIcon>
@@ -248,7 +286,7 @@
 						                Loaded="NumberBox_Loaded"
 						                Maximum="10"
 						                Minimum="1.1"
-						                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+						                NumberFormatter="{x:Bind local:App.DoubleFormatter}"
 						                SmallChange="0.1"
 						                Value="{x:Bind ViewModel.CustomInitialWindowedScaleFactor, Mode=TwoWay}" />
 						<TextBlock x:Name="CustomInitialWindowedScaleFactorLabel"
@@ -414,6 +452,25 @@
 				              IsClosable="False"
 				              IsOpen="{x:Bind ViewModel.IsScreenshotFilenameTemplateValid, Mode=OneWay, Converter={StaticResource NegationConverter}}"
 				              Severity="Error" />
+				<local:SettingsExpander x:Uid="Profile_Toolbar_ScreenshotImageFormat">
+					<local:SettingsExpander.HeaderIcon>
+						<FontIcon Glyph="&#xEE71;" />
+					</local:SettingsExpander.HeaderIcon>
+					<ComboBox DropDownClosed="ComboBox_DropDownClosed"
+					          DropDownOpened="ComboBox_DropDownOpened"
+					          ItemTemplate="{StaticResource DetailedComboBoxItemTemplate}"
+					          ItemsSource="{x:Bind ViewModel.ScreenshotImageFormats, Mode=OneWay}"
+					          SelectedIndex="{x:Bind ViewModel.ScreenshotImageFormat, Mode=TwoWay}" />
+					<local:SettingsExpander.Items>
+						<local:SettingsCard x:Uid="Profile_Toolbar_ExportAdvancedColorImages">
+							<ToggleSwitch x:Uid="ToggleSwitch"
+							              IsOn="{x:Bind ViewModel.IsAdvancedColorScreenshot, Mode=TwoWay}" />
+						</local:SettingsCard>
+						<ItemsControl IsTabStop="False"
+						              ItemTemplate="{StaticResource ImageEncoderOptionItemTemplate}"
+						              ItemsSource="{x:Bind ViewModel.ImageEncoderOptions, Mode=OneWay}" />
+					</local:SettingsExpander.Items>
+				</local:SettingsExpander>
 			</local:SettingsGroup>
 			<local:SettingsGroup x:Uid="Profile_Performance">
 				<local:SettingsCard x:Name="GraphicsCardSettingsCard"
@@ -450,7 +507,7 @@
 								                Loaded="NumberBox_Loaded"
 								                Maximum="1000"
 								                Minimum="10"
-								                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+								                NumberFormatter="{x:Bind local:App.DoubleFormatter}"
 								                SmallChange="1"
 								                SpinButtonPlacementMode="Inline"
 								                Value="{x:Bind ViewModel.MaxFrameRate, Mode=TwoWay}" />
@@ -488,7 +545,7 @@
 								<muxc:NumberBox LargeChange="10"
 								                Loaded="NumberBox_Loaded"
 								                Minimum="0"
-								                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+								                NumberFormatter="{x:Bind local:App.DoubleFormatter}"
 								                SmallChange="1"
 								                SpinButtonPlacementMode="Inline"
 								                Value="{x:Bind ViewModel.CroppingLeft, Mode=TwoWay}" />
@@ -502,7 +559,7 @@
 								<muxc:NumberBox LargeChange="10"
 								                Loaded="NumberBox_Loaded"
 								                Minimum="0"
-								                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+								                NumberFormatter="{x:Bind local:App.DoubleFormatter}"
 								                SmallChange="1"
 								                SpinButtonPlacementMode="Inline"
 								                Value="{x:Bind ViewModel.CroppingRight, Mode=TwoWay}" />
@@ -516,7 +573,7 @@
 								<muxc:NumberBox LargeChange="10"
 								                Loaded="NumberBox_Loaded"
 								                Minimum="0"
-								                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+								                NumberFormatter="{x:Bind local:App.DoubleFormatter}"
 								                SmallChange="1"
 								                SpinButtonPlacementMode="Inline"
 								                Value="{x:Bind ViewModel.CroppingTop, Mode=TwoWay}" />
@@ -530,7 +587,7 @@
 								<muxc:NumberBox LargeChange="10"
 								                Loaded="NumberBox_Loaded"
 								                Minimum="0"
-								                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+								                NumberFormatter="{x:Bind local:App.DoubleFormatter}"
 								                SmallChange="1"
 								                SpinButtonPlacementMode="Inline"
 								                Value="{x:Bind ViewModel.CroppingBottom, Mode=TwoWay}" />
@@ -580,7 +637,7 @@
 							                Loaded="NumberBox_Loaded"
 							                Maximum="10"
 							                Minimum="0.1"
-							                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+							                NumberFormatter="{x:Bind local:App.DoubleFormatter}"
 							                SmallChange="0.1"
 							                Value="{x:Bind ViewModel.CustomCursorScaleFactor, Mode=TwoWay}" />
 							<TextBlock x:Name="CustomCursorScaleFactorLabel"
@@ -648,7 +705,7 @@
 			<local:SettingsGroup x:Uid="Profile_Advanced">
 				<local:SettingsCard x:Name="LaunchParametersSettingsCard"
 				                    x:Uid="Profile_Advanced_LaunchParameters"
-				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile, Mode=OneTime}">
+				                    x:Load="{x:Bind ViewModel.IsNotDefaultProfile}">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE756;" />
 					</local:SettingsCard.HeaderIcon>

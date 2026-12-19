@@ -2,7 +2,7 @@
 
 namespace Magpie {
 
-enum class EffectTextureFormat {
+enum class EffectTextureFormat : uint32_t {
 	UNKNOWN,
 	// 在 sRGB 和 scRGB 下提供不同的精度
 	COLOR_SPACE_ADAPTIVE,

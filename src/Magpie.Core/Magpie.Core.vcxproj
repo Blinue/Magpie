@@ -54,6 +54,10 @@
     <ClInclude Include="EffectTextureFormat.h" />
     <ClInclude Include="GpuResourceManager.h" />
     <ClInclude Include="include\AppXReader.h" />
+    <ClInclude Include="include\ColorInfo.h" />
+    <ClInclude Include="include\ImageEncoderFactory.h" />
+    <ClInclude Include="include\ImageEncoderMetadata.h" />
+    <ClInclude Include="include\OptionDesc.h" />
     <ClInclude Include="include\resource.h" />
     <ClInclude Include="include\RapidJsonInsituMemStream.h" />
     <ClInclude Include="include\ScreenshotFilenameTemplateHelper.h" />
@@ -72,6 +76,7 @@
     <ClInclude Include="MemStream.h" />
     <ClInclude Include="OverlayDrawer.h" />
     <ClInclude Include="OverlayHelper.h" />
+    <ClInclude Include="PngImageEncoder.h" />
     <ClInclude Include="ScreenshotDrawer.h" />
     <ClInclude Include="TextureHelper.h" />
     <ClInclude Include="DirtyRectsOptimizer.h" />
@@ -111,6 +116,7 @@
     <ClCompile Include="AppXReader.cpp" />
     <ClCompile Include="EffectsMemPoolBuilder.cpp" />
     <ClCompile Include="GpuResourceManager.cpp" />
+    <ClCompile Include="ImageEncoderFactory.cpp" />
     <ClCompile Include="KeepScreenOnHelper.cpp" />
     <ClCompile Include="AppFolderManager.cpp" />
     <ClCompile Include="CatmullRomDrawer.cpp" />
@@ -120,6 +126,7 @@
     <ClCompile Include="ImGuiBackend.cpp" />
     <ClCompile Include="ImGuiImpl.cpp" />
     <ClCompile Include="OverlayDrawer.cpp" />
+    <ClCompile Include="PngImageEncoder.cpp" />
     <ClCompile Include="ScreenshotDrawer.cpp" />
     <ClCompile Include="TextureHelper.cpp" />
     <ClCompile Include="DirtyRectsOptimizer.cpp" />
@@ -153,6 +160,9 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shaders\CatmullRomCS.hlsl">
+      <ShaderType>Compute</ShaderType>
+    </FxCompile>
+    <FxCompile Include="shaders\MaxLuminanceCS.hlsl">
       <ShaderType>Compute</ShaderType>
     </FxCompile>
     <FxCompile Include="shaders\ScreenshotCS.hlsl">
@@ -198,6 +208,9 @@
       <ShaderType>Pixel</ShaderType>
     </FxCompile>
     <FxCompile Include="shaders\ScreenshotCS_HDR.hlsl">
+      <ShaderType>Compute</ShaderType>
+    </FxCompile>
+    <FxCompile Include="shaders\ScreenshotCS_Tonemapping.hlsl">
       <ShaderType>Compute</ShaderType>
     </FxCompile>
     <FxCompile Include="shaders\ScreenshotCS_WCG.hlsl">

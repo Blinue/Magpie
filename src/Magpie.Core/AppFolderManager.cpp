@@ -45,7 +45,7 @@ bool AppFolderManager::Initialize() noexcept {
 		_workingDir = StrHelper::Concat(localAppDataDir.get(), L"\\Magpie\\" DATA_DIR);
 	}
 
-	Win32Helper::CreateDir(_workingDir.c_str());
+	Win32Helper::CreateDir(_workingDir.c_str(), true);
 
 	if (!SetCurrentDirectory(_workingDir.c_str())) {
 		return false;
@@ -58,22 +58,6 @@ std::filesystem::path AppFolderManager::GetAppDir() const noexcept {
 	return _exeDir / APP_DIR;
 }
 
-const wchar_t* AppFolderManager::GetLogsDir() const noexcept {
-	return L"logs";
-}
-
-const wchar_t* AppFolderManager::GetSourcesDir() const noexcept {
-	return L"sources";
-}
-
-const wchar_t* AppFolderManager::GetCacheDir() const noexcept {
-	return L"cache";
-}
-
-const wchar_t* AppFolderManager::GetConfigDir() const noexcept {
-	return L"config";
-}
-
 std::filesystem::path AppFolderManager::GetBuiltInShaderEffectsDir() const noexcept {
 	return _exeDir / APP_DIR L"\\effects\\shaders";
 }
@@ -82,9 +66,51 @@ std::filesystem::path AppFolderManager::GetD3D12Dir() const noexcept {
 	return _exeDir / APP_DIR L"\\D3D12";
 }
 
-std::filesystem::path AppFolderManager::GetUpdateDir() const noexcept {
-	// 位于根目录中，非打包应用更新时才会使用
-	return _exeDir / CommonSharedConstants::UPDATE_DIR;
+wil::zwstring_view AppFolderManager::GetLogsDir() const noexcept {
+	return L"logs";
+}
+
+wil::zwstring_view AppFolderManager::GetSourcesDir() const noexcept {
+	return L"sources";
+}
+
+wil::zwstring_view AppFolderManager::GetCacheDir() const noexcept {
+	return L"cache";
+}
+
+wil::zwstring_view AppFolderManager::GetConfigDir() const noexcept {
+	return L"config";
+}
+
+wil::zwstring_view AppFolderManager::GetExtDir() const noexcept {
+	return L"ext";
+}
+
+wil::zwstring_view AppFolderManager::GetTempDir() const noexcept {
+	return L"temp";
+}
+
+std::filesystem::path AppFolderManager::GetUniqueTempDir() noexcept {
+	uint32_t uniqueId = _uniqueTempId.fetch_add(1, std::memory_order_relaxed);
+	std::filesystem::path uniqueTempDir = fmt::format(L"{}\\{}", GetTempDir(), uniqueId);
+
+	if (Win32Helper::DirExists(uniqueTempDir.c_str())) {
+		HRESULT hr = wil::RemoveDirectoryRecursiveNoThrow(
+			uniqueTempDir.c_str(), wil::RemoveDirectoryOptions::KeepRootDirectory);
+		if (FAILED(hr)) {
+			Logger::Get().ComError(StrHelper::Concat(
+				"清空文件夹 ", StrHelper::UTF16ToUTF8(uniqueTempDir.native()), " 失败"), hr);
+			uniqueTempDir.clear();
+		}
+	} else {
+		if (!Win32Helper::CreateDir(uniqueTempDir.c_str(), true)) {
+			Logger::Get().Error(StrHelper::Concat(
+				"创建文件夹 ", StrHelper::UTF16ToUTF8(uniqueTempDir.native()), " 失败"));
+			uniqueTempDir.clear();
+		}
+	}
+
+	return uniqueTempDir;
 }
 
 }

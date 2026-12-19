@@ -25,6 +25,9 @@
     <Filter Include="Drawers">
       <UniqueIdentifier>{ae93c055-e8c1-41c3-ba76-3422dac27328}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ImageEncoder">
+      <UniqueIdentifier>{dc53543e-bab7-4c11-a955-e2d2d671d446}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -180,6 +183,21 @@
     <ClInclude Include="EffectsMemPoolBuilder.h">
       <Filter>Render</Filter>
     </ClInclude>
+    <ClInclude Include="PngImageEncoder.h">
+      <Filter>ImageEncoder</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ImageEncoderFactory.h">
+      <Filter>Include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ImageEncoderMetadata.h">
+      <Filter>Include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\OptionDesc.h">
+      <Filter>Include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ColorInfo.h">
+      <Filter>Include</Filter>
+    </ClInclude>
     <ClInclude Include="include\RapidJsonInsituMemStream.h">
       <Filter>Include</Filter>
     </ClInclude>
@@ -289,6 +307,12 @@
     <ClCompile Include="EffectsMemPoolBuilder.cpp">
       <Filter>Render</Filter>
     </ClCompile>
+    <ClCompile Include="ImageEncoderFactory.cpp">
+      <Filter>ImageEncoder</Filter>
+    </ClCompile>
+    <ClCompile Include="PngImageEncoder.cpp">
+      <Filter>ImageEncoder</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shaders\MaskedCursorPS.hlsl">
@@ -340,6 +364,12 @@
       <Filter>Shaders</Filter>
     </FxCompile>
     <FxCompile Include="shaders\ScreenshotCS_WCG.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="shaders\MaxLuminanceCS.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="shaders\ScreenshotCS_Tonemapping.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
   </ItemGroup>

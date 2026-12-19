@@ -1,6 +1,7 @@
 #pragma once
 #include "EffectTextureFormat.h"
 #include "SmallVector.h"
+#include "ColorInfo.h"
 #include <D3D12MemAlloc.h>
 
 namespace Magpie {
@@ -17,7 +18,7 @@ public:
 
 	~ScreenshotDrawer();
 
-	void Initialize(
+	bool Initialize(
 		D3D12Context& d3d12Context,
 		const winrt::DispatcherQueue& dispatcher,
 		const ColorInfo& colorInfo
@@ -50,7 +51,9 @@ public:
 	void OnProducerFrameCompleted(uint64_t fenceValue) noexcept;
 
 private:
-	HRESULT _InitializeScreenshotRootSignature() noexcept;
+	HRESULT _InitializeMaxLuminanceRootSignature() noexcept;
+
+	HRESULT _InitializeScreenshotRootSignature(bool needTonemapping) noexcept;
 
 	HRESULT _DrawImpl(
 		ComputeContext& computeContext,
@@ -76,19 +79,32 @@ private:
 		// 由于导出是异步的需要备份 colorInfo
 		ColorInfo colorInfo;
 
+		// 色调映射时用于存储最大亮度
+		winrt::com_ptr<D3D12MA::Allocation> maxLuminanceBufferAllocation;
 		// 用于把要导出的纹理转换为 R16G16B16_UNORM 格式
-		winrt::com_ptr<D3D12MA::Allocation> tempBufferAllocation;
+		winrt::com_ptr<D3D12MA::Allocation> rgbBufferAllocation;
 		uint32_t descriptorBaseOffset = UINT_MAX;
 
 		// 通常只需要 tempTexture 的 UAV，但导出最终输出画面时需要额外为环形缓冲创建 SRV
 		bool hasSRV = false;
-	};
-	SmallVector<_ScreenshotData> _screenshotDatas;
 
+#ifdef MP_DEBUG_INFO
+		winrt::com_ptr<D3D12MA::Allocation> debugReadbackBufferAllocation;
+#endif
+	};
+	SmallVector<_ScreenshotData, 0> _screenshotDatas;
+
+	winrt::com_ptr<ID3D12RootSignature> _maxLuminanceRootSignature;
+	winrt::com_ptr<ID3D12PipelineState> _maxLuminancePSO;
 	winrt::com_ptr<ID3D12RootSignature> _screenshotRootSignature;
 	winrt::com_ptr<ID3D12PipelineState> _screenshotPSO;
 
 	uint32_t _pendingScreenshotCount = 0;
+
+#ifdef MP_DEBUG_INFO
+	winrt::com_ptr<ID3D12QueryHeap> _debugQueryHeap;
+	UINT64 _debugTimestampFrequency = 0;
+#endif
 };
 
 }

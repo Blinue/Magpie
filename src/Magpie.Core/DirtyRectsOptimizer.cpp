@@ -221,7 +221,7 @@ void DirtyRectsOptimizer::Execute(SmallVectorImpl<RectU>& dirtyRects) noexcept {
 	}
 
 #ifdef MP_DEBUG_INFO
-	auto se = wil::scope_exit(std::bind_front(ValidateOptimize, DEBUG_INFO.validateDirtyRectsOptimizer ?
+	auto se = wil::scope_exit(std::bind_front(ValidateOptimize, DebugInfo::Get().validateDirtyRectsOptimizer ?
 		SmallVector<RectU>(dirtyRects.begin(), dirtyRects.end()) : SmallVector<RectU>(), std::ref(dirtyRects)));
 #endif
 

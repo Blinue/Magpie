@@ -145,9 +145,24 @@
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="DetailedComboBoxItem.h">
+      <DependentUpon>DetailedComboBoxItem.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
     <ClInclude Include="EffectHelper.h" />
     <ClInclude Include="EffectParametersViewModel.h">
       <DependentUpon>EffectParametersViewModel.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
+    <ClInclude Include="ExtensionHelper.h" />
+    <ClInclude Include="Extension.h" />
+    <ClInclude Include="ExtensionsPage.h">
+      <DependentUpon>ExtensionsPage.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
+    <ClInclude Include="ExtensionService.h" />
+    <ClInclude Include="ExtensionsViewModel.h">
+      <DependentUpon>ExtensionsViewModel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="FileDialogHelper.h" />
@@ -155,6 +170,15 @@
       <DependentUpon>HomeViewModel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="ImageEncoderOptionItem.h">
+      <DependentUpon>ImageEncoderOptionItem.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
+    <ClInclude Include="InfoGrid.h">
+      <DependentUpon>InfoGrid.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
+    <ClInclude Include="MagpieExtApi.h" />
     <ClInclude Include="MainWindow.h" />
     <ClInclude Include="NotifyIconService.h" />
     <ClInclude Include="SettingsCard.h">
@@ -255,6 +279,10 @@
       <DependentUpon>SimpleStackPanel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="SliderToolTipValueConverter.h">
+      <DependentUpon>SliderToolTipValueConverter.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClInclude>
     <ClInclude Include="SmoothResizeHelper.h" />
     <ClInclude Include="TextBlockHelper.h">
       <DependentUpon>TextBlockHelper.idl</DependentUpon>
@@ -326,13 +354,35 @@
       <DependentUpon>DeleteConfirmationFlyoutContent.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
+    <ClCompile Include="DetailedComboBoxItem.cpp">
+      <DependentUpon>DetailedComboBoxItem.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
     <ClCompile Include="EffectParametersViewModel.cpp">
       <DependentUpon>EffectParametersViewModel.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
+    <ClCompile Include="ExtensionHelper.cpp" />
+    <ClCompile Include="ExtensionsPage.cpp">
+      <DependentUpon>ExtensionsPage.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
+    <ClCompile Include="ExtensionService.cpp" />
+    <ClCompile Include="ExtensionsViewModel.cpp">
+      <DependentUpon>ExtensionsViewModel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="FileDialogHelper.cpp" />
     <ClCompile Include="HomeViewModel.cpp">
       <DependentUpon>HomeViewModel.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
+    <ClCompile Include="ImageEncoderOptionItem.cpp">
+      <DependentUpon>ImageEncoderOptionItem.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
+    <ClCompile Include="InfoGrid.cpp">
+      <DependentUpon>InfoGrid.xaml</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="main.cpp" />
@@ -439,6 +489,10 @@
       <DependentUpon>SimpleStackPanel.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
+    <ClCompile Include="SliderToolTipValueConverter.cpp">
+      <DependentUpon>SliderToolTipValueConverter.idl</DependentUpon>
+      <SubType>Code</SubType>
+    </ClCompile>
     <ClCompile Include="SmoothResizeHelper.cpp" />
     <ClCompile Include="TextBlockHelper.cpp">
       <DependentUpon>TextBlockHelper.idl</DependentUpon>
@@ -468,6 +522,27 @@
     <ClCompile Include="ZipHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="SliderToolTipValueConverter.idl">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="ImageEncoderOptionItem.idl">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DetailedComboBoxItem.idl">
+      <DependentUpon>DetailedComboBoxItem.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </None>
+    <None Include="InfoGrid.idl">
+      <DependentUpon>InfoGrid.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </None>
+    <None Include="ExtensionsViewModel.idl">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="ExtensionsPage.idl">
+      <DependentUpon>ExtensionsPage.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </None>
     <None Include="SettingsCardPanel.idl">
       <SubType>Designer</SubType>
     </None>
@@ -611,6 +686,15 @@
     </Page>
     <Page Include="CriticalButtonStyle.xaml" />
     <Page Include="DeleteConfirmationFlyoutContent.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DetailedComboBoxItem.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ExtensionsPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="InfoGrid.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Include="ProfilePage.xaml">

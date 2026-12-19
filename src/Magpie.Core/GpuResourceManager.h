@@ -29,7 +29,8 @@ public:
 		D3D12_HEAP_TYPE heapType,
 		const D3D12_RESOURCE_DESC& resDesc,
 		D3D12_RESOURCE_STATES initialResourceState,
-		D3D12MA::Allocation** allocation
+		D3D12MA::Allocation** allocation,
+		bool zeroed = false
 	) const noexcept;
 
 	HRESULT CreateBuffer(
@@ -37,7 +38,8 @@ public:
 		UINT64 bufferSize,
 		D3D12_RESOURCE_FLAGS flags,
 		D3D12_RESOURCE_STATES initialResourceState,
-		D3D12MA::Allocation** allocation
+		D3D12MA::Allocation** allocation,
+		bool zeroed = false
 	) const noexcept;
 
 	HRESULT CreateTexture(

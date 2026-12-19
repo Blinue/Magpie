@@ -369,28 +369,28 @@
   <data name="ScalingModes_ScaleFlyout_Type.Text" xml:space="preserve">
     <value>Type</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Header" xml:space="preserve">
     <value>Absolute</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Description" xml:space="preserve">
     <value>Set the size after scaling</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Header" xml:space="preserve">
     <value>Factor</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Description" xml:space="preserve">
     <value>Set the scale factor relative to the input image</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Header" xml:space="preserve">
     <value>Fill</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Description" xml:space="preserve">
     <value>Fills screen, image may be stretched</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Header" xml:space="preserve">
     <value>Fit</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Description" xml:space="preserve">
     <value>Set the scale factor after filling the screen with proportional scaling</value>
   </data>
   <data name="Profile_General.Header" xml:space="preserve">
@@ -1152,5 +1152,62 @@
   </data>
   <data name="ScalingModes_EffectParametersFlyout_Reset.Text" xml:space="preserve">
     <value>Reset to defaults</value>
+  </data>
+  <data name="Root_Extensions.Content" xml:space="preserve">
+    <value>Extensions</value>
+  </data>
+  <data name="Extensions_PageFrame.Title" xml:space="preserve">
+    <value>Extensions</value>
+  </data>
+  <data name="Extensions_Import.Text" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Extensions_ImportEffect.Text" xml:space="preserve">
+    <value>Import effect</value>
+  </data>
+  <data name="Extensions_NoExtension.Text" xml:space="preserve">
+    <value>No extension installed yet</value>
+  </data>
+  <data name="Extensions_ManagementTip.Title" xml:space="preserve">
+    <value>Extension settings cannot be changed while scaling.</value>
+  </data>
+  <data name="Extensions_Item_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Extensions_Item_Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Extensions_Item_HomePage" xml:space="preserve">
+    <value>Home page</value>
+  </data>
+  <data name="Extensions_Item_VisitHomePage" xml:space="preserve">
+    <value>Visit home page</value>
+  </data>
+  <data name="Extensions_Item_ImageEncoders" xml:space="preserve">
+    <value>Image encoders</value>
+  </data>
+  <data name="Extensions_Item_Effects" xml:space="preserve">
+    <value>Effects</value>
+  </data>
+  <data name="Extensions_Item_Management.Header" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="Extensions_Item_ChangeLoadOrder.Text" xml:space="preserve">
+    <value>Change load order</value>
+  </data>
+  <data name="Extensions_Item_Delete.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ImageEncoder_PNG_Description" xml:space="preserve">
+    <value>Widely used lossless image format</value>
+  </data>
+  <data name="Profile_Toolbar_ScreenshotImageFormat.Header" xml:space="preserve">
+    <value>Screenshot image format</value>
+  </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Header" xml:space="preserve">
+    <value>Export WCG and HDR images</value>
+  </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Description" xml:space="preserve">
+    <value>Accurately preserves color reproduction and brightness levels, but is not yet widely supported</value>
   </data>
 </root>

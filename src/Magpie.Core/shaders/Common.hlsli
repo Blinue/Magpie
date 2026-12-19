@@ -1,3 +1,7 @@
+#ifndef __hlsl_dx_compiler
+#define MP_SM5
+#endif
+
 uint __Bfe(uint src, uint off, uint bits) {
 	uint mask = (1u << bits) - 1;
 	return (src >> off) & mask;
@@ -24,4 +28,8 @@ float3 DecodeSrgb(float3 c) {
     float3 j = { 0.04045, 1.0 / 12.92, 2.4 };
     float2 k = { 1.0 / 1.055, 0.055 / 1.055 };
     return lerp(c * j.y, pow(c * k.x + k.y, j.z), step(j.x, c));
+}
+
+float GetLuminance(float3 c) {
+	return dot(float3(0.2126, 0.7152, 0.0722), c);
 }

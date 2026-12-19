@@ -391,29 +391,16 @@
 																		          DropDownClosed="ComboBox_DropDownClosed"
 																		          DropDownOpened="ComboBox_DropDownOpened"
 																		          SelectedIndex="{x:Bind ScalingType, Mode=TwoWay}">
-																			<ComboBox.Resources>
-																				<Style x:Key="Description"
-																				       TargetType="TextBlock">
-																					<Setter Property="FontSize" Value="{StaticResource SecondaryTextFontSize}" />
-																					<Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
-																					<Setter Property="TextWrapping" Value="WrapWholeWords" />
-																				</Style>
-																			</ComboBox.Resources>
 																			<ComboBox.Items>
-																				<local:ScalingTypeItem x:Uid="ScalingModes_ScaleFlyout_Type_Factor" />
-																				<local:ScalingTypeItem x:Uid="ScalingModes_ScaleFlyout_Type_Fit" />
-																				<local:ScalingTypeItem x:Uid="ScalingModes_ScaleFlyout_Type_Absolute" />
-																				<local:ScalingTypeItem x:Uid="ScalingModes_ScaleFlyout_Type_Fill" />
+																				<!--  由于 XAML Islands 的 bug，如果直接放 DetailedComboBoxItem 可能在选中时崩溃  -->
+																				<local:DetailedComboBoxItemData x:Uid="ScalingModes_ScaleFlyout_Type_Factor" />
+																				<local:DetailedComboBoxItemData x:Uid="ScalingModes_ScaleFlyout_Type_Fit" />
+																				<local:DetailedComboBoxItemData x:Uid="ScalingModes_ScaleFlyout_Type_Absolute" />
+																				<local:DetailedComboBoxItemData x:Uid="ScalingModes_ScaleFlyout_Type_Fill" />
 																			</ComboBox.Items>
 																			<ComboBox.ItemTemplate>
-																				<DataTemplate x:DataType="local:ScalingTypeItem">
-																					<local:SimpleStackPanel>
-																						<TextBlock HorizontalAlignment="Left"
-																						           Text="{x:Bind Name, Mode=OneTime}" />
-																						<TextBlock HorizontalAlignment="Left"
-																						           Style="{StaticResource Description}"
-																						           Text="{x:Bind Desc, Mode=OneTime}" />
-																					</local:SimpleStackPanel>
+																				<DataTemplate x:DataType="local:DetailedComboBoxItemData">
+																					<local:DetailedComboBoxItem Data="{x:Bind}" />
 																				</DataTemplate>
 																			</ComboBox.ItemTemplate>
 																		</ComboBox>

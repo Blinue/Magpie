@@ -24,25 +24,31 @@ public:
 
 	std::filesystem::path GetAppDir() const noexcept;
 
-	const wchar_t* GetLogsDir() const noexcept;
-
-	const wchar_t* GetSourcesDir() const noexcept;
-
-	const wchar_t* GetCacheDir() const noexcept;
-
-	const wchar_t* GetConfigDir() const noexcept;
-
 	std::filesystem::path GetBuiltInShaderEffectsDir() const noexcept;
 
 	std::filesystem::path GetD3D12Dir() const noexcept;
 
-	std::filesystem::path GetUpdateDir() const noexcept;
+	wil::zwstring_view GetLogsDir() const noexcept;
+
+	wil::zwstring_view GetSourcesDir() const noexcept;
+
+	wil::zwstring_view GetCacheDir() const noexcept;
+
+	wil::zwstring_view GetConfigDir() const noexcept;
+
+	wil::zwstring_view GetExtDir() const noexcept;
+
+	wil::zwstring_view GetTempDir() const noexcept;
+
+	// 线程安全。已确保返回的文件夹存在且为空。
+	std::filesystem::path GetUniqueTempDir() noexcept;
 
 private:
 	AppFolderManager() = default;
 
 	std::filesystem::path _exeDir;
 	std::filesystem::path _workingDir;
+	std::atomic<uint32_t> _uniqueTempId;
 	bool _isPortableMode = false;
 };
 
