@@ -174,7 +174,7 @@ void SettingsExpander::_OnItemsConnectedPropertyChanged() {
 	itemsContainer.ItemsSource(datasource ? datasource : Items());
 
 	// 应用样式
-	for (IInspectable const& item : itemsContainer.Items()) {
+	for (const IInspectable& item : itemsContainer.Items()) {
 		SettingsCard settingsCard = item.try_as<SettingsCard>();
 		if (!settingsCard) {
 			continue;

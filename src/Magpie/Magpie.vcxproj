@@ -281,6 +281,7 @@
       <SubType>Code</SubType>
     </ClInclude>
     <ClInclude Include="XamlHelper.h" />
+    <ClInclude Include="ZipHelper.h" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -464,6 +465,7 @@
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="XamlHelper.cpp" />
+    <ClCompile Include="ZipHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SettingsCardPanel.idl">

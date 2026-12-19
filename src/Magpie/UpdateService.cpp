@@ -11,12 +11,12 @@
 #include "RapidJsonInsituMemStream.h"
 #include "Version.h"
 #include "Win32Helper.h"
+#include "ZipHelper.h"
 #include <bcrypt.h>
 #include <wil/resource.h>	// 再次包含以激活 CNG 相关包装器
 #include <rapidjson/document.h>
 #include <winrt/Windows.Storage.Streams.h>
 #include <winrt/Windows.Web.Http.h>
-#include <zip/zip.h>
 
 using namespace ::Magpie;
 using namespace winrt::Magpie::implementation;
@@ -355,15 +355,8 @@ fire_and_forget UpdateService::DownloadAndInstall() {
 	// 后台解压 zip
 	co_await resume_background();
 
-	// kuba-zip 内部使用 UTF-8 编码
-	int ec = zip_extract(
-		StrHelper::UTF16ToUTF8(updatePkgPath.native()).c_str(),
-		StrHelper::UTF16ToUTF8(updateDir.native()).c_str(),
-		nullptr,
-		nullptr
-	);
-	if (ec < 0) {
-		Logger::Get().Error(fmt::format("解压失败，错误代码: {}", ec));
+	if (!ZipHelper::Extract(updatePkgPath.native(), updateDir.native())) {
+		Logger::Get().Error("ZipHelper::Extract 失败");
 		co_await App::Get().Dispatcher();
 		_Status(UpdateStatus::ErrorWhileDownloading);
 		co_return;

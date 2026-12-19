@@ -15,13 +15,13 @@ namespace winrt::Magpie::implementation {
 struct TextMenuFlyout : TextMenuFlyoutT<TextMenuFlyout> {
 	TextMenuFlyout();
 
-	void MenuFlyout_Opening(IInspectable const&, IInspectable const&);
-	void Cut_Click(IInspectable const&, RoutedEventArgs const&);
-	void Copy_Click(IInspectable const&, RoutedEventArgs const&);
-	void Paste_Click(IInspectable const&, RoutedEventArgs const&);
-	void Undo_Click(IInspectable const&, RoutedEventArgs const&);
-	void Redo_Click(IInspectable const&, RoutedEventArgs const&);
-	void SelectAll_Click(IInspectable const&, RoutedEventArgs const&);
+	void MenuFlyout_Opening(const IInspectable&, const IInspectable&);
+	void Cut_Click(const IInspectable&, const RoutedEventArgs&);
+	void Copy_Click(const IInspectable&, const RoutedEventArgs&);
+	void Paste_Click(const IInspectable&, const RoutedEventArgs&);
+	void Undo_Click(const IInspectable&, const RoutedEventArgs&);
+	void Redo_Click(const IInspectable&, const RoutedEventArgs&);
+	void SelectAll_Click(const IInspectable&, const RoutedEventArgs&);
 
 private:
 	MenuFlyoutItemBase _CreateMenuItem(

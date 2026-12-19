@@ -22,7 +22,7 @@ public:
 
 	void OnPointerReleased(Input::PointerRoutedEventArgs const& args);
 
-	void OnKeyDown(Input::KeyRoutedEventArgs const& args);
+	void OnKeyDown(const Input::KeyRoutedEventArgs& args);
 
 private:
 	static void _RegisterDependencyProperties();

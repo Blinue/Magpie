@@ -25,7 +25,7 @@ struct KeyVisual : KeyVisualT<KeyVisual>, wil::notify_property_changed_base<KeyV
 	void VisualType(winrt::Magpie::VisualType value);
 
 private:
-	void _IsEnabledChanged(IInspectable const&, DependencyPropertyChangedEventArgs const&);
+	void _IsEnabledChanged(const IInspectable&, DependencyPropertyChangedEventArgs const&);
 
 	void _Update();
 

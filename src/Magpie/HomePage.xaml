@@ -109,7 +109,7 @@
 								<Slider Grid.Column="0"
 								        MinWidth="0"
 								        IsThumbToolTipEnabled="False"
-								        Loaded="TimerSlider_Loaded"
+								        Loaded="Slider_Loaded"
 								        Maximum="5"
 								        Minimum="1"
 								        TickFrequency="1"

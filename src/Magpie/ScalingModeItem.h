@@ -45,7 +45,7 @@ struct ScalingModeItem : ScalingModeItemT<ScalingModeItem>,
 
 	void RenameFlyout_Opening();
 
-	void RenameTextBox_KeyDown(IInspectable const&, Input::KeyRoutedEventArgs const& args);
+	void RenameTextBox_KeyDown(const IInspectable&, const Input::KeyRoutedEventArgs& args);
 
 	int RenameTextBoxSelectionStart() {
 		return _renameText.size();

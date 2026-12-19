@@ -11,11 +11,11 @@ struct ProfilePage : ProfilePageT<ProfilePage> {
 		return *_viewModel;
 	}
 
-	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownOpened(const IInspectable& sender, const IInspectable&) const;
 
-	void ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const;
+	void ComboBox_DropDownClosed(const IInspectable& sender, const IInspectable&) const;
 
-	void NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&);
+	void NumberBox_Loaded(const IInspectable& sender, const RoutedEventArgs&) const;
 
 	void InitialWindowedScaleFactorComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&);
 

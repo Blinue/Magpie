@@ -77,7 +77,7 @@ public:
 	}
 
 private:
-	Magpie::ByteBuffer _buffer;
+	Magpie::ByteBuffer<> _buffer;
 	uint32_t _size;
 };
 

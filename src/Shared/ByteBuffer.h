@@ -5,7 +5,8 @@
 
 namespace Magpie {
 
-// 申请的内存未初始化
+// 默认初始化申请的内存
+template <typename T = uint8_t>
 class ByteBuffer {
 public:
 	ByteBuffer() = default;
@@ -21,12 +22,12 @@ public:
 		assert(size > 0);
 	}
 
-	uint8_t& operator[](uint64_t index) noexcept {
+	T& operator[](uint64_t index) noexcept {
 		assert(index < _data.size());
 		return _data[index];
 	}
 
-	const uint8_t& operator[](uint64_t index) const noexcept {
+	const T& operator[](uint64_t index) const noexcept {
 		assert(index < _data.size());
 		return _data[index];
 	}
@@ -44,26 +45,26 @@ public:
 		_data.clear();
 	}
 
-	uint8_t* Data() noexcept {
+	T* Data() noexcept {
 		return _data.data();
 	}
 
-	const uint8_t* Data() const noexcept {
+	const T* Data() const noexcept {
 		return _data.data();
 	}
 private:
-	SmallVector<uint8_t, 0> _data;
+	SmallVector<T, 0> _data;
 #else
 	// 第二个参数用于提醒调用者申请的内存没有置零
-	ByteBuffer(uint64_t size, for_overwrite_t) : _data(std::make_unique_for_overwrite<uint8_t[]>(size)) {
+	ByteBuffer(uint64_t size, for_overwrite_t) : _data(std::make_unique_for_overwrite<T[]>(size)) {
 		assert(size > 0);
 	}
 
-	uint8_t& operator[](uint64_t index) noexcept {
+	T& operator[](uint64_t index) noexcept {
 		return _data[index];
 	}
 
-	const uint8_t& operator[](uint64_t index) const noexcept {
+	const T& operator[](uint64_t index) const noexcept {
 		return _data[index];
 	}
 
@@ -73,22 +74,22 @@ private:
 
 	void Reset(uint64_t size, for_overwrite_t) noexcept {
 		assert(size > 0);
-		_data = std::make_unique_for_overwrite<uint8_t[]>(size);
+		_data = std::make_unique_for_overwrite<T[]>(size);
 	}
 
 	void Clear() noexcept {
 		_data.reset();
 	}
 
-	uint8_t* Data() noexcept {
+	T* Data() noexcept {
 		return _data.get();
 	}
 
-	const uint8_t* Data() const noexcept {
+	const T* Data() const noexcept {
 		return _data.get();
 	}
 private:
-	std::unique_ptr<uint8_t[]> _data;
+	std::unique_ptr<T[]> _data;
 #endif
 };
 

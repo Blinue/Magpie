@@ -96,7 +96,7 @@ private:
 
 		winrt::com_ptr<D3D12MA::Allocation> textureAllocation;
 		SizeU resSize{};
-		ByteBuffer resTextureData;
+		ByteBuffer<> resTextureData;
 
 		uint32_t textureSrvOffset = UINT_MAX;
 	};

@@ -10,7 +10,7 @@ struct TitleBarControl : TitleBarControlT<TitleBarControl>,
                          wil::notify_property_changed_base<TitleBarControl> {
 	TitleBarControl();
 
-	void TitleBarControl_Loading(FrameworkElement const&, IInspectable const&);
+	void TitleBarControl_Loading(FrameworkElement const&, const IInspectable&);
 
 	Imaging::SoftwareBitmapSource Logo() const noexcept {
 		return _logo;

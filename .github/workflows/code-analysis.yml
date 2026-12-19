@@ -45,7 +45,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.conan2/p
-          key: Conan-${{ hashFiles('src/**/conanfile.txt') }}-${{ case(matrix.tool == 'clang-tidy', 'ClangCL', 'MSVC') }}-x64
+          key: Conan-${{ hashFiles('src/**/conanfile.txt') }}-${{ case(matrix.tool == 'clang-tidy', 'clang-cl', 'MSVC') }}-x64
 
       - name: Run code analysis
         run: python scripts/code-analysis.py --tool="${{ matrix.tool }}"
@@ -53,7 +53,6 @@ jobs:
       - name: Upload SARIF as an Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.tool }}
           path: ./code-analysis/${{ case(matrix.tool == 'clang-tidy', 'clang-tidy', 'PREfast') }}.sarif
           archive: false
 
