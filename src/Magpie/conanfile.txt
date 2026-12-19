@@ -3,7 +3,7 @@ fmt/12.1.0
 spdlog/1.17.0
 parallel-hashmap/2.0.0
 rapidjson/cci.20230929
-miniz/3.1.1
+miniz/3.1.2
 muparser/2.3.5
 yas/7.1.0
 imgui/1.92.9b
