@@ -162,7 +162,7 @@
   <data name="About_OtherLinks_FAQ.Text" xml:space="preserve">
     <value>FAQ</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Header" xml:space="preserve">
     <value>절대값</value>
   </data>
   <data name="ScalingModes_Delete.[using:Windows.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
@@ -300,10 +300,10 @@
   <data name="ScalingModes_ScaleFlyout_Type.Text" xml:space="preserve">
     <value>유형</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Header" xml:space="preserve">
     <value>맞추기</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Description" xml:space="preserve">
     <value>비례 스케일링으로 화면을 채운 후에 배율 인수를 설정합니다</value>
   </data>
   <data name="Profile_General.Header" xml:space="preserve">
@@ -359,9 +359,6 @@
   </data>
   <data name="Profile_Cursor_DrawCursor_Interpolation_NearestNeighbor.Content" xml:space="preserve">
     <value>ㄷ 최단입점</value>
-  </data>
-  <data name="Profile_Cursor_DrawCursor_Interpolation_Bilinear.Content" xml:space="preserve">
-    <value>〈 쌍선형</value>
   </data>
   <data name="Profile_Cursor_DrawCursor_ScaleFactor.Header" xml:space="preserve">
     <value>스케일링 인수</value>
@@ -541,7 +538,7 @@
   <data name="ScalingModes_MoreOptionsFlyout_Delete.Text" xml:space="preserve">
     <value>삭제</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Description" xml:space="preserve">
     <value>입력 이미지를 기준으로 배율 인수 설정</value>
   </data>
   <data name="ScalingModes_RenameFlyout_OK.Content" xml:space="preserve">
@@ -556,13 +553,13 @@
   <data name="ScalingModes_AddEffect.Text" xml:space="preserve">
     <value>효과 추가</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Header" xml:space="preserve">
     <value>인수</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Description" xml:space="preserve">
     <value>스케일링 한 후에 크기 설정</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Description" xml:space="preserve">
     <value>화면을 채웁니다. 이미지가 늘어날 수 있습니다</value>
   </data>
   <data name="ScalingModes_MoveUp.[using:Windows.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
@@ -571,7 +568,7 @@
   <data name="ScalingModes_NewScalingModeFlyout_Title.Text" xml:space="preserve">
     <value>새 스케일링 모드</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Header" xml:space="preserve">
     <value>채우기</value>
   </data>
   <data name="ScalingModes_NewScalingModeFlyout_Name.Text" xml:space="preserve">
@@ -742,9 +739,6 @@
   <data name="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Never.Content" xml:space="preserve">
     <value>감지 안 함</value>
   </data>
-  <data name="Home_Advanced_DeveloperOptions_EnableStatisticsForDynamicDetection.Content" xml:space="preserve">
-    <value>동직 감지용 통계 사용</value>
-  </data>
   <data name="Home_TouchSupport_EnableTouchSupport.Header" xml:space="preserve">
     <value>터치 지원 사용</value>
   </data>
@@ -876,12 +870,6 @@
   </data>
   <data name="Profile_Toolbar_ScreenshotSaveDirectory.Header" xml:space="preserve">
     <value>스크린샷 저장 경로</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_Description" xml:space="preserve">
-    <value>오른쪽 클릭으로 중간 단계 내보내기</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_PopupTitle" xml:space="preserve">
-    <value>중간 단계 내보내기</value>
   </data>
   <data name="Home_TouchSupport_Warn.Title" xml:space="preserve">
     <value>툴바는 터치 입력을 지원하지 않습니다.</value>

@@ -36,6 +36,30 @@ static std::string LogEffects(const SmallVectorImpl<EffectOption>& effects) noex
 	return result;
 }
 
+static std::string LogOptionValues(const phmap::flat_hash_map<std::string, OptionValue>& options) noexcept {
+	std::string result;
+	for (const auto& pair : options) {
+		result.append("\n\t\t");
+		result.append(pair.first);
+		result.append(": ");
+		switch (pair.second.index()) {
+		case 0:
+			result.append(std::get<0>(pair.second) ? "true" : "false");
+			break;
+		case 1:
+			result.append(StrHelper::ToString(std::get<1>(pair.second)));
+			break;
+		case 2:
+			result.append(StrHelper::ToString(std::get<2>(pair.second)));
+			break;
+		default:
+			result.append(std::get<3>(pair.second));
+			break;
+		}
+	}
+	return result;
+}
+
 void ScalingOptions::Prepare() noexcept {
 	assert(!effects.empty());
 	assert(cropping.Left >= 0 && cropping.Top >= 0 &&
@@ -49,6 +73,7 @@ void ScalingOptions::Prepare() noexcept {
 	assert(!overlayOptions.windowedModeScaleShortcut.empty());
 	assert(!overlayOptions.takeScreenshotShortcut.empty());
 	assert(showToast && showError && save);
+	assert(maxProducerInFlightFrames >= 1 && maxProducerInFlightFrames <= 3);
 
 	// GDI 和 DwmSharedSurface 不支持捕获标题栏
 	IsCaptureTitleBar(IsCaptureTitleBar() &&
@@ -69,18 +94,23 @@ void ScalingOptions::Prepare() noexcept {
 		screenshotFilenameTemplate = "%PN:20%";
 	}
 
+	// 默认导出截图为 PNG
+	if (screenshotEncoderId.empty()) {
+		screenshotEncoderId = "*/png";
+	}
+
 	Logger::Get().Info(fmt::format(R"(缩放选项
 	effects: {}
 	IsWindowedMode: {}
 	IsDebugMode: {}
 	IsBenchmarkMode: {}
+	UseWarp: {}
 	IsTopmostDisabled: {}
 	IsFP16Disabled: {}
 	IsEffectCacheDisabled: {}
 	IsFontCacheDisabled: {}
 	IsSaveEffectSources: {}
 	IsWarningsAreErrors: {}
-	IsStatisticsForDynamicDetectionEnabled: {}
 	IsInlineParams: {}
 	IsTouchSupportEnabled: {}
 	IsAllowScalingMaximized: {}
@@ -105,19 +135,22 @@ void ScalingOptions::Prepare() noexcept {
 	fullscreenInitialToolbarState: {}
 	windowedInitialToolbarState: {}
 	initialWindowedScaleFactor: {}
+	highestShaderModel: {}
 	screenshotsDir: {}
-	screenshotFilenameTemplate: {})",
+	screenshotFilenameTemplate: {}
+	screenshotEncoderId: {}
+	screenshotEncoderParams: {})",
 		LogEffects(effects),
 		IsWindowedMode(),
 		IsDebugMode(),
 		IsBenchmarkMode(),
+		UseWarp(),
 		IsTopmostDisabled(),
 		IsFP16Disabled(),
 		IsEffectCacheDisabled(),
 		IsFontCacheDisabled(),
 		IsSaveEffectSources(),
 		IsWarningsAreErrors(),
-		IsStatisticsForDynamicDetectionEnabled(),
 		IsInlineParams(),
 		IsTouchSupportEnabled(),
 		IsAllowScalingMaximized(),
@@ -133,16 +166,19 @@ void ScalingOptions::Prepare() noexcept {
 		minFrameRate,
 		maxFrameRate.value_or(0.0f),
 		cursorScaleFactor,
-		(int)captureMethod,
-		(int)multiMonitorUsage,
-		(int)cursorInterpolationMode,
+		(uint32_t)captureMethod,
+		(uint32_t)multiMonitorUsage,
+		(uint32_t)cursorInterpolationMode,
 		autoHideCursorDelay.value_or(0.0f),
-		(int)duplicateFrameDetectionMode,
-		(int)fullscreenInitialToolbarState,
-		(int)windowedInitialToolbarState,
+		(uint32_t)duplicateFrameDetectionMode,
+		(uint32_t)fullscreenInitialToolbarState,
+		(uint32_t)windowedInitialToolbarState,
 		initialWindowedScaleFactor,
+		(uint32_t)highestShaderModel,
 		StrHelper::UTF16ToUTF8(screenshotsDir.native()),
-		screenshotFilenameTemplate
+		screenshotFilenameTemplate,
+		screenshotEncoderId,
+		LogOptionValues(screenshotEncoderParams)
 	));
 }
 

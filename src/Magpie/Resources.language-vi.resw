@@ -337,9 +337,6 @@
   <data name="Profile_Cursor_DrawCursor_Interpolation.Header" xml:space="preserve">
     <value>Thuật toán</value>
   </data>
-  <data name="Profile_Cursor_DrawCursor_Interpolation_Bilinear.Content" xml:space="preserve">
-    <value>Song tuyến tính</value>
-  </data>
   <data name="Profile_Cursor_DrawCursor_Interpolation_NearestNeighbor.Content" xml:space="preserve">
     <value>Thuật toán nội suy ảnh đơn giản nhất</value>
   </data>
@@ -559,28 +556,28 @@
   <data name="ScalingModes_ScaleFlyout_Type.Text" xml:space="preserve">
     <value>Loại</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Header" xml:space="preserve">
     <value>Tuyệt đối</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Description" xml:space="preserve">
     <value>Đặt kích cỡ sau scale</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Header" xml:space="preserve">
     <value>Tỷ lệ scale</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Description" xml:space="preserve">
     <value>Đặt tỷ lệ tương đối với hình ảnh gốc</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Header" xml:space="preserve">
     <value>Vừa màn hình</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Description" xml:space="preserve">
     <value>Hiển thị đầy màn hình, hình ảnh có thể bị méo</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Header" xml:space="preserve">
     <value>Giữ tỷ lệ</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Description" xml:space="preserve">
     <value>Giữ tỷ lệ hình ảnh sau khi làm đầy màn hình</value>
   </data>
   <data name="ScalingModes_ScaleFlyout_WidthFactor.Text" xml:space="preserve">
@@ -739,9 +736,6 @@
   <data name="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Never.Content" xml:space="preserve">
     <value>Không</value>
   </data>
-  <data name="Home_Advanced_DeveloperOptions_EnableStatisticsForDynamicDetection.Content" xml:space="preserve">
-    <value>Bật thống kê để phát hiện động</value>
-  </data>
   <data name="Overlay_Profiler_DynamicDetection" xml:space="preserve">
     <value>Phát hiện động</value>
   </data>
@@ -843,12 +837,6 @@
   </data>
   <data name="Message_ScreenshotSaved" xml:space="preserve">
     <value>Ảnh chụp màn hình được lưu dưới dạng {}</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_Description" xml:space="preserve">
-    <value>Nhấp chuột phải để xuất kết quả trung gian</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_PopupTitle" xml:space="preserve">
-    <value>Xuất kết quả trung gian</value>
   </data>
   <data name="Profile_WindowedScaling.Header" xml:space="preserve">
     <value>Tỷ lệ cửa sổ</value>

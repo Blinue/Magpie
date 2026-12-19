@@ -1,9 +1,9 @@
 #include "pch.h"
 #include "UpdateService.h"
 #include "App.h"
+#include "AppFolderManager.h"
 #include "AppSettings.h"
 #include "ByteBuffer.h"
-#include "CommonSharedConstants.h"
 #include "JsonHelper.h"
 #include "Logger.h"
 #include "MainWindow.h"
@@ -209,22 +209,25 @@ fire_and_forget UpdateService::DownloadAndInstall() {
 	DownloadProgressChanged.Invoke(_downloadProgress);
 
 	// 清空 update 文件夹
-	if (Win32Helper::DirExists(CommonSharedConstants::UPDATE_DIR)) {
-		// 清空失败也继续
+	std::filesystem::path updateDir(StrHelper::Concat(AppFolderManager::Get().GetTempDir(), L"\\update"));
+	if (Win32Helper::DirExists(updateDir.c_str())) {
 		HRESULT hr = wil::RemoveDirectoryRecursiveNoThrow(
-			CommonSharedConstants::UPDATE_DIR, wil::RemoveDirectoryOptions::KeepRootDirectory);
+			updateDir.c_str(), wil::RemoveDirectoryOptions::KeepRootDirectory);
 		if (FAILED(hr)) {
 			Logger::Get().ComError("RemoveDirectoryRecursiveNoThrow 失败", hr);
+			_Status(UpdateStatus::ErrorWhileDownloading);
+			co_return;
 		}
 	} else {
-		if (!Win32Helper::CreateDir(CommonSharedConstants::UPDATE_DIR)) {
+		if (!Win32Helper::CreateDir(updateDir.c_str(), true)) {
 			Logger::Get().Error("创建 update 文件夹失败");
 			_Status(UpdateStatus::ErrorWhileDownloading);
 			co_return;
 		}
 	}
 	
-	std::wstring updatePkgPath = StrHelper::Concat(CommonSharedConstants::UPDATE_DIR, L"\\update.zip");
+	std::filesystem::path updatePkgPath = updateDir / L"update.zip";
+	
 	wil::unique_hfile updatePkg(
 		CreateFile2(updatePkgPath.c_str(), GENERIC_WRITE, 0, CREATE_ALWAYS, nullptr));
 	if (!updatePkg) {
@@ -354,7 +357,7 @@ fire_and_forget UpdateService::DownloadAndInstall() {
 	// 后台解压 zip
 	co_await resume_background();
 
-	if (!ZipHelper::Extract(updatePkgPath, CommonSharedConstants::UPDATE_DIR)) {
+	if (!ZipHelper::Extract(updatePkgPath.native(), updateDir.native())) {
 		Logger::Get().Error("ZipHelper::Extract 失败");
 		co_await App::Get().Dispatcher();
 		_Status(UpdateStatus::ErrorWhileDownloading);
@@ -363,8 +366,8 @@ fire_and_forget UpdateService::DownloadAndInstall() {
 
 	DeleteFile(updatePkgPath.c_str());
 
-	std::wstring magpieExePath = StrHelper::Concat(CommonSharedConstants::UPDATE_DIR, L"\\Magpie.exe");
-	std::wstring updaterExePath = StrHelper::Concat(CommonSharedConstants::UPDATE_DIR, L"\\Updater.exe");
+	std::filesystem::path magpieExePath = updateDir / L"Magpie.exe";
+	std::filesystem::path updaterExePath = updateDir / L"Updater.exe";
 	if (!Win32Helper::FileExists(magpieExePath.c_str()) || !Win32Helper::FileExists(updaterExePath.c_str())) {
 		Logger::Get().Error("未找到 Magpie.exe 或 Updater.exe");
 		co_await App::Get().Dispatcher();
@@ -394,21 +397,20 @@ fire_and_forget UpdateService::DownloadAndInstall() {
 	// 2. 删除旧版本文件，复制新版本文件，删除 update 文件夹
 	// 3. 启动 Magpie.exe 然后退出
 
-	MoveFileEx(updaterExePath.c_str(), L"Updater.exe", MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+	std::filesystem::path localUpdaterPath = AppFolderManager::Get().GetExeDir() / L"Updater.exe";
+	MoveFileEx(
+		updaterExePath.c_str(),
+		localUpdaterPath.c_str(),
+		MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH
+	);
 
-	std::wstring workingDir;
-	HRESULT hr = wil::GetCurrentDirectoryW(workingDir);
-	if (FAILED(hr)) {
-		Logger::Get().ComError("wil::GetCurrentDirectoryW 失败", hr);
-		_Status(UpdateStatus::ErrorWhileDownloading);
-		co_return;
-	}
-
-	if (!Win32Helper::LaunchExe(
-		workingDir + L"\\Updater.exe",
+	// 第一个参数: 旧版本号
+	// 第二个参数：update 文件夹路径
+	std::wstring parameters = StrHelper::Concat(
 		MAGPIE_VERSION.ToString<wchar_t>(),
-		true, true
-	)) {
+		L" \"", AppFolderManager::Get().GetWorkingDir().native(), L"\\", updateDir.native(), L"\""
+	);
+	if (!Win32Helper::LaunchExe(localUpdaterPath, parameters, true, true)) {
 		Logger::Get().Error("启动 Updater.exe 失败");
 		_Status(UpdateStatus::ErrorWhileDownloading);
 		co_return;

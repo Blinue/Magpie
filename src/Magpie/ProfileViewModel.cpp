@@ -7,8 +7,11 @@
 #include "App.h"
 #include "AppSettings.h"
 #include "AppXReader.h"
+#include "DetailedComboBoxItem.h"
 #include "FileDialogHelper.h"
 #include "IconHelper.h"
+#include "ImageEncoderFactory.h"
+#include "ImageEncoderOptionItem.h"
 #include "LocalizationService.h"
 #include "Logger.h"
 #include "MainWindow.h"
@@ -53,9 +56,12 @@ ProfileViewModel::ProfileViewModel(int profileIdx) : _isDefaultProfile(profileId
 
 	_isScreenshotFilenameTemplateValid = _data->screenshotFilenameTemplate.empty() ||
 		ScreenshotFilenameTemplateHelper::IsValid(_data->screenshotFilenameTemplate);
-}
 
-ProfileViewModel::~ProfileViewModel() {}
+	_imageEncoderIds = ImageEncoderFactory::Get().GetEncoderIds();
+	// 以字典顺序排序 ID，因为内置编码器 ID 以 * 开头，所以始终在最前
+	std::sort(_imageEncoderIds.begin(), _imageEncoderIds.end());
+	assert(_imageEncoderIds[0] == "*/png");
+}
 
 bool ProfileViewModel::IsNotDefaultProfile() const noexcept {
 	return !_data->name.empty();
@@ -553,6 +559,80 @@ void ProfileViewModel::ScreenshotFilenameTemplate(const hstring& value) {
 		_isScreenshotFilenameTemplateValid = isValid;
 		RaisePropertyChanged(L"IsScreenshotFilenameTemplateValid");
 	}
+}
+
+IVector<IInspectable> ProfileViewModel::ScreenshotImageFormats() const noexcept {
+	std::vector<IInspectable> imageFormats;
+
+	for (wil::zstring_view id : _imageEncoderIds) {
+		const ImageEncoderMetadata* metadata = ImageEncoderFactory::Get().GetEncoderMetadata(id);
+
+		auto item = make_self<DetailedComboBoxItemData>(
+			to_hstring(StrHelper::Concat(metadata->name, " (.", metadata->fileExtension, ")")),
+			metadata->description.empty() ? hstring() : to_hstring(metadata->description)
+		);
+		imageFormats.push_back(*item);
+	}
+
+	return single_threaded_vector(std::move(imageFormats));
+}
+
+int ProfileViewModel::ScreenshotImageFormat() const noexcept {
+	auto it = std::find(_imageEncoderIds.begin(), _imageEncoderIds.end(), _data->screenshotEncoderId);
+	if (it != _imageEncoderIds.end()) {
+		return int(it - _imageEncoderIds.begin());
+	} else {
+		return -1;
+	}
+}
+
+void ProfileViewModel::ScreenshotImageFormat(int value) {
+	if (value < 0) {
+		return;
+	}
+
+	std::string_view id = _imageEncoderIds[value];
+	if (id == _data->screenshotEncoderId) {
+		return;
+	}
+
+	_data->screenshotEncoderId = id;
+	AppSettings::Get().SaveAsync();
+
+	RaisePropertyChanged(L"ScreenshotImageFormat");
+	RaisePropertyChanged(L"ImageEncoderOptions");
+}
+
+bool ProfileViewModel::IsAdvancedColorScreenshot() const noexcept {
+	return _data->IsAdvancedColorScreenshot();
+}
+
+void ProfileViewModel::IsAdvancedColorScreenshot(bool value) {
+	if (_data->IsAdvancedColorScreenshot() == value) {
+		return;
+	}
+
+	_data->IsAdvancedColorScreenshot(value);
+	AppSettings::Get().SaveAsync();
+
+	RaisePropertyChanged(L"IsAdvancedColorScreenshot");
+}
+
+IVector<IInspectable> ProfileViewModel::ImageEncoderOptions() const noexcept {
+	std::vector<IInspectable> items;
+
+	const ImageEncoderMetadata* metadata = 
+		ImageEncoderFactory::Get().GetEncoderMetadata(_data->screenshotEncoderId);
+	if (metadata) {
+		uint32_t optionCount = (uint32_t)metadata->optionDescs.size();
+		items.reserve(optionCount);
+		for (uint32_t i = 0; i < optionCount; ++i) {
+			items.push_back(make<ImageEncoderOptionItem>(
+				_data->screenshotEncoderId, metadata->optionDescs[i], _data->screenshotEncoderParams));
+		}
+	}
+	
+	return single_threaded_vector(std::move(items));
 }
 
 IVector<IInspectable> ProfileViewModel::GraphicsCards() const noexcept {

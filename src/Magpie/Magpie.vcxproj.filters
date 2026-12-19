@@ -31,9 +31,6 @@
     <ClCompile Include="AutoStartHelper.cpp">
       <Filter>Helpers</Filter>
     </ClCompile>
-    <ClCompile Include="EffectsService.cpp">
-      <Filter>Services</Filter>
-    </ClCompile>
     <ClCompile Include="ScalingModesService.cpp">
       <Filter>Services</Filter>
     </ClCompile>
@@ -82,6 +79,12 @@
     <ClCompile Include="Profile.cpp">
       <Filter>Models</Filter>
     </ClCompile>
+    <ClCompile Include="ExtensionService.cpp">
+      <Filter>Services</Filter>
+    </ClCompile>
+    <ClCompile Include="ExtensionHelper.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
     <ClCompile Include="ZipHelper.cpp">
       <Filter>Helpers</Filter>
     </ClCompile>
@@ -115,9 +118,6 @@
     </ClInclude>
     <ClInclude Include="ScalingMode.h">
       <Filter>Models</Filter>
-    </ClInclude>
-    <ClInclude Include="EffectsService.h">
-      <Filter>Services</Filter>
     </ClInclude>
     <ClInclude Include="ScalingModesService.h">
       <Filter>Services</Filter>
@@ -153,9 +153,6 @@
     <ClInclude Include="XamlHelper.h">
       <Filter>Helpers</Filter>
     </ClInclude>
-    <ClInclude Include="resource.h">
-      <Filter>Resources</Filter>
-    </ClInclude>
     <ClInclude Include="AdaptersService.h">
       <Filter>Services</Filter>
     </ClInclude>
@@ -166,6 +163,16 @@
       <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="BorderlessWindow.h" />
+    <ClInclude Include="ExtensionService.h">
+      <Filter>Services</Filter>
+    </ClInclude>
+    <ClInclude Include="MagpieExtApi.h" />
+    <ClInclude Include="Extension.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="ExtensionHelper.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
     <ClInclude Include="ZipHelper.h">
       <Filter>Helpers</Filter>
     </ClInclude>
@@ -276,9 +283,22 @@
     <None Include="BoolToObjectConverter.idl">
       <Filter>Converters</Filter>
     </None>
+    <None Include="res\BT2020_G24.icc">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="ExtensionsViewModel.idl">
+      <Filter>ViewModels</Filter>
+    </None>
+    <None Include="InfoGrid.idl">
+      <Filter>Controls</Filter>
+    </None>
     <None Include="SettingsCardPanel.idl">
       <Filter>Controls</Filter>
     </None>
+    <None Include="ImageEncoderOptionItem.idl">
+      <Filter>ViewModels</Filter>
+    </None>
+    <None Include="SliderToolTipValueConverter.idl" />
   </ItemGroup>
   <ItemGroup>
     <Page Include="HomePage.xaml">
@@ -332,10 +352,19 @@
     <Page Include="DeleteConfirmationFlyoutContent.xaml">
       <Filter>Controls</Filter>
     </Page>
+    <Page Include="ExtensionsPage.xaml">
+      <Filter>Pages</Filter>
+    </Page>
+    <Page Include="InfoGrid.xaml">
+      <Filter>Controls</Filter>
+    </Page>
     <Page Include="SettingsGroup.xaml">
       <Filter>Controls</Filter>
     </Page>
     <Page Include="KeyVisual.xaml">
+      <Filter>Controls</Filter>
+    </Page>
+    <Page Include="DetailedComboBoxItem.xaml">
       <Filter>Controls</Filter>
     </Page>
   </ItemGroup>
@@ -414,7 +443,7 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Magpie.ico">
+    <Image Include="res\Magpie.ico">
       <Filter>Resources</Filter>
     </Image>
   </ItemGroup>
