@@ -24,6 +24,9 @@ SamplerState sam : register(s0);
 #ifdef MP_TONEMAPPING
 
 static const float CHROMA_DIST_THRESHOLD = 0.8;
+static const float3 ACES_RGC_THR = float3(0.815, 0.803, 0.880);
+static const float ACES_RGC_PWR = 1.2;
+static const float3 ACES_RGC_SCL = float3(0.32730242, 0.28593797, 0.14682106);
 
 float3 Tonemapping(float3 color) {
 	float maxC = asfloat(maxChromaDist);
@@ -31,12 +34,14 @@ float3 Tonemapping(float3 color) {
 	if (maxC > 1.0 + 1e-3) {
 		float maxChannel = max(color.r, max(color.g, color.b));
 		float3 distance = maxChannel - color;
-        float3 distanceRatio = distance / max(maxChannel, 1e-6);
+		float3 distanceRatio = distance / max(maxChannel, 1e-6);
 		
-        if (any(distanceRatio >= CHROMA_DIST_THRESHOLD)) {
-            float3 newRatio = distanceRatio * (1 + distanceRatio / (maxC * maxC)) / (distanceRatio + 1);
-            color = maxChannel * (1 - newRatio);
-		}
+        float3 distanceRatioDelta = distanceRatio - ACES_RGC_THR;
+        float3 maxC3 = maxC - ACES_RGC_THR;
+		//float3 newRatio = ACES_RGC_THR + distanceRatioDelta * (1 - ACES_RGC_THR + distanceRatioDelta * (1 - ACES_RGC_THR) * (1 - ACES_RGC_THR) / (maxC3 * maxC3)) / (distanceRatioDelta + 1 - ACES_RGC_THR);
+        float3 newRatio = ACES_RGC_THR + distanceRatioDelta / pow(1.0 + pow(max(distanceRatioDelta / ACES_RGC_SCL, 1e-7), ACES_RGC_PWR), 1.0 / ACES_RGC_PWR);
+        newRatio = lerp(distanceRatio, newRatio, step(ACES_RGC_THR, distanceRatio));
+		color = maxChannel * (1 - newRatio);
 	}
 	
 #ifdef MP_TONEMAPPING_HDR
