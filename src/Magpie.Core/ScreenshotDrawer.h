@@ -51,7 +51,7 @@ public:
 	void OnProducerFrameCompleted(uint64_t fenceValue) noexcept;
 
 private:
-	HRESULT _InitializeMaxLuminanceRootSignature() noexcept;
+	HRESULT _InitializeStatisticsRootSignature() noexcept;
 
 	HRESULT _InitializeScreenshotRootSignature(bool needTonemapping) noexcept;
 
@@ -79,8 +79,8 @@ private:
 		// 由于导出是异步的需要备份 colorInfo
 		ColorInfo colorInfo;
 
-		// 色调映射时用于存储最大亮度
-		winrt::com_ptr<D3D12MA::Allocation> maxLuminanceBufferAllocation;
+		// 色调映射时用于存储最大色度和亮度
+		winrt::com_ptr<D3D12MA::Allocation> statisticsBufferAllocation;
 		// 用于把要导出的纹理转换为 R16G16B16_UNORM 格式
 		winrt::com_ptr<D3D12MA::Allocation> rgbBufferAllocation;
 		uint32_t descriptorBaseOffset = UINT_MAX;
@@ -94,8 +94,8 @@ private:
 	};
 	SmallVector<_ScreenshotData, 0> _screenshotDatas;
 
-	winrt::com_ptr<ID3D12RootSignature> _maxLuminanceRootSignature;
-	winrt::com_ptr<ID3D12PipelineState> _maxLuminancePSO;
+	winrt::com_ptr<ID3D12RootSignature> _statisticsRootSignature;
+	winrt::com_ptr<ID3D12PipelineState> _statisticsPSO;
 	winrt::com_ptr<ID3D12RootSignature> _screenshotRootSignature;
 	winrt::com_ptr<ID3D12PipelineState> _screenshotPSO;
 

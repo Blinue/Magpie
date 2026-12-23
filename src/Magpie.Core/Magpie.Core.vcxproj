@@ -162,7 +162,10 @@
     <FxCompile Include="shaders\CatmullRomCS.hlsl">
       <ShaderType>Compute</ShaderType>
     </FxCompile>
-    <FxCompile Include="shaders\MaxLuminanceCS.hlsl">
+    <FxCompile Include="shaders\ScreenshotCS_Tonemapping_WCG.hlsl" >
+      <ShaderType>Compute</ShaderType>
+    </FxCompile>
+    <FxCompile Include="shaders\StatisticsCS.hlsl">
       <ShaderType>Compute</ShaderType>
     </FxCompile>
     <FxCompile Include="shaders\ScreenshotCS.hlsl">
@@ -210,10 +213,13 @@
     <FxCompile Include="shaders\ScreenshotCS_HDR.hlsl">
       <ShaderType>Compute</ShaderType>
     </FxCompile>
-    <FxCompile Include="shaders\ScreenshotCS_Tonemapping.hlsl">
+    <FxCompile Include="shaders\ScreenshotCS_Tonemapping_HDR.hlsl">
       <ShaderType>Compute</ShaderType>
     </FxCompile>
     <FxCompile Include="shaders\ScreenshotCS_WCG.hlsl">
+      <ShaderType>Compute</ShaderType>
+    </FxCompile>
+    <FxCompile Include="shaders\StatisticsCS_NoLuminance.hlsl">
       <ShaderType>Compute</ShaderType>
     </FxCompile>
   </ItemGroup>

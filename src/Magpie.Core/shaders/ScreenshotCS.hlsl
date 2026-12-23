@@ -10,7 +10,8 @@ cbuffer RootConstants : register(b0) {
 };
 
 #ifdef MP_TONEMAPPING
-cbuffer TonemappingConstants : register(b1) {
+cbuffer StatisticsConstants : register(b1) {
+	uint maxChromaDist;
 	uint maxLuminace;
 };
 #endif
@@ -22,9 +23,33 @@ SamplerState sam : register(s0);
 
 #ifdef MP_TONEMAPPING
 
-float3 Tonemapping(float3 color, float maxL) {
-	// reinhard
-    return color * (1 + color * sdrWhiteLevel / (maxL * maxL)) / (color + sdrWhiteLevel);
+static const float CHROMA_DIST_THRESHOLD = 0.8;
+
+float3 Tonemapping(float3 color) {
+	float maxC = asfloat(maxChromaDist);
+	// 存在 sRGB 外的颜色时才执行色调映射
+	if (maxC > 1.0 + 1e-3) {
+		float maxChannel = max(color.r, max(color.g, color.b));
+		float3 distance = maxChannel - color;
+        float3 distanceRatio = distance / max(maxChannel, 1e-6);
+		
+        if (any(distanceRatio >= CHROMA_DIST_THRESHOLD)) {
+            float3 newRatio = distanceRatio * (1 + distanceRatio / (maxC * maxC)) / (distanceRatio + 1);
+            color = maxChannel * (1 - newRatio);
+		}
+	}
+	
+#ifdef MP_TONEMAPPING_HDR
+	float maxL = asfloat(maxLuminace);
+	if (maxL > sdrWhiteLevel) {
+		// reinhard
+		color *= (1 + color * sdrWhiteLevel / (maxL * maxL)) / (color + sdrWhiteLevel);
+	} else {
+		color /= sdrWhiteLevel;
+	}
+#endif
+	
+	return color;
 }
 #endif
 
@@ -43,14 +68,7 @@ float3 PQFromLinear(float3 value) {
 
 float3 ProcessPixel(float3 color) {
 #ifdef MP_TONEMAPPING
-	float maxL = asfloat(maxLuminace);
-	// 不会产生分歧
-	[branch]
-	if (maxL > sdrWhiteLevel) {
-		color = Tonemapping(color, maxL);
-	} else {
-		color /= sdrWhiteLevel;
-	}
+	color = Tonemapping(color);
 #endif
 	
 #if defined(MP_WCG) || defined(MP_HDR)
@@ -93,7 +111,7 @@ void main(uint3 tid : SV_GroupThreadID, uint3 gid : SV_GroupID) {
 	uint2 gxy = (gid.xy << uint2(6, 2)) + (tid.xy << 1);
 	
 	// 如果宽度越界会把数据写入到错误的位置，高度越界则无关紧要
-    if (gxy.x >= texWidth) {
+	if (gxy.x >= texWidth) {
 		return;
 	}
 	

@@ -366,10 +366,14 @@
     <FxCompile Include="shaders\ScreenshotCS_WCG.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="shaders\MaxLuminanceCS.hlsl">
+    <FxCompile Include="shaders\StatisticsCS.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="shaders\ScreenshotCS_Tonemapping.hlsl">
+    <FxCompile Include="shaders\StatisticsCS_NoLuminance.hlsl" />
+    <FxCompile Include="shaders\ScreenshotCS_Tonemapping_HDR.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="shaders\ScreenshotCS_Tonemapping_WCG.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
   </ItemGroup>

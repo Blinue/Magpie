@@ -30,6 +30,14 @@ float3 DecodeSrgb(float3 c) {
     return lerp(c * j.y, pow(c * k.x + k.y, j.z), step(j.x, c));
 }
 
+// 计算 linear sRGB 亮度
 float GetLuminance(float3 c) {
 	return dot(float3(0.2126, 0.7152, 0.0722), c);
+}
+
+// 计算颜色各通道距基准的归一化距离，值越大说明颜色越饱和，大于 1 表示超出 sRGB 范围
+float GetChromaDist(float3 c) {
+	float m = max(c.r, max(c.g, c.b));
+	float3 d = (m - c) / max(m, 1e-6);
+	return max(d.r, max(d.g, d.b));
 }

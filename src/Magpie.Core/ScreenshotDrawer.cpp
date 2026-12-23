@@ -1,25 +1,29 @@
 #include "pch.h"
+#include "ScreenshotDrawer.h"
 #include "CommandContext.h"
+#include "DebugInfo.h"
 #include "DescriptorHeap.h"
 #include "DirectXHelper.h"
-#include "DebugInfo.h"
 #include "EffectDrawerBase.h"
 #include "GpuResourceManager.h"
 #include "ImageEncoderFactory.h"
 #include "LocalizationService.h"
 #include "ScalingWindow.h"
-#include "ScreenshotDrawer.h"
 #include "ScreenshotFilenameTemplateHelper.h"
-#include "shaders/MaxLuminanceCS.h"
-#include "shaders/MaxLuminanceCS_SM5.h"
 #include "shaders/ScreenshotCS.h"
 #include "shaders/ScreenshotCS_HDR.h"
 #include "shaders/ScreenshotCS_HDR_SM5.h"
 #include "shaders/ScreenshotCS_SM5.h"
-#include "shaders/ScreenshotCS_Tonemapping.h"
-#include "shaders/ScreenshotCS_Tonemapping_SM5.h"
+#include "shaders/ScreenshotCS_Tonemapping_HDR.h"
+#include "shaders/ScreenshotCS_Tonemapping_HDR_SM5.h"
+#include "shaders/ScreenshotCS_Tonemapping_WCG.h"
+#include "shaders/ScreenshotCS_Tonemapping_WCG_SM5.h"
 #include "shaders/ScreenshotCS_WCG.h"
 #include "shaders/ScreenshotCS_WCG_SM5.h"
+#include "shaders/StatisticsCS.h"
+#include "shaders/StatisticsCS_NoLuminance.h"
+#include "shaders/StatisticsCS_NoLuminance_SM5.h"
+#include "shaders/StatisticsCS_SM5.h"
 #include "TextureHelper.h"
 #include "Win32Helper.h"
 
@@ -173,6 +177,7 @@ void ScreenshotDrawer::OnColorInfoChanged(const ColorInfo& colorInfo) noexcept {
 	_colorInfo = colorInfo;
 
 	if (colorInfo.kind != oldKind) {
+		_statisticsPSO = nullptr;
 		_screenshotPSO = nullptr;
 	}
 }
@@ -308,7 +313,7 @@ static TakeScreenshotResult ExportScreenshot(
 
 	if (textureFormat == EffectTextureFormat::UNKNOWN) {
 		HRESULT hr = S_OK;
-		uint32_t period = Measure([&] {
+		uint32_t time = Measure([&] {
 			hr = ImageEncoderFactory::Get().EncodeImage(
 				options.screenshotEncoderId,
 				options.screenshotEncoderParams,
@@ -321,8 +326,7 @@ static TakeScreenshotResult ExportScreenshot(
 		});
 		if (SUCCEEDED(hr)) {
 			Logger::Get().Info(fmt::format("编码 {} 用时 {:.3f}ms",
-				StrHelper::UTF16ToUTF8(screenshotFileName), period / 1000.0));
-			OutputDebugString(fmt::format(L"{}ms", period / 1000.0).c_str());
+				StrHelper::UTF16ToUTF8(screenshotFileName), time / 1000.0));
 		} else {
 			Logger::Get().ComError(StrHelper::Concat("ImageEncoderFactory::EncodeImage(id=\"",
 				options.screenshotEncoderId, "\") 失败"), hr);
@@ -352,26 +356,26 @@ void ScreenshotDrawer::OnProducerFrameCompleted(uint64_t fenceValue) noexcept {
 			ID3D12Resource* readbackBuffer = curData.debugReadbackBufferAllocation->GetResource();
 
 			void* pData;
-			CD3DX12_RANGE range(0, curData.maxLuminanceBufferAllocation ?
-				3 * sizeof(UINT64) + sizeof(UINT32) : 2 * sizeof(UINT64));
 			HRESULT hr = readbackBuffer->Map(0, nullptr, &pData);
 			if (SUCCEEDED(hr)) {
 				UINT64* timestampes = (UINT64*)pData;
 
 				DebugInfo& debugInfo = DebugInfo::Get();
 
-				if (curData.maxLuminanceBufferAllocation) {
+				if (curData.statisticsBufferAllocation) {
 					debugInfo.ssFindMaxLuminaceTiming =
 						float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
 					debugInfo.ssPackTiming = float(timestampes[2] - timestampes[1]) / _debugTimestampFrequency;
-					debugInfo.ssMaxLuminace = *(float*)(timestampes + 3);
+					debugInfo.ssMaxChromaDist = *(float*)(timestampes + 3);
+					debugInfo.ssMaxLuminace = *((float*)(timestampes + 3) + 1);
 				} else {
 					debugInfo.ssFindMaxLuminaceTiming = 0.0f;
 					debugInfo.ssPackTiming = float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
+					debugInfo.ssMaxChromaDist = 0.0f;
 					debugInfo.ssMaxLuminace = 0.0f;
 				}
 
-				range = {};
+				CD3DX12_RANGE range = {};
 				readbackBuffer->Unmap(0, &range);
 			} else {
 				Logger::Get().ComError("ID3D12Resource::Map 失败", hr);
@@ -462,7 +466,7 @@ void ScreenshotDrawer::OnProducerFrameCompleted(uint64_t fenceValue) noexcept {
 	}
 }
 
-HRESULT ScreenshotDrawer::_InitializeMaxLuminanceRootSignature() noexcept {
+HRESULT ScreenshotDrawer::_InitializeStatisticsRootSignature() noexcept {
 	winrt::com_ptr<ID3DBlob> signature;
 
 	CD3DX12_DESCRIPTOR_RANGE1 srvRange(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0, 0,
@@ -490,7 +494,7 @@ HRESULT ScreenshotDrawer::_InitializeMaxLuminanceRootSignature() noexcept {
 		}
 	};
 
-	// 线性采样使得可以采样四个像素的平均值，即大幅提高性能又可消除亮点。另外边界外返回黑色
+	// 线性采样使得可以采样四个像素的平均值，即大幅提高性能又可消除杂点。另外边界外返回黑色
 	// 以避免边界处的亮点被放大。
 	D3D12_STATIC_SAMPLER_DESC samplerDesc = {
 		.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
@@ -519,7 +523,7 @@ HRESULT ScreenshotDrawer::_InitializeMaxLuminanceRootSignature() noexcept {
 		0,
 		signature->GetBufferPointer(),
 		signature->GetBufferSize(),
-		IID_PPV_ARGS(&_maxLuminanceRootSignature)
+		IID_PPV_ARGS(&_statisticsRootSignature)
 	);
 	if (FAILED(hr)) {
 		Logger::Get().ComError("CreateRootSignature 失败", hr);
@@ -627,7 +631,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 	auto& descriptorHeap = _d3d12Context->GetDescriptorHeap();
 
 	const bool needTonemapping = !ScalingWindow::Get().Options().IsAdvancedColorScreenshot() &&
-		_colorInfo.kind == winrt::AdvancedColorKind::HighDynamicRange;
+		_colorInfo.kind != winrt::AdvancedColorKind::StandardDynamicRange;
 
 	_ScreenshotData& curData = _screenshotDatas.emplace_back();
 
@@ -641,10 +645,10 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 
 #ifdef MP_DEBUG_INFO
 	{
-		// 3 个时间戳 + 最大亮度
+		// 3 个时间戳 + 统计信息
 		HRESULT hr = gpuResourceManager.CreateBuffer(
 			D3D12_HEAP_TYPE_READBACK,
-			3 * sizeof(UINT64) + sizeof(UINT32),
+			3 * sizeof(UINT64) + 2 * sizeof(UINT32),
 			D3D12_RESOURCE_FLAG_NONE,
 			D3D12_RESOURCE_STATE_COPY_DEST,
 			curData.debugReadbackBufferAllocation.put()
@@ -656,14 +660,14 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 	}
 #endif
 
-	// 需要色调映射时需要为用于存储最大亮度的临时缓冲区
+	// 色调映射需要临时缓冲区
 	if (needTonemapping) {
 		HRESULT hr = gpuResourceManager.CreateBuffer(
 			D3D12_HEAP_TYPE_DEFAULT,
 			D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT,
 			D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
 			D3D12_RESOURCE_STATE_COMMON,
-			curData.maxLuminanceBufferAllocation.put(),
+			curData.statisticsBufferAllocation.put(),
 			// 置零
 			true
 		);
@@ -737,32 +741,42 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 #endif
 
 	if (needTonemapping) {
-		if (!_maxLuminanceRootSignature) {
-			hr = _InitializeMaxLuminanceRootSignature();
+		if (!_statisticsRootSignature) {
+			hr = _InitializeStatisticsRootSignature();
 			if (FAILED(hr)) {
-				Logger::Get().ComError("_InitializeScreenshotRootSignature 失败", hr);
+				Logger::Get().ComError("_InitializeStatisticsRootSignature 失败", hr);
 				return hr;
 			}
 		}
 		
-		computeContext.SetRootSignature(_maxLuminanceRootSignature.get());
+		computeContext.SetRootSignature(_statisticsRootSignature.get());
 
-		if (!_maxLuminancePSO) {
+		if (!_statisticsPSO) {
 			bool isSM6Supported = _d3d12Context->GetShaderModel() >= D3D_SHADER_MODEL_6_0;
 
+			D3D12_SHADER_BYTECODE psByteCode;
+			if (_colorInfo.kind == winrt::AdvancedColorKind::WideColorGamut) {
+				psByteCode = DirectXHelper::SelectShader(
+					isSM6Supported, StatisticsCS_NoLuminance, StatisticsCS_NoLuminance_SM5);
+			} else {
+				assert(_colorInfo.kind == winrt::AdvancedColorKind::HighDynamicRange);
+				psByteCode = DirectXHelper::SelectShader(
+					isSM6Supported, StatisticsCS, StatisticsCS_SM5);
+			}
+
 			D3D12_COMPUTE_PIPELINE_STATE_DESC psoDesc = {
-				.pRootSignature = _maxLuminanceRootSignature.get(),
-				.CS = DirectXHelper::SelectShader(isSM6Supported, MaxLuminanceCS, MaxLuminanceCS_SM5)
+				.pRootSignature = _statisticsRootSignature.get(),
+				.CS = psByteCode
 			};
 			hr = _d3d12Context->GetDevice()->CreateComputePipelineState(
-				&psoDesc, IID_PPV_ARGS(&_maxLuminancePSO));
+				&psoDesc, IID_PPV_ARGS(&_statisticsPSO));
 			if (FAILED(hr)) {
 				Logger::Get().ComError("CreateComputePipelineState 失败", hr);
 				return hr;
 			}
 		}
 
-		computeContext.SetPipelineState(_maxLuminancePSO.get());
+		computeContext.SetPipelineState(_statisticsPSO.get());
 
 		{
 			DirectXHelper::Constant32 constants[] = {
@@ -776,7 +790,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 			1, curData.hasSRV ? curData.descriptorBaseOffset : textureSrvOffset);
 
 		computeContext.SetRootUnorderedAccessView(
-			2, curData.maxLuminanceBufferAllocation->GetResource()->GetGPUVirtualAddress());
+			2, curData.statisticsBufferAllocation->GetResource()->GetGPUVirtualAddress());
 
 		constexpr uint32_t BLOCK_SIZE = 32;
 		computeContext.Dispatch(
@@ -787,7 +801,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 #ifdef MP_DEBUG_INFO
 		// 由于 DATA_STATIC 的限制必须在转为 VERTEX_AND_CONSTANT_BUFFER 状态前复制
 		computeContext.InsertTransitionBarrier(
-			curData.maxLuminanceBufferAllocation->GetResource(),
+			curData.statisticsBufferAllocation->GetResource(),
 			D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
 			D3D12_RESOURCE_STATE_COPY_SOURCE
 		);
@@ -795,19 +809,19 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		computeContext.CopyBufferRegion(
 			curData.debugReadbackBufferAllocation->GetResource(),
 			3 * sizeof(UINT64),
-			curData.maxLuminanceBufferAllocation->GetResource(),
+			curData.statisticsBufferAllocation->GetResource(),
 			0,
-			4
+			8
 		);
 
 		computeContext.InsertTransitionBarrier(
-			curData.maxLuminanceBufferAllocation->GetResource(),
+			curData.statisticsBufferAllocation->GetResource(),
 			D3D12_RESOURCE_STATE_COPY_SOURCE,
 			D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER
 		);
 #else
 		computeContext.InsertTransitionBarrier(
-			curData.maxLuminanceBufferAllocation->GetResource(),
+			curData.statisticsBufferAllocation->GetResource(),
 			D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
 			D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER
 		);
@@ -828,8 +842,9 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 	computeContext.SetRootSignature(_screenshotRootSignature.get());
 
 	if (!_screenshotPSO) {
-		D3D12_SHADER_BYTECODE psByteCode;
 		bool isSM6Supported = _d3d12Context->GetShaderModel() >= D3D_SHADER_MODEL_6_0;
+
+		D3D12_SHADER_BYTECODE psByteCode;
 		if (_colorInfo.kind == winrt::AdvancedColorKind::StandardDynamicRange) {
 			psByteCode = DirectXHelper::SelectShader(
 				isSM6Supported, ScreenshotCS, ScreenshotCS_SM5);
@@ -838,8 +853,13 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 				psByteCode = DirectXHelper::SelectShader(
 					isSM6Supported, ScreenshotCS_WCG, ScreenshotCS_WCG_SM5);
 			} else {
-				psByteCode = DirectXHelper::SelectShader(
-					isSM6Supported, ScreenshotCS, ScreenshotCS_SM5);
+				if (needTonemapping) {
+					psByteCode = DirectXHelper::SelectShader(
+						isSM6Supported, ScreenshotCS_Tonemapping_WCG, ScreenshotCS_Tonemapping_WCG_SM5);
+				} else {
+					psByteCode = DirectXHelper::SelectShader(
+						isSM6Supported, ScreenshotCS, ScreenshotCS_SM5);
+				}
 			}
 		} else {
 			if (ScalingWindow::Get().Options().IsAdvancedColorScreenshot()) {
@@ -847,7 +867,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 					isSM6Supported, ScreenshotCS_HDR, ScreenshotCS_HDR_SM5);
 			} else {
 				psByteCode = DirectXHelper::SelectShader(
-					isSM6Supported, ScreenshotCS_Tonemapping, ScreenshotCS_Tonemapping_SM5);
+					isSM6Supported, ScreenshotCS_Tonemapping_HDR, ScreenshotCS_Tonemapping_HDR_SM5);
 			}
 		}
 
@@ -884,7 +904,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 	uint32_t rootParameterIndex;
 	if (needTonemapping) {
 		computeContext.SetRootConstantBufferView(
-			1, curData.maxLuminanceBufferAllocation->GetResource()->GetGPUVirtualAddress());
+			1, curData.statisticsBufferAllocation->GetResource()->GetGPUVirtualAddress());
 		rootParameterIndex = 2;
 	} else {
 		rootParameterIndex = 1;
