@@ -68,7 +68,9 @@ struct DebugInfo : Singleton<DebugInfo> {
 	// 制作颜色数据缓冲区的着色器的用时
 	float ssPackTiming = 0.0f;
 	// 统计出的最大色度偏移比例
-	float ssMaxChromaDist = 0.0f;
+	float ssMaxRRatio = 0.0f;
+	float ssMaxGRatio = 0.0f;
+	float ssMaxBRatio = 0.0f;
 	// 统计出的最大亮度
 	float ssMaxLuminace = 0.0f;
 

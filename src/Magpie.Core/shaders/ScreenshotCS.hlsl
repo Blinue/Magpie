@@ -1,18 +1,18 @@
 #include "Common.hlsli"
-
+#define MP_TONEMAPPING
 cbuffer RootConstants : register(b0) {
 	uint texWidth;
 	uint rowPitch;
 	float2 inputPt;
-#ifdef MP_TONEMAPPING
+#ifdef MP_TONEMAPPING_HDR
 	float sdrWhiteLevel;
 #endif
 };
 
 #ifdef MP_TONEMAPPING
 cbuffer StatisticsConstants : register(b1) {
-	uint maxChromaDist;
-	uint maxLuminace;
+	uint3 maxColorRatioUInt;
+	uint maxLuminaceUInt;
 };
 #endif
 
@@ -23,31 +23,39 @@ SamplerState sam : register(s0);
 
 #ifdef MP_TONEMAPPING
 
-static const float CHROMA_DIST_THRESHOLD = 0.8;
 static const float3 ACES_RGC_THR = float3(0.815, 0.803, 0.880);
 static const float ACES_RGC_PWR = 1.2;
-static const float3 ACES_RGC_SCL = float3(0.32730242, 0.28593797, 0.14682106);
 
 float3 Tonemapping(float3 color) {
-	float maxC = asfloat(maxChromaDist);
+	float3 maxColorRatio = asfloat(maxColorRatioUInt);
 	// 存在 sRGB 外的颜色时才执行色调映射
-	if (maxC > 1.0 + 1e-3) {
-		float maxChannel = max(color.r, max(color.g, color.b));
-		float3 distance = maxChannel - color;
-		float3 distanceRatio = distance / max(maxChannel, 1e-6);
+	if (any(maxColorRatio > 1.0 + 1e-3)) {
+		// ACES Reference Gamut Compression
+		// https://docs.acescentral.com/rgc/specification
 		
-        float3 distanceRatioDelta = distanceRatio - ACES_RGC_THR;
-        float3 maxC3 = maxC - ACES_RGC_THR;
-		//float3 newRatio = ACES_RGC_THR + distanceRatioDelta * (1 - ACES_RGC_THR + distanceRatioDelta * (1 - ACES_RGC_THR) * (1 - ACES_RGC_THR) / (maxC3 * maxC3)) / (distanceRatioDelta + 1 - ACES_RGC_THR);
-        float3 newRatio = ACES_RGC_THR + distanceRatioDelta / pow(1.0 + pow(max(distanceRatioDelta / ACES_RGC_SCL, 1e-7), ACES_RGC_PWR), 1.0 / ACES_RGC_PWR);
-        newRatio = lerp(distanceRatio, newRatio, step(ACES_RGC_THR, distanceRatio));
-		color = maxChannel * (1 - newRatio);
+		// step 2
+		float a = max(color.r, max(color.g, color.b));
+		
+		// step 3
+		float absA = abs(a);
+		float3 dn = absA < 1e-6 ? 0 : (a - color) / absA;
+		
+		// step 4
+		float3 num = maxColorRatio - ACES_RGC_THR;
+		float3 s = num / pow(pow((1 - ACES_RGC_THR) / num, -ACES_RGC_PWR) - 1, 1.0 / ACES_RGC_PWR);
+		float3 dnDelta = dn - ACES_RGC_THR;
+		float3 dp = pow(dnDelta / s, ACES_RGC_PWR);
+		float3 dc = ACES_RGC_THR + dnDelta / pow(1.0 + dp, 1.0 / ACES_RGC_PWR);
+		dc = lerp(dn, dc, step(ACES_RGC_THR, dn));
+		
+		// step5
+		color = a - dc * absA;
 	}
 	
 #ifdef MP_TONEMAPPING_HDR
-	float maxL = asfloat(maxLuminace);
-	if (maxL > sdrWhiteLevel) {
-		// reinhard
+	float maxL = asfloat(maxLuminaceUInt);
+	if (maxL > sdrWhiteLevel + 1e-3) {
+		// extended reinhard
 		color *= (1 + color * sdrWhiteLevel / (maxL * maxL)) / (color + sdrWhiteLevel);
 	} else {
 		color /= sdrWhiteLevel;

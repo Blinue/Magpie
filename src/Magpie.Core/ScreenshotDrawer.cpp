@@ -366,12 +366,16 @@ void ScreenshotDrawer::OnProducerFrameCompleted(uint64_t fenceValue) noexcept {
 					debugInfo.ssFindMaxLuminaceTiming =
 						float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
 					debugInfo.ssPackTiming = float(timestampes[2] - timestampes[1]) / _debugTimestampFrequency;
-					debugInfo.ssMaxChromaDist = *(float*)(timestampes + 3);
-					debugInfo.ssMaxLuminace = *((float*)(timestampes + 3) + 1);
+					debugInfo.ssMaxRRatio = *(float*)(timestampes + 3);
+					debugInfo.ssMaxGRatio = *(float*)(timestampes + 4);
+					debugInfo.ssMaxBRatio = *(float*)(timestampes + 5);
+					debugInfo.ssMaxLuminace = *((float*)(timestampes + 5) + 1);
 				} else {
 					debugInfo.ssFindMaxLuminaceTiming = 0.0f;
 					debugInfo.ssPackTiming = float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
-					debugInfo.ssMaxChromaDist = 0.0f;
+					debugInfo.ssMaxRRatio = 0.0f;
+					debugInfo.ssMaxGRatio = 0.0f;
+					debugInfo.ssMaxBRatio = 0.0f;
 					debugInfo.ssMaxLuminace = 0.0f;
 				}
 
@@ -648,7 +652,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		// 3 个时间戳 + 统计信息
 		HRESULT hr = gpuResourceManager.CreateBuffer(
 			D3D12_HEAP_TYPE_READBACK,
-			3 * sizeof(UINT64) + 2 * sizeof(UINT32),
+			3 * sizeof(UINT64) + 4 * sizeof(UINT32),
 			D3D12_RESOURCE_FLAG_NONE,
 			D3D12_RESOURCE_STATE_COPY_DEST,
 			curData.debugReadbackBufferAllocation.put()
@@ -811,7 +815,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 			3 * sizeof(UINT64),
 			curData.statisticsBufferAllocation->GetResource(),
 			0,
-			8
+			4 * sizeof(UINT)
 		);
 
 		computeContext.InsertTransitionBarrier(
