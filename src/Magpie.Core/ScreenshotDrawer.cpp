@@ -367,9 +367,9 @@ void ScreenshotDrawer::OnProducerFrameCompleted(uint64_t fenceValue) noexcept {
 						float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
 					debugInfo.ssPackTiming = float(timestampes[2] - timestampes[1]) / _debugTimestampFrequency;
 					debugInfo.ssMaxRRatio = *(float*)(timestampes + 3);
-					debugInfo.ssMaxGRatio = *(float*)(timestampes + 4);
-					debugInfo.ssMaxBRatio = *(float*)(timestampes + 5);
-					debugInfo.ssMaxLuminace = *((float*)(timestampes + 5) + 1);
+					debugInfo.ssMaxGRatio = *((float*)(timestampes + 3) + 1);
+					debugInfo.ssMaxBRatio = *((float*)(timestampes + 3) + 2);
+					debugInfo.ssMaxLuminace = *((float*)(timestampes + 3) + 3);
 				} else {
 					debugInfo.ssFindMaxLuminaceTiming = 0.0f;
 					debugInfo.ssPackTiming = float(timestampes[1] - timestampes[0]) / _debugTimestampFrequency;
@@ -652,10 +652,11 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 		// 3 个时间戳 + 统计信息
 		HRESULT hr = gpuResourceManager.CreateBuffer(
 			D3D12_HEAP_TYPE_READBACK,
-			3 * sizeof(UINT64) + 4 * sizeof(UINT32),
+			3 * sizeof(UINT64) + 4 * sizeof(float),
 			D3D12_RESOURCE_FLAG_NONE,
 			D3D12_RESOURCE_STATE_COPY_DEST,
-			curData.debugReadbackBufferAllocation.put()
+			curData.debugReadbackBufferAllocation.put(),
+			true
 		);
 		if (FAILED(hr)) {
 			Logger::Get().ComError("GpuResourceManager::CreateBuffer 失败", hr);
@@ -815,7 +816,7 @@ HRESULT ScreenshotDrawer::_DrawImpl(
 			3 * sizeof(UINT64),
 			curData.statisticsBufferAllocation->GetResource(),
 			0,
-			4 * sizeof(UINT)
+			4 * sizeof(float)
 		);
 
 		computeContext.InsertTransitionBarrier(

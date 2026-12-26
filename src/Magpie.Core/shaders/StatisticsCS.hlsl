@@ -86,11 +86,11 @@ void main(uint3 tid : SV_GroupThreadID, uint3 gid : SV_GroupID) {
 	
 	if (tid.x == 0) {
 		uint unused;
-		outputBuffer.InterlockedMax(0u, groupMaxRRatio, unused);
-		outputBuffer.InterlockedMax(1u, groupMaxGRatio, unused);
-		outputBuffer.InterlockedMax(2u, groupMaxBRatio, unused);
+        outputBuffer.InterlockedMax(0u, groupMaxRRatio, unused);
+        outputBuffer.InterlockedMax(4u, groupMaxGRatio, unused);
+		outputBuffer.InterlockedMax(8u, groupMaxBRatio, unused);
 #ifndef MP_NO_LUMINANCE
-		outputBuffer.InterlockedMax(3u, groupMaxL, unused);
+		outputBuffer.InterlockedMax(12u, groupMaxL, unused);
 #endif
 	}
 }

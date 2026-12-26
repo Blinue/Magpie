@@ -1,5 +1,5 @@
 #include "Common.hlsli"
-#define MP_TONEMAPPING
+
 cbuffer RootConstants : register(b0) {
 	uint texWidth;
 	uint rowPitch;
@@ -11,8 +11,8 @@ cbuffer RootConstants : register(b0) {
 
 #ifdef MP_TONEMAPPING
 cbuffer StatisticsConstants : register(b1) {
-	uint3 maxColorRatioUInt;
-	uint maxLuminaceUInt;
+	float3 maxColorRatio;
+	float maxLuminace;
 };
 #endif
 
@@ -27,7 +27,6 @@ static const float3 ACES_RGC_THR = float3(0.815, 0.803, 0.880);
 static const float ACES_RGC_PWR = 1.2;
 
 float3 Tonemapping(float3 color) {
-	float3 maxColorRatio = asfloat(maxColorRatioUInt);
 	// 存在 sRGB 外的颜色时才执行色调映射
 	if (any(maxColorRatio > 1.0 + 1e-3)) {
 		// ACES Reference Gamut Compression
@@ -42,21 +41,23 @@ float3 Tonemapping(float3 color) {
 		
 		// step 4
 		float3 num = maxColorRatio - ACES_RGC_THR;
-		float3 s = num / pow(pow((1 - ACES_RGC_THR) / num, -ACES_RGC_PWR) - 1, 1.0 / ACES_RGC_PWR);
-		float3 dnDelta = dn - ACES_RGC_THR;
-		float3 dp = pow(dnDelta / s, ACES_RGC_PWR);
+		float3 s = num / pow(
+			pow((1 - ACES_RGC_THR) / num, -ACES_RGC_PWR) - 1,
+			1.0 / ACES_RGC_PWR
+		);
+        float3 dnDelta = dn - ACES_RGC_THR;
+		float3 dp = pow(max(dnDelta / s, 0.0), ACES_RGC_PWR);
 		float3 dc = ACES_RGC_THR + dnDelta / pow(1.0 + dp, 1.0 / ACES_RGC_PWR);
 		dc = lerp(dn, dc, step(ACES_RGC_THR, dn));
 		
 		// step5
-		color = a - dc * absA;
-	}
+        color = a - dc * absA;
+    }
 	
 #ifdef MP_TONEMAPPING_HDR
-	float maxL = asfloat(maxLuminaceUInt);
-	if (maxL > sdrWhiteLevel + 1e-3) {
+	if (maxLuminace > sdrWhiteLevel + 1e-3) {
 		// extended reinhard
-		color *= (1 + color * sdrWhiteLevel / (maxL * maxL)) / (color + sdrWhiteLevel);
+		color *= (1 + color * sdrWhiteLevel / (maxLuminace * maxLuminace)) / (color + sdrWhiteLevel);
 	} else {
 		color /= sdrWhiteLevel;
 	}
