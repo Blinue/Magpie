@@ -29,7 +29,7 @@ jobs:
   build:
     runs-on: windows-2025-vs2026
     outputs:
-      tag: ${{ steps.tag.outputs.tag }}
+      tag: ${{ steps.build.outputs.tag }}
     strategy:
       matrix:
         platform: ['x64', 'ARM64']
