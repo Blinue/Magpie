@@ -1,14 +1,14 @@
 {
-    "version": "0.13.0",
-    "tag": "v0.13.0",
+    "version": "0.13.1",
+    "tag": "v0.13.1",
     "binary": {
         "x64": {
-            "url": "https://github.com/Blinue/Magpie/releases/download/v0.13.0/Magpie-v0.13.0-x64.zip",
-            "hash": "2ac69aef7eebf1466e3517a1b59c4ab9"
+            "url": "https://github.com/Blinue/Magpie/releases/download/v0.13.1/Magpie-v0.13.1-x64.zip",
+            "hash": "386a20d84d697728a17b6bdd782a1869"
         },
         "ARM64": {
-            "url": "https://github.com/Blinue/Magpie/releases/download/v0.13.0/Magpie-v0.13.0-ARM64.zip",
-            "hash": "57b13859bac9f034d36e44b0b4c54e1b"
+            "url": "https://github.com/Blinue/Magpie/releases/download/v0.13.1/Magpie-v0.13.1-ARM64.zip",
+            "hash": "336f677464028e2c3c12748a04d36272"
         }
     }
 }
