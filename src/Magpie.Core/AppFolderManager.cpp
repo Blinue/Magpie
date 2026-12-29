@@ -66,6 +66,10 @@ std::filesystem::path AppFolderManager::GetD3D12Dir() const noexcept {
 	return _exeDir / APP_DIR L"\\D3D12";
 }
 
+std::filesystem::path AppFolderManager::GeWARPDir() const noexcept {
+	return _exeDir / APP_DIR L"\\WARP";
+}
+
 wil::zwstring_view AppFolderManager::GetLogsDir() const noexcept {
 	return L"logs";
 }
