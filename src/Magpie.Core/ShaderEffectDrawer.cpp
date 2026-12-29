@@ -127,6 +127,7 @@ HRESULT ShaderEffectDrawer::Update(EffectDrawerState& state, EffectDebugInfo& de
 
 	if (!_drawInfo) {
 		if (!EffectsService::Get().GetTaskResult(_compilationTaskId, &_drawInfo)) {
+			Logger::Get().Error(StrHelper::Concat("编译 ", _effectInfo->name, " 失败"));
 			_error = _Error::CompilationFailed;
 			state = EffectDrawerState::Error;
 			return S_OK;
