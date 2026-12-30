@@ -20,8 +20,11 @@ public:
 
 	const EffectInfo* GetEffect(std::string_view name) noexcept;
 
+	// 如果以 string_view 传递 effectName 会触发一个奇怪的 bug: MSVC 的
+	// Release 配置下 _CompileShaderEffectAsync 中 _effectsMap.find 将失败。
+	// clang-cl 没有这个问题。
 	std::string SubmitCompileShaderEffectTask(
-		std::string_view effectName,
+		std::string effectName,
 		const phmap::flat_hash_map<std::string, float>* inlineParams,
 		D3D_SHADER_MODEL shaderModel,
 		bool isMinFloat16Supported,
@@ -45,7 +48,7 @@ private:
 	winrt::fire_and_forget _CompileShaderEffectAsync(
 		std::string effectName,
 		std::string source,
-		const phmap::flat_hash_map<std::string, float>* inlineParams,
+		phmap::flat_hash_map<std::string, float> inlineParams,
 		D3D_SHADER_MODEL shaderModel,
 		std::string cacheKey,
 		uint32_t parserFlags,
@@ -55,7 +58,7 @@ private:
 	) noexcept;
 
 	SmallVector<EffectInfo, 0> _effects;
-	phmap::flat_hash_map<std::string_view, uint32_t> _effectsMap;
+	phmap::flat_hash_map<std::string, uint32_t> _effectsMap;
 
 	// 定义在实现文件
 	struct _ShaderEffectMemCacheItem;

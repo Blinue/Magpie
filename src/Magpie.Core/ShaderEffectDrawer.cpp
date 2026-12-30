@@ -127,6 +127,7 @@ HRESULT ShaderEffectDrawer::Update(EffectDrawerState& state, EffectDebugInfo& de
 
 	if (!_drawInfo) {
 		if (!EffectsService::Get().GetTaskResult(_compilationTaskId, &_drawInfo)) {
+			Logger::Get().Error(StrHelper::Concat("编译 ", _effectInfo->name, " 失败"));
 			_error = _Error::CompilationFailed;
 			state = EffectDrawerState::Error;
 			return S_OK;
@@ -395,11 +396,12 @@ HRESULT ShaderEffectDrawer::Draw(
 			_TextureResourceData& texResData = _textureResourceDatas[sourceData.targetTexResIdx];
 			assert(texResData.state == D3D12_RESOURCE_STATE_COPY_DEST);
 
-			const ShaderEffectTextureDesc& effectTexDesc = _drawInfo->textures[sourceData.targetTexResIdx];
-			DXGI_FORMAT format = EFFECT_TEXTURE_FORMAT_PROPS[(uint32_t)effectTexDesc.format].dxgiFormat;
-
 			CD3DX12_RESOURCE_DESC texDesc = CD3DX12_RESOURCE_DESC::Tex2D(
-				format, sourceData.textureSize.width, sourceData.textureSize.height, 1, 1);
+				sourceData.textureFormat,
+				sourceData.textureSize.width,
+				sourceData.textureSize.height,
+				1, 1
+			);
 
 			D3D12_PLACED_SUBRESOURCE_FOOTPRINT textureLayout;
 			_d3d12Context->GetDevice()->GetCopyableFootprints(&texDesc, 0, 1, 0,
@@ -660,7 +662,6 @@ HRESULT ShaderEffectDrawer::_CreatePersistentResources() noexcept {
 		}
 
 		auto& gpuResourceManager = _d3d12Context->GetGpuResourceManager();
-		DXGI_FORMAT dxgiFormat = EFFECT_TEXTURE_FORMAT_PROPS[(uint32_t)effectTexDesc.format].dxgiFormat;
 
 		size_t delimPos = _effectInfo->name.find_last_of('\\');
 		std::wstring texPath = StrHelper::UTF8ToUTF16(delimPos == std::string::npos ?
@@ -668,12 +669,13 @@ HRESULT ShaderEffectDrawer::_CreatePersistentResources() noexcept {
 				std::string_view(_effectInfo->name.c_str(), delimPos + 1), effectTexDesc.source));
 
 		_TextureSourceData& sourceData = _textureSourceDatas.emplace_back();
+		sourceData.textureFormat = EFFECT_TEXTURE_FORMAT_PROPS[(uint32_t)effectTexDesc.format].dxgiFormat;
 		
 		// 可能会把 dxgiFormat 修改为 sRGB
 		HRESULT hr = TextureHelper::LoadFromFile(
 			AppFolderManager::Get().GetBuiltInShaderEffectsDir() / texPath,
 			gpuResourceManager,
-			dxgiFormat,
+			sourceData.textureFormat,
 			sourceData.textureSize,
 			sourceData.uploadBufferAllocation.put()
 		);
@@ -687,7 +689,11 @@ HRESULT ShaderEffectDrawer::_CreatePersistentResources() noexcept {
 
 		PersistentResourceInfo& prInfo = persistentResourceInfos.emplace_back();
 		prInfo.resDesc = CD3DX12_RESOURCE_DESC::Tex2D(
-			dxgiFormat, sourceData.textureSize.width, sourceData.textureSize.height, 1, 1);
+			sourceData.textureFormat,
+			sourceData.textureSize.width,
+			sourceData.textureSize.height,
+			1, 1
+		);
 
 		D3D12_RESOURCE_ALLOCATION_INFO allocInfo =
 			device->GetResourceAllocationInfo(0, 1, &prInfo.resDesc);

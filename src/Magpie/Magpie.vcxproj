@@ -886,12 +886,11 @@
       </Link>
     </ItemGroup>
   </Target>
-  <!-- 将 d3d10warp.dll 和 d3d10warp.pdb 移动到根目录而不是 D3D12SDKPath，因为 OS 可能 -->
-  <!-- 在程序启动时就加载它。 -->
+  <!-- 将 d3d10warp.dll 和 d3d10warp.pdb 移动到 WARP 目录 -->
   <Target Name="MoveWarpDll" BeforeTargets="PrepareForBuild">
     <ItemGroup>
       <Content Condition="'%(Filename)' == 'd3d10warp'">
-        <Link>%(FileName)%(Extension)</Link>
+        <Link>app\WARP\%(FileName)%(Extension)</Link>
       </Content>
     </ItemGroup>
   </Target>

@@ -28,6 +28,8 @@ public:
 
 	std::filesystem::path GetD3D12Dir() const noexcept;
 
+	std::filesystem::path GeWARPDir() const noexcept;
+
 	wil::zwstring_view GetLogsDir() const noexcept;
 
 	wil::zwstring_view GetSourcesDir() const noexcept;

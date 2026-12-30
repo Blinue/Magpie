@@ -144,7 +144,7 @@ static std::string GetCacheFileName(
 }
 
 std::string EffectsService::SubmitCompileShaderEffectTask(
-	std::string_view effectName,
+	std::string effectName,
 	const phmap::flat_hash_map<std::string, float>* inlineParams,
 	D3D_SHADER_MODEL shaderModel,
 	bool isMinFloat16Supported,
@@ -228,9 +228,9 @@ std::string EffectsService::SubmitCompileShaderEffectTask(
 	}
 	
 	_CompileShaderEffectAsync(
-		std::string(effectName),
+		std::move(effectName),
 		std::move(source),
-		inlineParams,
+		inlineParams ? *inlineParams : phmap::flat_hash_map<std::string, float>{},
 		shaderModel,
 		cacheKey,
 		(uint32_t)parserFlags,
@@ -437,7 +437,7 @@ static bool WriteFileCache(const std::string& key, const ShaderEffectDrawInfo& d
 winrt::fire_and_forget EffectsService::_CompileShaderEffectAsync(
 	std::string effectName,
 	std::string source,
-	const phmap::flat_hash_map<std::string, float>* inlineParams,
+	phmap::flat_hash_map<std::string, float> inlineParams,
 	D3D_SHADER_MODEL shaderModel,
 	std::string cacheKey,
 	uint32_t parserFlags,
@@ -488,7 +488,7 @@ winrt::fire_and_forget EffectsService::_CompileShaderEffectAsync(
 		const EffectInfo& effectInfo = _effects[it->second];
 
 		options = ShaderEffectParserOptions{
-			.inlineParams = inlineParams,
+			.inlineParams = &inlineParams,
 			.shaderModel = shaderModel,
 			.flags = (ShaderEffectParserFlags)parserFlags
 		};
