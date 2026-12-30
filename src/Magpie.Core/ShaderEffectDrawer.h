@@ -104,6 +104,7 @@ private:
 	struct _TextureSourceData {
 		winrt::com_ptr<D3D12MA::Allocation> uploadBufferAllocation;
 		SizeU textureSize{};
+		DXGI_FORMAT textureFormat = DXGI_FORMAT_UNKNOWN;
 		// _textureResourceDatas 序号
 		uint32_t targetTexResIdx = 0;
 	};
