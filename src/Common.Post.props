@@ -10,8 +10,7 @@
       <PreprocessorDefinitions>MP_MAJOR_VERSION=$(MajorVersion);MP_MINOR_VERSION=$(MinorVersion);MP_PATCH_VERSION=$(PatchVersion);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(VersionString)' != ''">MP_VERSION_STRING=$(VersionString);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(CommitId)' != ''">MP_COMMIT_ID=$(CommitId);%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <PreprocessorDefinitions Condition="$(DebugBorder)">MP_DEBUG_BORDER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <PreprocessorDefinitions Condition="$(DebugInfoOnOverlay)">MP_DEBUG_INFO_ON_OVERLAY;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="$(DebugInfo)">MP_DEBUG_INFO;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="$(UseCompSwapchain)">MP_USE_COMPSWAPCHAIN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <DebugInformationFormat Condition="$(DisablePDB)">None</DebugInformationFormat>
       <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
@@ -201,6 +200,13 @@ ClCompileWithExternalIncludeOptions = outputItems.ToArray();
     <ItemGroup>
       <ClCompile Remove="@(ClCompile)" />
       <ClCompile Include="@(_ClCompileWithExternalIncludeOptions)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- 禁用 PDB 时防止复制依赖包含的 PDB，如 D3D12Core.pdb -->
+  <Target Name="RemoveDepsPDB" BeforeTargets="PrepareForBuild" Condition="'$(DisablePDB)' == 'true'">
+    <ItemGroup>
+      <Content Remove="@(Content)" Condition="'%(Extension)' == '.pdb'" />
     </ItemGroup>
   </Target>
 </Project>

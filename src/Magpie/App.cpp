@@ -22,6 +22,8 @@
 #include "AdaptersService.h"
 #include "CommonSharedConstants.h"
 #include "EffectsService.h"
+#include "ExtensionService.h"
+#include "ImageEncoderFactory.h"
 #include "LocalizationService.h"
 #include "Logger.h"
 #include "MainWindow.h"
@@ -153,8 +155,13 @@ bool App::Initialize(const wchar_t* arguments) {
 	ShortcutService::Get().Initialize();
 	ScalingService::Get().Initialize();
 	UpdateService::Get().Initialize();
+	ImageEncoderFactory::Get().Initialize();
 	ThemeHelper::Initialize();
-
+	// 尽可能晚的加载第三方 dll
+	_dispatcher.TryEnqueue([] {
+		ExtensionService::Get().Initialize();
+	});
+	
 	_themeChangedRevoker = AppSettings::Get().ThemeChanged(
 		auto_revoke, std::bind_front(&App::_AppSettings_ThemeChanged, this));
 	_AppSettings_ThemeChanged(AppSettings::Get().Theme());
@@ -262,6 +269,7 @@ INumberFormatter2 App::DoubleFormatter() {
 
 void App::_Uninitialize() noexcept {
 	NotifyIconService::Get().Uninitialize();
+	ExtensionService::Get().Uninitialize();
 	UpdateService::Get().Uninitialize();
 	ScalingService::Get().Uninitialize();
 	// 提前取消热键注册，这样关闭 Magpie 后立即重新打开不会注册热键失败

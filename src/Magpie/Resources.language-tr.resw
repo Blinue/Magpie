@@ -120,7 +120,7 @@
   <data name="ScalingModes_ScaleFlyout_Type.Text" xml:space="preserve">
     <value>Tür</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Description" xml:space="preserve">
     <value>Ekranı orantılı ölçek ile doldurduktan sonra ölçek etkenini ayarla</value>
   </data>
   <data name="Profile_MoreOptions_RenameFlyout_OK.Content" xml:space="preserve">
@@ -393,22 +393,22 @@
   <data name="ScalingModes_ScaleFlyout_WidthPixels.Text" xml:space="preserve">
     <value>Genişlik (piksel)</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Description" xml:space="preserve">
     <value>Ölçek sonrası boyutu ayarla</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Header" xml:space="preserve">
     <value>Etken</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Description" xml:space="preserve">
     <value>Giriş görüntüsüne göre ölçek etkeni ayarla</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Header" xml:space="preserve">
     <value>Doldur</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Description" xml:space="preserve">
     <value>Ekranı doldurur, görüntü uzatılabilir</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Header" xml:space="preserve">
     <value>Sığdır</value>
   </data>
   <data name="Profile_General.Header" xml:space="preserve">
@@ -447,7 +447,7 @@
   <data name="Profile_Performance.Header" xml:space="preserve">
     <value>Performans</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Header" xml:space="preserve">
     <value>Salt</value>
   </data>
   <data name="Profile_MoreOptions_Reorder.Text" xml:space="preserve">
@@ -509,9 +509,6 @@
   </data>
   <data name="Profile_Cursor_DrawCursor_Interpolation.Header" xml:space="preserve">
     <value>İnterpolasyon algoritması</value>
-  </data>
-  <data name="Profile_Cursor_DrawCursor_Interpolation_Bilinear.Content" xml:space="preserve">
-    <value>Çift doğrusal</value>
   </data>
   <data name="Profile_Cursor_DrawCursor_Interpolation_NearestNeighbor.Content" xml:space="preserve">
     <value>En yakın</value>
@@ -730,9 +727,6 @@
   <data name="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Never.Content" xml:space="preserve">
     <value>Asla</value>
   </data>
-  <data name="Home_Advanced_DeveloperOptions_EnableStatisticsForDynamicDetection.Content" xml:space="preserve">
-    <value>Dinamik algılama için istatistikleri etkinleştir</value>
-  </data>
   <data name="Overlay_Profiler_DynamicDetection" xml:space="preserve">
     <value>Dinamik algılama</value>
   </data>
@@ -921,12 +915,6 @@
   </data>
   <data name="Message_ScreenshotSaved" xml:space="preserve">
     <value>Ekran görüntüsü {} olarak kaydedildi</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_Description" xml:space="preserve">
-    <value>Ara sonucu dışa aktarmak için sağ tıklayın</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_PopupTitle" xml:space="preserve">
-    <value>Ara sonucu dışa aktar</value>
   </data>
   <data name="Profile_WindowedScaling.Header" xml:space="preserve">
     <value>Pencereli ölçeklendirme</value>

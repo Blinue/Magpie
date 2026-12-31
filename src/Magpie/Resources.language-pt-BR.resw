@@ -249,22 +249,22 @@
   <data name="ScalingModes_ScaleFlyout_Type.Text" xml:space="preserve">
     <value>Tipo</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Header" xml:space="preserve">
     <value>Fator</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Description" xml:space="preserve">
     <value>Definir o fator de redimensionamento em relação à imagem original</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Header" xml:space="preserve">
     <value>Preenchimento</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Description" xml:space="preserve">
     <value>Preenche a tela, a imagem pode ser esticada</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Header" xml:space="preserve">
     <value>Ajustar</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Description" xml:space="preserve">
     <value>Definir o fator de redimensionamento após preencher a tela com escalonamento proporcional</value>
   </data>
   <data name="Profile_General_AutoScale.Header" xml:space="preserve">
@@ -477,7 +477,7 @@
   <data name="ScalingModes_ScaleFlyout_WidthFactor.Text" xml:space="preserve">
     <value>Largura (fator de redimensionamento)</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Description" xml:space="preserve">
     <value>Definir o tamanho após o redimensionamento</value>
   </data>
   <data name="Profile_General_Multimonitor_All.Content" xml:space="preserve">
@@ -515,9 +515,6 @@
   </data>
   <data name="About_Version_UpdateToDate_DownloadFailed.Text" xml:space="preserve">
     <value>Falha no download</value>
-  </data>
-  <data name="Profile_Cursor_DrawCursor_Interpolation_Bilinear.Content" xml:space="preserve">
-    <value>Bilinear</value>
   </data>
   <data name="Profile_Cursor_DrawCursor_AdjustCursorSpeed.Header" xml:space="preserve">
     <value>Modificar a velocidade do cursor ao ser redimensionado</value>
@@ -630,7 +627,7 @@
   <data name="ScalingModes_Scale.[using:Windows.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Redimensionamento</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Header" xml:space="preserve">
     <value>Absoluto</value>
   </data>
   <data name="Profile_General_3DGameMode.Header" xml:space="preserve">
@@ -735,9 +732,6 @@
   </data>
   <data name="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Dynamic.Content" xml:space="preserve">
     <value>Dinâmica</value>
-  </data>
-  <data name="Home_Advanced_DeveloperOptions_EnableStatisticsForDynamicDetection.Content" xml:space="preserve">
-    <value>Ativar estatísticas para detecção dinâmica</value>
   </data>
   <data name="Home_TouchSupport_EnableTouchSupport_LearnMore.Content" xml:space="preserve">
     <value>Saiba mais</value>
@@ -939,12 +933,6 @@
   </data>
   <data name="Message_ScreenshotFailed_InternalError" xml:space="preserve">
     <value>Um erro interno ocorreu, por favor verifique os logs para mais detalhes.</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_Description" xml:space="preserve">
-    <value>Clique com o botão direito para exportar um resultado intermediário</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_PopupTitle" xml:space="preserve">
-    <value>Exportar resultado intermediário</value>
   </data>
   <data name="Profile_WindowedScaling.Header" xml:space="preserve">
     <value>Redimensionamento em modo janela</value>

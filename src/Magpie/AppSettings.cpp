@@ -2,6 +2,7 @@
 #include "AppSettings.h"
 #include "App.h"
 #include "AutoStartHelper.h"
+#include "AppFolderManager.h"
 #include "CommonSharedConstants.h"
 #include "JsonHelper.h"
 #include "LocalizationService.h"
@@ -24,9 +25,6 @@
 using namespace winrt::Magpie;
 
 namespace Magpie {
-
-// 如果配置文件和已发布的正式版本不再兼容，应提高此版本号
-static constexpr uint32_t CONFIG_VERSION = 5;
 
 static void ReplaceIcon(HINSTANCE hInst, HWND hWnd, bool large) noexcept {
 	HICON hIconApp = NULL;
@@ -107,27 +105,66 @@ AppSettings::AppSettings() {
 
 AppSettings::~AppSettings() {}
 
+static std::wstring FindOldConfig() noexcept {
+	// 旧版本配置文件位置见 https://github.com/Blinue/Magpie/pull/1348#issuecomment-4241246636
+	std::wstring oldConfigPath;
+
+	if (AppFolderManager::Get().IsPortableMode()) {
+		oldConfigPath = AppFolderManager::Get().GetExeDir() / "config\\config.json";
+		if (Win32Helper::FileExists(oldConfigPath.c_str())) {
+			return oldConfigPath;
+		}
+	} else {
+		std::filesystem::path oldConfigDir =
+			AppFolderManager::Get().GetWorkingDir() / L"..\\config";
+
+		constexpr uint32_t MAX_OLD_VERSION = 4;
+		for (uint32_t version = MAX_OLD_VERSION; version >= 2; --version) {
+			oldConfigPath = fmt::format(
+				L"{}\\v{}\\{}",
+				oldConfigDir.native(),
+				version,
+				CommonSharedConstants::CONFIG_FILENAME
+			);
+
+			if (Win32Helper::FileExists(oldConfigPath.c_str())) {
+				return oldConfigPath;
+			}
+		}
+
+		// v1 版本的配置文件不在子目录中
+		oldConfigPath = StrHelper::Concat(
+			oldConfigDir.native(), L"\\", CommonSharedConstants::CONFIG_FILENAME);
+
+		if (Win32Helper::FileExists(oldConfigPath.c_str())) {
+			return oldConfigPath;
+		}
+	}
+	
+	oldConfigPath.clear();
+	return oldConfigPath;
+}
+
 bool AppSettings::Initialize() noexcept {
-	// 若程序所在目录存在配置文件则为便携模式
-	_isPortableMode = Win32Helper::FileExists(StrHelper::Concat(
-		CommonSharedConstants::CONFIG_DIR, L"\\", CommonSharedConstants::CONFIG_FILENAME).c_str());
-
-	std::filesystem::path existingConfigPath;
-	if (!_UpdateConfigPath(&existingConfigPath)) {
-		Logger::Get().Error("_UpdateConfigPath 失败");
-		return false;
+	std::wstring configPath = StrHelper::Concat(
+		AppFolderManager::Get().GetConfigDir(), L"\\", CommonSharedConstants::CONFIG_FILENAME);
+	std::wstring existingConfigPath;
+	
+	if (Win32Helper::FileExists(configPath.c_str())) {
+		existingConfigPath = configPath;
+	} else {
+		// 查找旧版本配置文件
+		existingConfigPath = FindOldConfig();
+		
+		if (existingConfigPath.empty()) {
+			Logger::Get().Info("不存在配置文件");
+			_SetInitialSettings();
+			SaveAsync();
+			return true;
+		}
 	}
-
-	Logger::Get().Info(StrHelper::Concat("便携模式: ", _isPortableMode ? "是" : "否"));
-
-	if (existingConfigPath.empty()) {
-		Logger::Get().Info("不存在配置文件");
-		_SetInitialSettings();
-		SaveAsync();
-		return true;
-	}
-
-	// 此时 ResourceLoader 使用“首选语言”
+	
+	// 此时 LocalizationService 使用“首选语言”
 	
 	std::string configText;
 	if (!Win32Helper::ReadTextFile(existingConfigPath.c_str(), configText)) {
@@ -137,7 +174,8 @@ bool AppSettings::Initialize() noexcept {
 		winrt::hstring title = ls.GetLocalizedString(L"AppSettings_ErrorDialog_ReadFailed");
 		winrt::hstring content = ls.GetLocalizedString(L"AppSettings_ErrorDialog_ConfigLocation");
 		ShowErrorMessage(title.c_str(),
-			fmt::format(fmt::runtime(std::wstring_view(content)), existingConfigPath.native()).c_str());
+			fmt::format(fmt::runtime(std::wstring_view(content)), existingConfigPath).c_str());
+
 		return false;
 	}
 
@@ -157,24 +195,27 @@ bool AppSettings::Initialize() noexcept {
 		winrt::hstring title = ls.GetLocalizedString(L"AppSettings_ErrorDialog_NotValidJson");
 		winrt::hstring content = ls.GetLocalizedString(L"AppSettings_ErrorDialog_ConfigLocation");
 		ShowErrorMessage(title.c_str(),
-			fmt::format(fmt::runtime(std::wstring_view(content)), existingConfigPath.native()).c_str());
+			fmt::format(fmt::runtime(std::wstring_view(content)), existingConfigPath).c_str());
+
 		return false;
 	}
 
 	if (!doc.IsObject()) {
 		Logger::Get().Error("配置文件根元素不是 Object");
+
 		LocalizationService& ls = LocalizationService::Get();
 		winrt::hstring title = ls.GetLocalizedString(L"AppSettings_ErrorDialog_ParseFailed");
 		winrt::hstring content = ls.GetLocalizedString(L"AppSettings_ErrorDialog_ConfigLocation");
 		ShowErrorMessage(title.c_str(),
-			fmt::format(fmt::runtime(std::wstring_view(content)), existingConfigPath.native()).c_str());
+			fmt::format(fmt::runtime(std::wstring_view(content)), existingConfigPath).c_str());
+
 		return false;
 	}
 
 	_LoadSettings(((const rapidjson::Document&)doc).GetObj());
 
 	// 迁移旧版配置后立刻保存
-	if (!Win32Helper::FileExists(_configPath.c_str())) {
+	if (configPath != existingConfigPath) {
 		SaveAsync();
 	}
 
@@ -210,10 +251,13 @@ static bool SafeSaveConfig(const std::wstring& configPath, std::string_view json
 winrt::fire_and_forget AppSettings::SaveAsync() noexcept {
 	_UpdateWindowPlacement();
 
-	if (!Win32Helper::CreateDir(_configDir.native(), true)) {
+	if (!Win32Helper::CreateDir(std::wstring(AppFolderManager::Get().GetConfigDir()), true)) {
 		Logger::Get().Win32Error("创建配置文件夹失败");
 		co_return;
 	}
+
+	std::wstring configPath = StrHelper::Concat(
+		AppFolderManager::Get().GetConfigDir(), L"\\", CommonSharedConstants::CONFIG_FILENAME);
 
 	rapidjson::StringBuffer json = _WriteConfigJson();
 
@@ -225,39 +269,13 @@ winrt::fire_and_forget AppSettings::SaveAsync() noexcept {
 
 	co_await winrt::resume_background();
 
-	if (!SafeSaveConfig(_configPath.native(), { json.GetString(), json.GetLength() })) {
+	if (!SafeSaveConfig(configPath, { json.GetString(), json.GetLength() })) {
 		Logger::Get().Error("保存配置文件失败");
 	}
 	
 	_isSaving.store(false, std::memory_order_relaxed);
 	// 只有主线程会等待
 	_isSaving.notify_one();
-}
-
-void AppSettings::IsPortableMode(bool value) noexcept {
-	if (_isPortableMode == value) {
-		return;
-	}
-
-	if (!value) {
-		// 关闭便携模式需删除本地配置文件
-		if (!DeleteFile((_configDir / CommonSharedConstants::CONFIG_FILENAME).c_str())) {
-			if (GetLastError() != ERROR_FILE_NOT_FOUND) {
-				Logger::Get().Win32Error("删除本地配置文件失败");
-				return;
-			}
-		}
-	}
-
-	_isPortableMode = value;
-
-	if (_UpdateConfigPath()) {
-		Logger::Get().Info(value ? "已开启便携模式" : "已关闭便携模式");
-		SaveAsync();
-	} else {
-		Logger::Get().Error(value ? "开启便携模式失败" : "关闭便携模式失败");
-		_isPortableMode = !value;
-	}
 }
 
 void AppSettings::Language(int value) {
@@ -309,13 +327,15 @@ void AppSettings::IsDeveloperMode(bool value) noexcept {
 		// 关闭开发者模式则禁用所有开发者选项
 		_isDebugMode = false;
 		_isBenchmarkMode = false;
+		_useWarp = false;
 		_isEffectCacheDisabled = false;
 		_isFontCacheDisabled = false;
 		_isSaveEffectSources = false;
 		_isWarningsAreErrors = false;
 		_duplicateFrameDetectionMode = DuplicateFrameDetectionMode::Dynamic;
-		_isStatisticsForDynamicDetectionEnabled = false;
+		_highestShaderModel = HighestShaderModel::NotLimited;
 		_isFP16Disabled = false;
+		_isResourceAliasingDisabled = false;
 	}
 
 	SaveAsync();
@@ -415,6 +435,7 @@ static void DecodeShortcut(uint32_t value, Shortcut& shortcut) noexcept {
 
 static void WriteProfile(rapidjson::PrettyWriter<rapidjson::StringBuffer>& writer, const Profile& profile) noexcept {
 	writer.StartObject();
+
 	if (!profile.name.empty()) {
 		writer.Key("name");
 		writer.String(StrHelper::UTF16ToUTF8(profile.name).c_str());
@@ -452,6 +473,44 @@ static void WriteProfile(rapidjson::PrettyWriter<rapidjson::StringBuffer>& write
 	writer.String(StrHelper::UTF16ToUTF8(profile.screenshotsDir.native()).c_str());
 	writer.Key("screenshotFilenameTemplate");
 	writer.String(profile.screenshotFilenameTemplate.c_str());
+	writer.Key("screenshotEncoderId");
+	writer.String(profile.screenshotEncoderId.c_str());
+	writer.Key("advancedColorScreenshot");
+	writer.Bool(profile.IsAdvancedColorScreenshot());
+
+	writer.Key("screenshotEncoderParams");
+	writer.StartArray();
+	for (const auto& [encoderId, params] : profile.screenshotEncoderParams) {
+		for (const auto& [optionId, optionValue] : params) {
+			writer.StartObject();
+			writer.Key("id");
+			writer.String(StrHelper::Concat(encoderId, "/", optionId).c_str());
+			switch (optionValue.index()) {
+			case 0:
+				writer.Key("boolValue");
+				writer.Bool(std::get<0>(optionValue));
+				break;
+			case 1:
+				writer.Key("intValue");
+				writer.Int(std::get<1>(optionValue));
+				break;
+			case 2:
+				writer.Key("floatValue");
+				writer.Double(std::get<2>(optionValue));
+				break;
+			case 3:
+				writer.Key("stringValue");
+				writer.String(std::get<3>(optionValue).c_str());
+				break;
+			default:
+				writer.Key("selectionValue");
+				writer.Uint(std::get<4>(optionValue));
+				break;
+			}
+			writer.EndObject();
+		}
+	}
+	writer.EndArray();
 
 	writer.Key("graphicsCardId");
 	writer.StartObject();
@@ -557,6 +616,8 @@ rapidjson::StringBuffer AppSettings::_WriteConfigJson() const noexcept {
 	writer.Bool(_isDebugMode);
 	writer.Key("benchmarkMode");
 	writer.Bool(_isBenchmarkMode);
+	writer.Key("useWarp");
+	writer.Bool(_useWarp);
 	writer.Key("disableTopmost");
 	writer.Bool(_isTopmostDisabled);
 	writer.Key("disableEffectCache");
@@ -587,12 +648,14 @@ rapidjson::StringBuffer AppSettings::_WriteConfigJson() const noexcept {
 	writer.Int64(_updateCheckDate.time_since_epoch().count());
 	writer.Key("duplicateFrameDetectionMode");
 	writer.Uint((uint32_t)_duplicateFrameDetectionMode);
-	writer.Key("enableStatisticsForDynamicDetection");
-	writer.Bool(_isStatisticsForDynamicDetectionEnabled);
+	writer.Key("highestShaderModel");
+	writer.Uint((uint32_t)_highestShaderModel);
 	writer.Key("minFrameRate");
 	writer.Double(_minFrameRate);
 	writer.Key("disableFP16");
 	writer.Bool(_isFP16Disabled);
+	writer.Key("disableResourceAliasing");
+	writer.Bool(_isResourceAliasingDisabled);
 
 	ScalingModesService::Get().Export(writer);
 
@@ -624,9 +687,60 @@ rapidjson::StringBuffer AppSettings::_WriteConfigJson() const noexcept {
 	writer.EndObject();
 	writer.EndObject();
 
+	// 保存成数组以保留顺序
+	writer.Key("extensions");
+	writer.StartArray();
+	for (const ExtensionSetting& extSetting : _extensionSettings) {
+		writer.StartObject();
+		writer.Key("id");
+		writer.String(extSetting.extId.c_str());
+		writer.Key("enabled");
+		writer.Bool(extSetting.isEnabled);
+		writer.EndObject();
+	}
+	writer.EndArray();
+
 	writer.EndObject();
 
 	return json;
+}
+
+static std::optional<OptionValue> LoadOptionValue(
+	const rapidjson::GenericObject<true, rapidjson::Value>& paramObj
+) noexcept {
+	std::optional<OptionValue> result;
+
+	auto it = paramObj.FindMember("boolValue");
+	if (it != paramObj.MemberEnd() && it->value.IsBool()) {
+		result = it->value.GetBool();
+		return result;
+	}
+
+	it = paramObj.FindMember("intValue");
+	if (it != paramObj.MemberEnd() && it->value.IsInt()) {
+		result = it->value.GetInt();
+		return result;
+	}
+
+	it = paramObj.FindMember("floatValue");
+	if (it != paramObj.MemberEnd() && it->value.IsFloat()) {
+		result = it->value.GetFloat();
+		return result;
+	}
+
+	it = paramObj.FindMember("stringValue");
+	if (it != paramObj.MemberEnd() && it->value.IsString()) {
+		result = it->value.GetString();
+		return result;
+	}
+
+	it = paramObj.FindMember("selectionValue");
+	if (it != paramObj.MemberEnd() && it->value.IsUint()) {
+		result = it->value.GetUint();
+		return result;
+	}
+
+	return result;
 }
 
 // 永远不会失败，遇到不合法的配置项时静默忽略
@@ -659,9 +773,8 @@ void AppSettings::_LoadSettings(const rapidjson::GenericObject<true, rapidjson::
 		}
 	}
 
-	auto windowPosNode = root.FindMember("windowPos");
-	if (windowPosNode != root.MemberEnd() && windowPosNode->value.IsObject()) {
-		auto windowPosObj = windowPosNode->value.GetObj();
+	if (auto it = root.FindMember("windowPos"); it != root.MemberEnd() && it->value.IsObject()) {
+		auto windowPosObj = it->value.GetObj();
 
 		winrt::Point center{};
 		winrt::Size size{};
@@ -706,37 +819,39 @@ void AppSettings::_LoadSettings(const rapidjson::GenericObject<true, rapidjson::
 		JsonHelper::ReadBool(windowPosObj, "maximized", _isMainWindowMaximized);
 	}
 
-	auto shortcutsNode = root.FindMember("shortcuts");
-	if (shortcutsNode == root.MemberEnd()) {
-		// v0.10.0-preview1 使用 hotkeys
-		shortcutsNode= root.FindMember("hotkeys");
-	}
-	if (shortcutsNode != root.MemberEnd() && shortcutsNode->value.IsObject()) {
-		auto shortcutsObj = shortcutsNode->value.GetObj();
-
-		auto scaleNode = shortcutsObj.FindMember("scale");
-		if (scaleNode != shortcutsObj.MemberEnd() && scaleNode->value.IsUint()) {
-			DecodeShortcut(scaleNode->value.GetUint(), _shortcuts[(size_t)ShortcutAction::Scale]);
+	{
+		auto it = root.FindMember("shortcuts");
+		if (it == root.MemberEnd()) {
+			// v0.10.0-preview1 使用 hotkeys
+			it = root.FindMember("hotkeys");
 		}
+		if (it != root.MemberEnd() && it->value.IsObject()) {
+			auto shortcutsObj = it->value.GetObj();
 
-		auto windowedModeScaleNode = shortcutsObj.FindMember("windowedModeScale");
-		if (windowedModeScaleNode != shortcutsObj.MemberEnd() && windowedModeScaleNode->value.IsUint()) {
-			DecodeShortcut(windowedModeScaleNode->value.GetUint(), _shortcuts[(size_t)ShortcutAction::WindowedModeScale]);
-		}
+			it = shortcutsObj.FindMember("scale");
+			if (it != shortcutsObj.MemberEnd() && it->value.IsUint()) {
+				DecodeShortcut(it->value.GetUint(), _shortcuts[(size_t)ShortcutAction::Scale]);
+			}
 
-		auto toolbarNode = shortcutsObj.FindMember("toolbar");
-		if (toolbarNode == shortcutsObj.MemberEnd()) {
-			// v0.12 前使用 overlay
-			toolbarNode = shortcutsObj.FindMember("overlay");
-		}
-		
-		if (toolbarNode != shortcutsObj.MemberEnd() && toolbarNode->value.IsUint()) {
-			DecodeShortcut(toolbarNode->value.GetUint(), _shortcuts[(size_t)ShortcutAction::Toolbar]);
-		}
+			it = shortcutsObj.FindMember("windowedModeScale");
+			if (it != shortcutsObj.MemberEnd() && it->value.IsUint()) {
+				DecodeShortcut(it->value.GetUint(), _shortcuts[(size_t)ShortcutAction::WindowedModeScale]);
+			}
 
-		auto takeScreenshotNode = shortcutsObj.FindMember("takeScreenshot");
-		if (takeScreenshotNode != shortcutsObj.MemberEnd() && takeScreenshotNode->value.IsUint()) {
-			DecodeShortcut(takeScreenshotNode->value.GetUint(), _shortcuts[(size_t)ShortcutAction::TakeScreenshot]);
+			it = shortcutsObj.FindMember("toolbar");
+			if (it == shortcutsObj.MemberEnd()) {
+				// v0.12 前使用 overlay
+				it = shortcutsObj.FindMember("overlay");
+			}
+
+			if (it != shortcutsObj.MemberEnd() && it->value.IsUint()) {
+				DecodeShortcut(it->value.GetUint(), _shortcuts[(size_t)ShortcutAction::Toolbar]);
+			}
+
+			it = shortcutsObj.FindMember("takeScreenshot");
+			if (it != shortcutsObj.MemberEnd() && it->value.IsUint()) {
+				DecodeShortcut(it->value.GetUint(), _shortcuts[(size_t)ShortcutAction::TakeScreenshot]);
+			}
 		}
 	}
 
@@ -750,6 +865,7 @@ void AppSettings::_LoadSettings(const rapidjson::GenericObject<true, rapidjson::
 	JsonHelper::ReadBool(root, "developerMode", _isDeveloperMode);
 	JsonHelper::ReadBool(root, "debugMode", _isDebugMode);
 	JsonHelper::ReadBool(root, "benchmarkMode", _isBenchmarkMode);
+	JsonHelper::ReadBool(root, "useWarp", _useWarp);
 	JsonHelper::ReadBool(root, "disableTopmost", _isTopmostDisabled);
 	JsonHelper::ReadBool(root, "disableEffectCache", _isEffectCacheDisabled);
 	JsonHelper::ReadBool(root, "disableFontCache", _isFontCacheDisabled);
@@ -776,49 +892,52 @@ void AppSettings::_LoadSettings(const rapidjson::GenericObject<true, rapidjson::
 		using std::chrono::system_clock;
 		_updateCheckDate = system_clock::time_point(system_clock::duration(d));
 	}
+	
 	JsonHelper::ReadEnum(root, "duplicateFrameDetectionMode", _duplicateFrameDetectionMode);
-	JsonHelper::ReadBool(root, "enableStatisticsForDynamicDetection", _isStatisticsForDynamicDetectionEnabled);
+	JsonHelper::ReadEnum(root, "highestShaderModel", _highestShaderModel);
 	JsonHelper::ReadFloat(root, "minFrameRate", _minFrameRate);
 	JsonHelper::ReadBool(root, "disableFP16", _isFP16Disabled);
+	JsonHelper::ReadBool(root, "disableResourceAliasing", _isResourceAliasingDisabled);
 
 	[[maybe_unused]] bool result = ScalingModesService::Get().Import(root, true);
 	assert(result);
 
-	auto scaleProfilesNode = root.FindMember("profiles");
-	if (scaleProfilesNode == root.MemberEnd()) {
-		// v0.10.0-preview1 使用 scalingProfiles
-		scaleProfilesNode = root.FindMember("scalingProfiles");
-	}
-	if (scaleProfilesNode != root.MemberEnd() && scaleProfilesNode->value.IsArray()) {
-		auto scaleProfilesArray = scaleProfilesNode->value.GetArray();
+	{
+		auto it = root.FindMember("profiles");
+		if (it == root.MemberEnd()) {
+			// v0.10.0-preview1 使用 scalingProfiles
+			it = root.FindMember("scalingProfiles");
+		}
+		if (it != root.MemberEnd() && it->value.IsArray()) {
+			auto profilesArray = it->value.GetArray();
 
-		const rapidjson::SizeType size = scaleProfilesArray.Size();
-		if (size > 0) {
-			if (scaleProfilesArray[0].IsObject()) {
-				// 解析默认缩放配置不会失败
-				_LoadProfile(scaleProfilesArray[0].GetObj(), _defaultProfile, true);
-			}
+			const rapidjson::SizeType size = profilesArray.Size();
+			if (size > 0) {
+				if (profilesArray[0].IsObject()) {
+					// 解析默认缩放配置不会失败
+					_LoadProfile(profilesArray[0].GetObj(), _defaultProfile, true);
+				}
 
-			if (size > 1) {
-				_profiles.reserve((size_t)size - 1);
-				for (rapidjson::SizeType i = 1; i < size; ++i) {
-					if (!scaleProfilesArray[i].IsObject()) {
-						continue;
-					}
+				if (size > 1) {
+					_profiles.reserve((size_t)size - 1);
+					for (rapidjson::SizeType i = 1; i < size; ++i) {
+						if (!profilesArray[i].IsObject()) {
+							continue;
+						}
 
-					Profile& rule = _profiles.emplace_back();
-					if (!_LoadProfile(scaleProfilesArray[i].GetObj(), rule)) {
-						_profiles.pop_back();
-						continue;
+						Profile& rule = _profiles.emplace_back();
+						if (!_LoadProfile(profilesArray[i].GetObj(), rule)) {
+							_profiles.pop_back();
+							continue;
+						}
 					}
 				}
 			}
 		}
 	}
-
-	auto overlayNode = root.FindMember("overlay");
-	if (overlayNode != root.MemberEnd() && overlayNode->value.IsObject()) {
-		auto overlayObj = overlayNode->value.GetObj();
+	
+	if (auto it = root.FindMember("overlay"); it != root.MemberEnd() && it->value.IsObject()) {
+		auto overlayObj = it->value.GetObj();
 
 		// v0.13 前这些选项是全局的
 		{
@@ -851,9 +970,9 @@ void AppSettings::_LoadSettings(const rapidjson::GenericObject<true, rapidjson::
 			}
 		}
 
-		auto windowsNode = overlayObj.FindMember("windows");
-		if (windowsNode != overlayObj.MemberEnd() && windowsNode->value.IsObject()) {
-			auto windowsObj = windowsNode->value.GetObj();
+		it = overlayObj.FindMember("windows");
+		if (it != overlayObj.MemberEnd() && it->value.IsObject()) {
+			auto windowsObj = it->value.GetObj();
 
 			const rapidjson::SizeType size = windowsObj.MemberCount();
 			if (size > 0) {
@@ -873,6 +992,29 @@ void AppSettings::_LoadSettings(const rapidjson::GenericObject<true, rapidjson::
 					JsonHelper::ReadFloat(windowOptionObj, "vPos", windowOption.vPos);
 				}
 			}
+		}
+	}
+
+	if (auto it = root.FindMember("extensions"); it != root.MemberEnd() && it->value.IsArray()) {
+		auto extensionsArray = it->value.GetArray();
+		_extensionSettings.reserve(extensionsArray.Size());
+
+		for (const rapidjson::Value& extNode : extensionsArray) {
+			if (!extNode.IsObject()) {
+				continue;
+			}
+
+			auto extObj = extNode.GetObj();
+
+			wil::zstring_view extId;
+			if (!JsonHelper::ReadString(extObj, "id", extId, true)) {
+				continue;
+			}
+
+			ExtensionSetting& extSetting = _extensionSettings.emplace_back();
+			extSetting.extId = extId;
+
+			JsonHelper::ReadBool(extObj, "enabled", extSetting.isEnabled);
 		}
 	}
 }
@@ -921,20 +1063,17 @@ bool AppSettings::_LoadProfile(
 			profile.launcherPath = (exePath.parent_path() / profile.launcherPath).lexically_normal();
 		}
 
-		{
-			auto autoScaleNode = profileObj.FindMember("autoScale");
-			if (autoScaleNode != profileObj.MemberEnd()) {
-				if (autoScaleNode->value.IsUint()) {
-					uint32_t value = autoScaleNode->value.GetUint();
-					if (value >= (uint32_t)AutoScale::COUNT) {
-						value = (uint32_t)AutoScale::Disabled;
-					}
-					profile.autoScale = (AutoScale)value;
-				} else if (autoScaleNode->value.IsBool()) {
-					// v0.12 前为布尔值
-					profile.autoScale = autoScaleNode->value.GetBool() ?
-						AutoScale::Fullscreen : AutoScale::Disabled;
+		if (auto it = profileObj.FindMember("autoScale"); it != profileObj.MemberEnd()) {
+			if (it->value.IsUint()) {
+				uint32_t value = it->value.GetUint();
+				if (value >= (uint32_t)AutoScale::COUNT) {
+					value = (uint32_t)AutoScale::Disabled;
 				}
+				profile.autoScale = (AutoScale)value;
+			} else if (it->value.IsBool()) {
+				// v0.12 前为布尔值
+				profile.autoScale = it->value.GetBool() ?
+					AutoScale::Fullscreen : AutoScale::Disabled;
 			}
 		}
 		
@@ -978,38 +1117,67 @@ bool AppSettings::_LoadProfile(
 
 	// 不检查是否合法
 	JsonHelper::ReadString(profileObj, "screenshotFilenameTemplate", profile.screenshotFilenameTemplate);
+	JsonHelper::ReadString(profileObj, "screenshotEncoderId", profile.screenshotEncoderId);
+	JsonHelper::ReadBoolFlag(profileObj, "advancedColorScreenshot",
+		ScalingFlags::AdvancedColorScreenshot, profile.scalingFlags);
 
-	{
-		auto graphicsCardIdNode = profileObj.FindMember("graphicsCardId");
-		if (graphicsCardIdNode == profileObj.end()) {
-			// v0.10 和 v0.11 只使用索引
-			int graphicsCardIdx = -1;
-			if (!JsonHelper::ReadInt(profileObj, "graphicsCard", graphicsCardIdx, true)) {
-				// v0.10.0-preview1 使用 graphicsAdapter
-				uint32_t graphicsAdater = 0;
-				JsonHelper::ReadUInt(profileObj, "graphicsAdapter", graphicsAdater);
-				graphicsCardIdx = (int)graphicsAdater - 1;
+	if (auto it = profileObj.FindMember("screenshotEncoderParams"); it != profileObj.MemberEnd() && it->value.IsArray()) {
+		auto encoderParamsArray = it->value.GetArray();
+
+		for (const rapidjson::Value& enocderParamNode : encoderParamsArray) {
+			if (!enocderParamNode.IsObject()) {
+				continue;
 			}
 
-			// 稍后由 ProfileService 设置 vendorId 和 deviceId
-			profile.graphicsCardId.idx = graphicsCardIdx;
-		} else if (graphicsCardIdNode->value.IsObject()) {
-			auto graphicsCardIdObj = graphicsCardIdNode->value.GetObj();
+			auto enocderParamObj = enocderParamNode.GetObj();
 
-			auto idxNode = graphicsCardIdObj.FindMember("idx");
-			if (idxNode != graphicsCardIdObj.end() && idxNode->value.IsInt()) {
-				profile.graphicsCardId.idx = idxNode->value.GetInt();
+			// 格式为 extId/encoderId/optionId
+			wil::zstring_view optionFullId;
+			if (!JsonHelper::ReadString(enocderParamObj, "id", optionFullId, true)) {
+				continue;
 			}
 
-			auto vendorIdNode = graphicsCardIdObj.FindMember("vendorId");
-			if (vendorIdNode != graphicsCardIdObj.end() && vendorIdNode->value.IsUint()) {
-				profile.graphicsCardId.vendorId = vendorIdNode->value.GetUint();
+			auto splits = StrHelper::Split<3>(optionFullId, '/');
+			if (splits.size() != 3) {
+				continue;
 			}
 
-			auto deviceIdNode = graphicsCardIdObj.FindMember("deviceId");
-			if (deviceIdNode != graphicsCardIdObj.end() && deviceIdNode->value.IsUint()) {
-				profile.graphicsCardId.deviceId = deviceIdNode->value.GetUint();
+			std::optional<OptionValue> value = LoadOptionValue(enocderParamObj);
+			if (value) {
+				std::string_view encoderFullId(optionFullId.c_str(), splits[0].size() + 1 + splits[1].size());
+				profile.screenshotEncoderParams[encoderFullId][splits[2]] = *value;
 			}
+		}
+	}
+
+	if (auto it = profileObj.FindMember("graphicsCardId"); it == profileObj.end()) {
+		// v0.10 和 v0.11 只使用索引
+		int graphicsCardIdx = -1;
+		if (!JsonHelper::ReadInt(profileObj, "graphicsCard", graphicsCardIdx, true)) {
+			// v0.10.0-preview1 使用 graphicsAdapter
+			uint32_t graphicsAdater = 0;
+			JsonHelper::ReadUInt(profileObj, "graphicsAdapter", graphicsAdater);
+			graphicsCardIdx = (int)graphicsAdater - 1;
+		}
+
+		// 稍后由 ProfileService 设置 vendorId 和 deviceId
+		profile.graphicsCardId.idx = graphicsCardIdx;
+	} else if (it->value.IsObject()) {
+		auto graphicsCardIdObj = it->value.GetObj();
+
+		it = graphicsCardIdObj.FindMember("idx");
+		if (it != graphicsCardIdObj.end() && it->value.IsInt()) {
+			profile.graphicsCardId.idx = it->value.GetInt();
+		}
+
+		it = graphicsCardIdObj.FindMember("vendorId");
+		if (it != graphicsCardIdObj.end() && it->value.IsUint()) {
+			profile.graphicsCardId.vendorId = it->value.GetUint();
+		}
+
+		it = graphicsCardIdObj.FindMember("deviceId");
+		if (it != graphicsCardIdObj.end() && it->value.IsUint()) {
+			profile.graphicsCardId.deviceId = it->value.GetUint();
 		}
 	}
 
@@ -1028,7 +1196,7 @@ bool AppSettings::_LoadProfile(
 	}
 	JsonHelper::ReadBoolFlag(profileObj, "adjustCursorSpeed", ScalingFlags::AdjustCursorSpeed, profile.scalingFlags);
 	JsonHelper::ReadBoolFlag(profileObj, "disableDirectFlip", ScalingFlags::DisableDirectFlip, profile.scalingFlags);
-
+	
 	JsonHelper::ReadEnum(profileObj, "cursorScaling", profile.cursorScaling);
 	
 	JsonHelper::ReadFloat(profileObj, "customCursorScaling", profile.customCursorScaleFactor);
@@ -1047,9 +1215,8 @@ bool AppSettings::_LoadProfile(
 
 	JsonHelper::ReadBool(profileObj, "croppingEnabled", profile.isCroppingEnabled);
 
-	auto croppingNode = profileObj.FindMember("cropping");
-	if (croppingNode != profileObj.MemberEnd() && croppingNode->value.IsObject()) {
-		auto croppingObj = croppingNode->value.GetObj();
+	if (auto it = profileObj.FindMember("cropping"); it != profileObj.MemberEnd() && it->value.IsObject()) {
+		auto croppingObj = it->value.GetObj();
 
 		if (!JsonHelper::ReadFloat(croppingObj, "left", profile.cropping.Left, true)
 			|| profile.cropping.Left < 0
@@ -1139,87 +1306,6 @@ void AppSettings::_SetInitialSettings() noexcept {
 
 	// 全局缩放模式默认为 Lanczos
 	_defaultProfile.scalingMode = 0;
-}
-
-static std::wstring FindOldConfig(const wchar_t* localAppDataDir) noexcept {
-	for (uint32_t version = CONFIG_VERSION - 1; version >= 2; --version) {
-		std::wstring oldConfigPath = fmt::format(
-			L"{}\\Magpie\\{}\\v{}\\{}",
-			localAppDataDir,
-			CommonSharedConstants::CONFIG_DIR,
-			version,
-			CommonSharedConstants::CONFIG_FILENAME
-		);
-
-		if (Win32Helper::FileExists(oldConfigPath.c_str())) {
-			return oldConfigPath;
-		}
-	}
-
-	// v1 版本的配置文件不在子目录中
-	std::wstring v1ConfigPath = StrHelper::Concat(
-		localAppDataDir,
-		L"\\Magpie\\",
-		CommonSharedConstants::CONFIG_DIR,
-		L"\\",
-		CommonSharedConstants::CONFIG_FILENAME
-	);
-
-	if (Win32Helper::FileExists(v1ConfigPath.c_str())) {
-		return v1ConfigPath;
-	}
-
-	return {};
-}
-
-bool AppSettings::_UpdateConfigPath(std::filesystem::path* existingConfigPath) noexcept {
-	if (_isPortableMode) {
-		std::wstring workingDir;
-		HRESULT hr = wil::GetCurrentDirectoryW(workingDir);
-		if (FAILED(hr)) {
-			Logger::Get().ComError("wil::GetCurrentDirectoryW 失败", hr);
-			return false;
-		}
-
-		_configDir = StrHelper::Concat(workingDir, L"\\", CommonSharedConstants::CONFIG_DIR);
-
-		_configPath = _configDir / CommonSharedConstants::CONFIG_FILENAME;
-
-		if (existingConfigPath) {
-			if (Win32Helper::FileExists(_configPath.c_str())) {
-				*existingConfigPath = _configPath;
-			}
-		}
-	} else {
-		wil::unique_cotaskmem_string localAppDataDir;
-		HRESULT hr = SHGetKnownFolderPath(
-			FOLDERID_LocalAppData, KF_FLAG_DEFAULT, NULL, localAppDataDir.put());
-		if (FAILED(hr)) {
-			Logger::Get().ComError("SHGetKnownFolderPath 失败", hr);
-			return false;
-		}
-
-		_configDir = fmt::format(L"{}\\Magpie\\{}\\v{}\\",
-			localAppDataDir.get(), CommonSharedConstants::CONFIG_DIR, CONFIG_VERSION);
-		_configPath = _configDir / CommonSharedConstants::CONFIG_FILENAME;
-
-		if (existingConfigPath) {
-			if (Win32Helper::FileExists(_configPath.c_str())) {
-				*existingConfigPath = _configPath;
-			} else {
-				// 查找旧版本配置文件
-				*existingConfigPath = FindOldConfig(localAppDataDir.get());
-			}
-		}
-	}
-
-	// 确保配置文件夹存在
-	if (!Win32Helper::CreateDir(_configDir.native(), true)) {
-		Logger::Get().Win32Error("创建配置文件夹失败");
-		return false;
-	}
-
-	return true;
 }
 
 }

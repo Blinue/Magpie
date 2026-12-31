@@ -1,5 +1,5 @@
 namespace Magpie {
-	runtimeclass BoolToObjectConverter : Windows.UI.Xaml.DependencyObject, Windows.UI.Xaml.Data.IValueConverter {
+	runtimeclass BoolToObjectConverter : Windows.UI.Xaml.DependencyObject, [default] Windows.UI.Xaml.Data.IValueConverter {
 		BoolToObjectConverter();
 
 		static Windows.UI.Xaml.DependencyProperty TrueObjectProperty { get; };

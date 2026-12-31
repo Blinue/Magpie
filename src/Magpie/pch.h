@@ -6,7 +6,7 @@
 // 但是，如果此处列出的文件中的任何一个在生成之间有更新，它们全部都将被重新编译。
 // 请勿在此处添加要频繁更新的文件，这将使得性能优势无效。
 
-// Windows 头文件
+// Windows
 #include <SDKDDKVer.h>
 #include <Windows.h>
 #include <windowsx.h>
@@ -15,10 +15,16 @@
 #undef GetCurrentTime
 #undef GetNextSibling
 
-// C++ 运行时
+// DirectX
+#include <dxgi1_6.h>
+#include <d3d12.h>
+
+// 标准库
 #include <cstdlib>
 #include <string>
 #include <string_view>
+#include <array>
+#include <vector>
 #include <algorithm>
 #include <functional>
 #include <span>
@@ -51,6 +57,7 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Foundation.Metadata.h>
+#include <winrt/Windows.Graphics.Display.h>
 #include <winrt/Windows.System.h>
 #include <winrt/Windows.UI.Core.h>
 #include <winrt/Windows.UI.ViewManagement.h>
@@ -79,6 +86,7 @@ using namespace Windows::ApplicationModel::Resources::Core;
 using namespace Windows::Foundation;
 using namespace Windows::Foundation::Collections;
 using namespace Windows::Foundation::Metadata;
+using namespace Windows::Graphics::Display;
 using namespace Windows::System;
 using namespace Windows::UI::Core;
 using namespace Windows::UI::Xaml;

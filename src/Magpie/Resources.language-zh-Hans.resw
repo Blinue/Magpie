@@ -369,28 +369,28 @@
   <data name="ScalingModes_ScaleFlyout_Type.Text" xml:space="preserve">
     <value>类型</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Header" xml:space="preserve">
     <value>绝对</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Absolute.Description" xml:space="preserve">
     <value>指定缩放后的尺寸</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Header" xml:space="preserve">
     <value>倍数</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Factor.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Factor.Description" xml:space="preserve">
     <value>指定相对于输入图像的缩放倍数</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Header" xml:space="preserve">
     <value>填充</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fill.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fill.Description" xml:space="preserve">
     <value>充满屏幕，画面可能被拉伸</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Name" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Header" xml:space="preserve">
     <value>适应</value>
   </data>
-  <data name="ScalingModes_ScaleFlyout_Type_Fit.Desc" xml:space="preserve">
+  <data name="ScalingModes_ScaleFlyout_Type_Fit.Description" xml:space="preserve">
     <value>指定等比缩放到充满屏幕后的缩放倍数</value>
   </data>
   <data name="Profile_General.Header" xml:space="preserve">
@@ -537,8 +537,8 @@
   <data name="Profile_Cursor_DrawCursor_Interpolation.Header" xml:space="preserve">
     <value>插值算法</value>
   </data>
-  <data name="Profile_Cursor_DrawCursor_Interpolation_Bilinear.Content" xml:space="preserve">
-    <value>双线性</value>
+  <data name="Profile_Cursor_DrawCursor_Interpolation_Bicubic.Content" xml:space="preserve">
+    <value>双三次</value>
   </data>
   <data name="Profile_Cursor_DrawCursor_Interpolation_NearestNeighbor.Content" xml:space="preserve">
     <value>最近邻</value>
@@ -735,9 +735,6 @@
   </data>
   <data name="Home_Advanced_DeveloperOptions_DuplicateFrameDetection_Never.Content" xml:space="preserve">
     <value>从不检测</value>
-  </data>
-  <data name="Home_Advanced_DeveloperOptions_EnableStatisticsForDynamicDetection.Content" xml:space="preserve">
-    <value>启用动态检测统计</value>
   </data>
   <data name="Overlay_Profiler_DynamicDetection" xml:space="preserve">
     <value>动态检测</value>
@@ -940,12 +937,6 @@
   <data name="Message_ScreenshotFailed_InternalError" xml:space="preserve">
     <value>发生内部错误，详情请参阅日志。</value>
   </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_Description" xml:space="preserve">
-    <value>右键以导出中间结果</value>
-  </data>
-  <data name="Overlay_Toolbar_TakeScreenshot_PopupTitle" xml:space="preserve">
-    <value>导出中间结果</value>
-  </data>
   <data name="Profile_WindowedScaling.Header" xml:space="preserve">
     <value>窗口模式缩放</value>
   </data>
@@ -1066,6 +1057,27 @@
   <data name="Home_Advanced_DeveloperOptions_DisableTopmost.Content" xml:space="preserve">
     <value>禁用缩放窗口置顶</value>
   </data>
+  <data name="Home_Advanced_DeveloperOptions_UseWarp.Content" xml:space="preserve">
+    <value>使用软件渲染</value>
+  </data>
+  <data name="Home_Advanced_DeveloperOptions_HighestShaderModel.Header" xml:space="preserve">
+    <value>最高 shader model 版本</value>
+  </data>
+  <data name="Home_Advanced_DeveloperOptions_HighestShaderModel_NotLimited.Content" xml:space="preserve">
+    <value>不限制</value>
+  </data>
+  <data name="ShaderEffectParser_UnclosedBlockComment" xml:space="preserve">
+    <value>块注释未闭合。</value>
+  </data>
+  <data name="ShaderEffectParser_GeneralErrorWithExpected" xml:space="preserve">
+    <value>第 {0} 行: 无法解析 {1}，期望为：{2}。</value>
+  </data>
+  <data name="ShaderEffectParser_UnsupportedFXVersion" xml:space="preserve">
+    <value>不支持的 FX 版本。</value>
+  </data>
+  <data name="ShaderEffectParser_GeneralError" xml:space="preserve">
+    <value>第 {0} 行: 无法解析 {1}。</value>
+  </data>
   <data name="Home_Advanced_KeepScreenOn.Header" xml:space="preserve">
     <value>缩放期间保持屏幕常亮</value>
   </data>
@@ -1132,10 +1144,67 @@
   <data name="Root_ProfileFlyout_DeleteConfirmationText" xml:space="preserve">
     <value>确定删除“{}”？</value>
   </data>
+  <data name="Home_Advanced_DeveloperOptions_DisableResourceAliasing.Content" xml:space="preserve">
+    <value>禁用资源别名</value>
+  </data>
   <data name="ScalingModes_NoScalingMode.Text" xml:space="preserve">
     <value>尚无缩放模式</value>
   </data>
   <data name="ScalingModes_EffectParametersFlyout_Reset.Text" xml:space="preserve">
     <value>重置为默认值</value>
+  </data>
+  <data name="Root_Extensions.Content" xml:space="preserve">
+    <value>扩展</value>
+  </data>
+  <data name="Extensions_PageFrame.Title" xml:space="preserve">
+    <value>扩展</value>
+  </data>
+  <data name="Extensions_Import.Text" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Extensions_ImportEffect.Text" xml:space="preserve">
+    <value>导入效果</value>
+  </data>
+  <data name="Extensions_NoExtension.Text" xml:space="preserve">
+    <value>尚未安装扩展</value>
+  </data>
+  <data name="Extensions_ManagementTip.Title" xml:space="preserve">
+    <value>缩放期间无法更改插件设置。</value>
+  </data>
+  <data name="Extensions_Item_Version" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="Extensions_Item_Author" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="Extensions_Item_HomePage" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="Extensions_Item_VisitHomePage" xml:space="preserve">
+    <value>访问主页</value>
+  </data>
+  <data name="Extensions_Item_ImageEncoders" xml:space="preserve">
+    <value>图像编码器</value>
+  </data>
+  <data name="Extensions_Item_Effects" xml:space="preserve">
+    <value>效果</value>
+  </data>
+  <data name="Extensions_Item_Management.Header" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Extensions_Item_Delete.Text" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="ImageEncoder_PNG_Description" xml:space="preserve">
+    <value>广泛使用的无损压缩图像编码格式</value>
+  </data>
+  <data name="Profile_Toolbar_ScreenshotImageFormat.Header" xml:space="preserve">
+    <value>截图图像格式</value>
+  </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Header" xml:space="preserve">
+    <value>导出 WCG 和 HDR 图像</value>
+  </data>
+  <data name="Profile_Toolbar_ExportAdvancedColorImages.Description" xml:space="preserve">
+    <value>可准确还原画色彩表现和亮度层次，但尚未获得广泛支持</value>
   </data>
 </root>

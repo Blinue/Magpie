@@ -1,8 +1,5 @@
 #include "pch.h"
 #include "ScalingModeEffectItem.h"
-#if __has_include("ScalingTypeItem.g.cpp")
-#include "ScalingTypeItem.g.cpp"
-#endif
 #if __has_include("ScalingModeEffectItem.g.cpp")
 #include "ScalingModeEffectItem.g.cpp"
 #endif
@@ -26,7 +23,7 @@ ScalingModeEffectItem::ScalingModeEffectItem(uint32_t scalingModeIdx, uint32_t e
 {
 	EffectItem& data = _Data();
 
-	_effectInfo = EffectsService::Get().GetEffect(data.name);
+	_effectInfo = EffectsService::Get().GetEffect(StrHelper::UTF16ToUTF8(data.name));
 
 	if (_effectInfo) {
 		_name = EffectHelper::GetDisplayName(data.name);
@@ -71,7 +68,7 @@ bool ScalingModeEffectItem::CanScale() const noexcept {
 		return false;
 	}
 
-	return _effectInfo && _effectInfo->CanScale();
+	return _effectInfo && _effectInfo->scaleFactor == 0;
 }
 
 bool ScalingModeEffectItem::HasParameters() const noexcept {

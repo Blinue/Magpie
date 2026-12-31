@@ -1,6 +1,6 @@
 #pragma once
 
-// Windows 头文件
+// Windows
 #include <SDKDDKVer.h>
 #include <Windows.h>
 #include <windowsx.h>
@@ -8,11 +8,12 @@
 // 避免 C++/WinRT 头文件的警告
 #undef GetCurrentTime
 
-// DirectX 头文件
-#include <d3d11_4.h>
+// DirectX
 #include <dxgi1_6.h>
+#include <d3d12.h>
+#include <d3dx12.h>
 
-// C++ 运行时
+// 标准库
 #include <cstdlib>
 #include <string>
 #include <string_view>
@@ -44,6 +45,7 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Foundation.Metadata.h>
+#include <winrt/Windows.Graphics.Display.h>
 #include <winrt/Windows.System.h>
 
 namespace winrt {
@@ -52,6 +54,7 @@ using namespace Windows::ApplicationModel::Resources::Core;
 using namespace Windows::Foundation;
 using namespace Windows::Foundation::Collections;
 using namespace Windows::Foundation::Metadata;
+using namespace Windows::Graphics::Display;
 using namespace Windows::System;
 }
 
@@ -60,3 +63,17 @@ using namespace Windows::System;
 #include <fmt/xchar.h>
 
 #include "CommonDefines.h"
+
+namespace Magpie {
+
+static constexpr uint32_t MAX_CAPTURE_DIRTY_RECT_COUNT = 4;
+static constexpr uint32_t DUP_FRAME_DISPATCH_BLOCK_SIZE = 16;
+static constexpr uint32_t SCENE_REFERRED_SDR_WHITE_LEVEL = 80;
+
+enum class ComponentState {
+	NoError,
+	DeviceLost,
+	Error
+};
+
+}

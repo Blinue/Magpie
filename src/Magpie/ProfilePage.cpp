@@ -31,7 +31,12 @@ void ProfilePage::NumberBox_Loaded(const IInspectable& sender, const RoutedEvent
 	ControlHelper::NumberBox_Loaded(sender);
 }
 
-void ProfilePage::InitialWindowedScaleFactorComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&) {
+void ProfilePage::Slider_Loaded(const IInspectable& sender, const RoutedEventArgs&) const {
+	// 修正 Slider 中 Tooltip 的主题
+	XamlHelper::UpdateThemeOfTooltips(sender.try_as<DependencyObject>(), ActualTheme());
+}
+
+void ProfilePage::InitialWindowedScaleFactorComboBox_SelectionChanged(const IInspectable&, SelectionChangedEventArgs const&) {
 	if ((InitialWindowedScaleFactor)_viewModel->InitialWindowedScaleFactor() == InitialWindowedScaleFactor::Custom) {
 		InitialWindowedScaleFactorComboBox().MinWidth(0);
 		CustomInitialWindowedScaleFactorNumberBox().Visibility(Visibility::Visible);
