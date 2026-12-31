@@ -322,7 +322,7 @@
     <value>縮放</value>
   </data>
   <data name="ScalingModes_NewScalingMode.Text" xml:space="preserve">
-    <value>新增縮放模式</value>
+    <value>新增</value>
   </data>
   <data name="ScalingModes_NewScalingModeFlyout_CopyFrom.Text" xml:space="preserve">
     <value>複製自</value>
@@ -1131,5 +1131,11 @@
   </data>
   <data name="Root_ProfileFlyout_DeleteConfirmationText" xml:space="preserve">
     <value>確定刪除「{}」？</value>
+  </data>
+  <data name="ScalingModes_NoScalingMode.Text" xml:space="preserve">
+    <value>尚無縮放模式</value>
+  </data>
+  <data name="ScalingModes_EffectParametersFlyout_Reset.Text" xml:space="preserve">
+    <value>重設為預設值</value>
   </data>
 </root>
